@@ -1,0 +1,137 @@
+{
+  "name": "pediatric_ibd_prepare_postop_followup_note",
+  "states": {
+    "Initial": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_type",
+      "value": "Post-operative follow-up progress note",
+      "direct_transition": "Set_Context_Mode"
+    },
+    "Set_Context_Mode": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_context_mode",
+      "value": "postop_followup",
+      "direct_transition": "Choose_History_Path"
+    },
+    "Choose_History_Path": {
+      "type": "Simple",
+      "conditional_transition": [
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_external_surgery_detail_gap",
+            "operator": "==",
+            "value": true
+          },
+          "transition": "Set_Outside_Surgery_History"
+        },
+        {
+          "transition": "Set_History"
+        }
+      ]
+    },
+    "Set_History": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_history",
+      "value": "Outpatient GI and surgical recovery visit after bowel resection or colectomy, focused on nutritional recovery, symptom control, and post-operative medication strategy.",
+      "direct_transition": "Set_Activity"
+    },
+    "Set_Outside_Surgery_History": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_history",
+      "value": "First local recovery visit after bowel surgery performed at another institution, focused on nutritional recovery, symptom control, medication reconciliation, and review of incomplete outside operative records.",
+      "direct_transition": "Set_Activity"
+    },
+    "Set_Activity": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_activity",
+      "value": "Post-operative recovery surveillance",
+      "direct_transition": "Set_Plan"
+    },
+    "Set_Plan": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_plan",
+      "value": "Continue recovery monitoring, assess laboratory normalization, support weight regain, and restart or continue maintenance biologic therapy when indicated.",
+      "direct_transition": "Set_Disposition"
+    },
+    "Set_Disposition": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_disposition",
+      "value": "Continue outpatient post-operative follow-up.",
+      "direct_transition": "Choose_Procedure_Summary_Path"
+    },
+    "Choose_Procedure_Summary_Path": {
+      "type": "Simple",
+      "conditional_transition": [
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_external_surgery_detail_gap",
+            "operator": "==",
+            "value": true
+          },
+          "transition": "Set_Outside_Surgery_Procedure_Summary"
+        },
+        {
+          "transition": "Set_Procedure_Summary"
+        }
+      ]
+    },
+    "Set_Procedure_Summary": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_procedure_summary",
+      "value": "No new invasive procedure performed at this recovery visit.",
+      "direct_transition": "Build_Subtype_Summary"
+    },
+    "Set_Outside_Surgery_Procedure_Summary": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_procedure_summary",
+      "value": "No new invasive procedure was performed during this visit; the index bowel surgery occurred outside the local institution and operative detail is available only in narrative records.",
+      "direct_transition": "Build_Subtype_Summary"
+    },
+    "Build_Subtype_Summary": {
+      "type": "CallSubmodule",
+      "submodule": "pediatric_ibd/build_subtype_summary",
+      "direct_transition": "Build_Current_Regimen"
+    },
+    "Build_Current_Regimen": {
+      "type": "CallSubmodule",
+      "submodule": "pediatric_ibd/build_current_regimen_summary",
+      "direct_transition": "Build_Failed_Meds"
+    },
+    "Build_Failed_Meds": {
+      "type": "CallSubmodule",
+      "submodule": "pediatric_ibd/build_failed_med_summary",
+      "direct_transition": "Build_Clinical_Status"
+    },
+    "Build_Clinical_Status": {
+      "type": "CallSubmodule",
+      "submodule": "pediatric_ibd/build_clinical_status_summary",
+      "direct_transition": "Build_Record_Gap_Summary"
+    },
+    "Build_Record_Gap_Summary": {
+      "type": "CallSubmodule",
+      "submodule": "pediatric_ibd/build_record_gap_summary",
+      "direct_transition": "Build_Note_Extraction_Support"
+    },
+    "Build_Note_Extraction_Support": {
+      "type": "CallSubmodule",
+      "submodule": "pediatric_ibd/build_note_extraction_support",
+      "direct_transition": "Build_PUCAI"
+    },
+    "Build_PUCAI": {
+      "type": "CallSubmodule",
+      "submodule": "pediatric_ibd/build_pucai_summary",
+      "direct_transition": "Emit_Note_Context"
+    },
+    "Emit_Note_Context": {
+      "type": "CallSubmodule",
+      "submodule": "pediatric_ibd/note_context_full_bundle",
+      "direct_transition": "Terminal"
+    },
+    "Terminal": {
+      "type": "Terminal"
+    }
+  },
+  "gmf_version": 2
+}

@@ -1,0 +1,490 @@
+{
+  "name": "pediatric_ibd_note_context_full_bundle",
+  "states": {
+    "Initial": {
+      "type": "DiagnosticReport",
+      "codes": [
+        {
+          "system": "http://synthetichealth.github.io/synthea/ibd-note-context",
+          "code": "IBDNOTECTXFULL",
+          "display": "Pediatric IBD note context panel"
+        }
+      ],
+      "observations": [
+        {
+          "category": "survey",
+          "attribute": "ibd_note_type",
+          "codes": [
+            {
+              "system": "http://synthetichealth.github.io/synthea/ibd-note-context",
+              "code": "NOTE_TYPE",
+              "display": "Note type"
+            }
+          ]
+        },
+        {
+          "category": "survey",
+          "attribute": "ibd_note_disease_subtype",
+          "codes": [
+            {
+              "system": "http://synthetichealth.github.io/synthea/ibd-note-context",
+              "code": "DISEASE_SUBTYPE",
+              "display": "Disease subtype"
+            }
+          ]
+        },
+        {
+          "category": "survey",
+          "attribute": "ibd_note_activity",
+          "codes": [
+            {
+              "system": "http://synthetichealth.github.io/synthea/ibd-note-context",
+              "code": "DISEASE_ACTIVITY",
+              "display": "Disease activity"
+            }
+          ]
+        },
+        {
+          "category": "survey",
+          "attribute": "ibd_note_history",
+          "codes": [
+            {
+              "system": "http://synthetichealth.github.io/synthea/ibd-note-context",
+              "code": "HISTORY",
+              "display": "History summary"
+            }
+          ]
+        },
+        {
+          "category": "survey",
+          "attribute": "ibd_note_current_regimen",
+          "codes": [
+            {
+              "system": "http://synthetichealth.github.io/synthea/ibd-note-context",
+              "code": "CURRENT_REGIMEN",
+              "display": "Current regimen"
+            }
+          ]
+        },
+        {
+          "category": "survey",
+          "attribute": "ibd_note_failed_meds",
+          "codes": [
+            {
+              "system": "http://synthetichealth.github.io/synthea/ibd-note-context",
+              "code": "FAILED_THERAPIES",
+              "display": "Failed therapies"
+            }
+          ]
+        },
+        {
+          "category": "survey",
+          "attribute": "ibd_note_pucai",
+          "codes": [
+            {
+              "system": "http://synthetichealth.github.io/synthea/ibd-note-context",
+              "code": "PUCAI_SUMMARY",
+              "display": "PUCAI summary"
+            }
+          ]
+        },
+        {
+          "category": "survey",
+          "attribute": "ibd_note_plan",
+          "codes": [
+            {
+              "system": "http://synthetichealth.github.io/synthea/ibd-note-context",
+              "code": "PLAN",
+              "display": "Plan summary"
+            }
+          ]
+        },
+        {
+          "category": "survey",
+          "attribute": "ibd_note_disposition",
+          "codes": [
+            {
+              "system": "http://synthetichealth.github.io/synthea/ibd-note-context",
+              "code": "DISPOSITION",
+              "display": "Disposition summary"
+            }
+          ]
+        },
+        {
+          "category": "survey",
+          "attribute": "ibd_note_procedure_summary",
+          "codes": [
+            {
+              "system": "http://synthetichealth.github.io/synthea/ibd-note-context",
+              "code": "PROCEDURE_SUMMARY",
+              "display": "Procedure summary"
+            }
+          ]
+        },
+        {
+          "category": "survey",
+          "attribute": "ibd_note_bowel_pattern",
+          "codes": [
+            {
+              "system": "http://synthetichealth.github.io/synthea/ibd-note-context",
+              "code": "BOWEL_PATTERN",
+              "display": "Bowel pattern"
+            }
+          ]
+        },
+        {
+          "category": "survey",
+          "attribute": "ibd_note_symptom_status",
+          "codes": [
+            {
+              "system": "http://synthetichealth.github.io/synthea/ibd-note-context",
+              "code": "SYMPTOM_STATUS",
+              "display": "Symptom and functional status"
+            }
+          ]
+        },
+        {
+          "category": "survey",
+          "attribute": "ibd_note_diet_status",
+          "codes": [
+            {
+              "system": "http://synthetichealth.github.io/synthea/ibd-note-context",
+              "code": "DIET_STATUS",
+              "display": "Diet and nutrition status"
+            }
+          ]
+        },
+        {
+          "category": "survey",
+          "attribute": "ibd_note_data_availability",
+          "codes": [
+            {
+              "system": "http://synthetichealth.github.io/synthea/ibd-note-context",
+              "code": "DATA_AVAILABILITY",
+              "display": "Data availability"
+            }
+          ]
+        },
+        {
+          "category": "survey",
+          "attribute": "ibd_note_note_only_items",
+          "codes": [
+            {
+              "system": "http://synthetichealth.github.io/synthea/ibd-note-context",
+              "code": "NOTE_ONLY_ITEMS",
+              "display": "Note only items"
+            }
+          ]
+        },
+        {
+          "category": "survey",
+          "attribute": "ibd_note_external_biologic_detail",
+          "codes": [
+            {
+              "system": "http://synthetichealth.github.io/synthea/ibd-note-context",
+              "code": "BIOLOGIC_NOTE_ONLY_ITEMS",
+              "display": "Outside biologic note only items"
+            }
+          ]
+        },
+        {
+          "category": "survey",
+          "attribute": "ibd_note_external_surgery_detail",
+          "codes": [
+            {
+              "system": "http://synthetichealth.github.io/synthea/ibd-note-context",
+              "code": "SURGERY_NOTE_ONLY_ITEMS",
+              "display": "Outside surgery note only items"
+            }
+          ]
+        },
+        {
+          "category": "survey",
+          "attribute": "ibd_note_include_phenotype_detail",
+          "codes": [
+            {
+              "system": "http://synthetichealth.github.io/synthea/ibd-note-context",
+              "code": "PHENOTYPE_DETAIL_MODE",
+              "display": "Phenotype detail mode"
+            }
+          ]
+        },
+        {
+          "category": "survey",
+          "attribute": "ibd_note_diagnosis_date_mode",
+          "codes": [
+            {
+              "system": "http://synthetichealth.github.io/synthea/ibd-note-context",
+              "code": "DIAGNOSIS_DATE_MODE",
+              "display": "Diagnosis date mode"
+            }
+          ]
+        },
+        {
+          "category": "survey",
+          "attribute": "ibd_note_endoscopy_date_mode",
+          "codes": [
+            {
+              "system": "http://synthetichealth.github.io/synthea/ibd-note-context",
+              "code": "ENDOSCOPY_DATE_MODE",
+              "display": "Endoscopy date mode"
+            }
+          ]
+        },
+        {
+          "category": "survey",
+          "attribute": "ibd_note_first_med_date_mode",
+          "codes": [
+            {
+              "system": "http://synthetichealth.github.io/synthea/ibd-note-context",
+              "code": "FIRST_MED_DATE_MODE",
+              "display": "First IBD medication date mode"
+            }
+          ]
+        },
+        {
+          "category": "survey",
+          "attribute": "ibd_note_first_antitnf_date_mode",
+          "codes": [
+            {
+              "system": "http://synthetichealth.github.io/synthea/ibd-note-context",
+              "code": "FIRST_ANTI_TNF_DATE_MODE",
+              "display": "First anti-TNF date mode"
+            }
+          ]
+        },
+        {
+          "category": "survey",
+          "attribute": "ibd_note_surgery_date_mode",
+          "codes": [
+            {
+              "system": "http://synthetichealth.github.io/synthea/ibd-note-context",
+              "code": "SURGERY_DATE_MODE",
+              "display": "Surgery date mode"
+            }
+          ]
+        },
+        {
+          "category": "survey",
+          "attribute": "ibd_note_diagnosis_date_shift_days",
+          "codes": [
+            {
+              "system": "http://synthetichealth.github.io/synthea/ibd-note-context",
+              "code": "DIAGNOSIS_DATE_SHIFT_DAYS",
+              "display": "Diagnosis date shift days"
+            }
+          ]
+        },
+        {
+          "category": "survey",
+          "attribute": "ibd_note_endoscopy_date_shift_days",
+          "codes": [
+            {
+              "system": "http://synthetichealth.github.io/synthea/ibd-note-context",
+              "code": "ENDOSCOPY_DATE_SHIFT_DAYS",
+              "display": "Endoscopy date shift days"
+            }
+          ]
+        },
+        {
+          "category": "survey",
+          "attribute": "ibd_note_first_med_date_shift_days",
+          "codes": [
+            {
+              "system": "http://synthetichealth.github.io/synthea/ibd-note-context",
+              "code": "FIRST_MED_DATE_SHIFT_DAYS",
+              "display": "First medication date shift days"
+            }
+          ]
+        },
+        {
+          "category": "survey",
+          "attribute": "ibd_note_first_antitnf_date_shift_days",
+          "codes": [
+            {
+              "system": "http://synthetichealth.github.io/synthea/ibd-note-context",
+              "code": "FIRST_ANTI_TNF_DATE_SHIFT_DAYS",
+              "display": "First anti-TNF date shift days"
+            }
+          ]
+        },
+        {
+          "category": "survey",
+          "attribute": "ibd_note_surgery_date_shift_days",
+          "codes": [
+            {
+              "system": "http://synthetichealth.github.io/synthea/ibd-note-context",
+              "code": "SURGERY_DATE_SHIFT_DAYS",
+              "display": "Surgery date shift days"
+            }
+          ]
+        },
+        {
+          "category": "survey",
+          "attribute": "ibd_note_response_assessment",
+          "codes": [
+            {
+              "system": "http://synthetichealth.github.io/synthea/ibd-note-context",
+              "code": "RESPONSE_ASSESSMENT",
+              "display": "Response assessment"
+            }
+          ]
+        },
+        {
+          "category": "survey",
+          "attribute": "ibd_cd_paris_location",
+          "codes": [
+            {
+              "system": "http://synthetichealth.github.io/synthea/ibd-note-context",
+              "code": "CD_PARIS_LOCATION",
+              "display": "Crohn Paris location"
+            }
+          ]
+        },
+        {
+          "category": "survey",
+          "attribute": "ibd_cd_paris_behavior",
+          "codes": [
+            {
+              "system": "http://synthetichealth.github.io/synthea/ibd-note-context",
+              "code": "CD_PARIS_BEHAVIOR",
+              "display": "Crohn Paris behavior"
+            }
+          ]
+        },
+        {
+          "category": "survey",
+          "attribute": "ibd_cd_paris_l4a",
+          "codes": [
+            {
+              "system": "http://synthetichealth.github.io/synthea/ibd-note-context",
+              "code": "CD_PARIS_L4A",
+              "display": "Crohn Paris L4a"
+            }
+          ]
+        },
+        {
+          "category": "survey",
+          "attribute": "ibd_cd_paris_l4b",
+          "codes": [
+            {
+              "system": "http://synthetichealth.github.io/synthea/ibd-note-context",
+              "code": "CD_PARIS_L4B",
+              "display": "Crohn Paris L4b"
+            }
+          ]
+        },
+        {
+          "category": "survey",
+          "attribute": "ibd_cd_paris_perianal",
+          "codes": [
+            {
+              "system": "http://synthetichealth.github.io/synthea/ibd-note-context",
+              "code": "CD_PARIS_PERIANAL",
+              "display": "Crohn Paris perianal modifier"
+            }
+          ]
+        },
+        {
+          "category": "survey",
+          "attribute": "ibd_uc_paris_location",
+          "codes": [
+            {
+              "system": "http://synthetichealth.github.io/synthea/ibd-note-context",
+              "code": "UC_PARIS_LOCATION",
+              "display": "UC Paris location"
+            }
+          ]
+        },
+        {
+          "category": "survey",
+          "attribute": "ibd_uc_paris_severity",
+          "codes": [
+            {
+              "system": "http://synthetichealth.github.io/synthea/ibd-note-context",
+              "code": "UC_PARIS_SEVERITY",
+              "display": "UC Paris severity"
+            }
+          ]
+        },
+        {
+          "category": "vital-signs",
+          "attribute": "ibd_note_weight_kg",
+          "codes": [
+            {
+              "system": "LOINC",
+              "code": "29463-7",
+              "display": "Body weight"
+            }
+          ],
+          "unit": "kg"
+        },
+        {
+          "category": "vital-signs",
+          "attribute": "ibd_note_bmi",
+          "codes": [
+            {
+              "system": "LOINC",
+              "code": "39156-5",
+              "display": "Body mass index (BMI) [Ratio]"
+            }
+          ],
+          "unit": "kg/m2"
+        },
+        {
+          "category": "vital-signs",
+          "attribute": "ibd_note_systolic_bp",
+          "codes": [
+            {
+              "system": "LOINC",
+              "code": "8480-6",
+              "display": "Systolic blood pressure"
+            }
+          ],
+          "unit": "mm[Hg]"
+        },
+        {
+          "category": "vital-signs",
+          "attribute": "ibd_note_diastolic_bp",
+          "codes": [
+            {
+              "system": "LOINC",
+              "code": "8462-4",
+              "display": "Diastolic blood pressure"
+            }
+          ],
+          "unit": "mm[Hg]"
+        },
+        {
+          "category": "vital-signs",
+          "attribute": "ibd_note_heart_rate",
+          "codes": [
+            {
+              "system": "LOINC",
+              "code": "8867-4",
+              "display": "Heart rate"
+            }
+          ],
+          "unit": "/min"
+        },
+        {
+          "category": "vital-signs",
+          "attribute": "ibd_note_temperature_c",
+          "codes": [
+            {
+              "system": "LOINC",
+              "code": "8310-5",
+              "display": "Body temperature"
+            }
+          ],
+          "unit": "Cel"
+        }
+      ],
+      "direct_transition": "Terminal"
+    },
+    "Terminal": {
+      "type": "Terminal"
+    }
+  },
+  "gmf_version": 2
+}

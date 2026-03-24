@@ -1,0 +1,324 @@
+{
+  "name": "pediatric_ibd_build_failed_med_summary",
+  "states": {
+    "Initial": {
+      "type": "Simple",
+      "conditional_transition": [
+        {
+          "condition": {
+            "condition_type": "And",
+            "conditions": [
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_failed_infliximab",
+                "operator": "==",
+                "value": true
+              },
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_failed_adalimumab",
+                "operator": "==",
+                "value": true
+              },
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_failed_vedolizumab",
+                "operator": "==",
+                "value": true
+              }
+            ]
+          },
+          "transition": "Set_Failed_AntiTNF_Vedolizumab"
+        },
+        {
+          "condition": {
+            "condition_type": "And",
+            "conditions": [
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_failed_infliximab",
+                "operator": "==",
+                "value": true
+              },
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_failed_adalimumab",
+                "operator": "==",
+                "value": true
+              },
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_failed_ustekinumab",
+                "operator": "==",
+                "value": true
+              }
+            ]
+          },
+          "transition": "Set_Failed_AntiTNF_Ustekinumab"
+        },
+        {
+          "condition": {
+            "condition_type": "And",
+            "conditions": [
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_failed_mesalamine",
+                "operator": "==",
+                "value": true
+              },
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_failed_infliximab",
+                "operator": "==",
+                "value": true
+              },
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_failed_adalimumab",
+                "operator": "==",
+                "value": true
+              }
+            ]
+          },
+          "transition": "Set_Failed_Mesalamine_AntiTNF"
+        },
+        {
+          "condition": {
+            "condition_type": "And",
+            "conditions": [
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_failed_infliximab",
+                "operator": "==",
+                "value": true
+              },
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_failed_adalimumab",
+                "operator": "==",
+                "value": true
+              }
+            ]
+          },
+          "transition": "Set_Failed_Infliximab_Adalimumab"
+        },
+        {
+          "condition": {
+            "condition_type": "And",
+            "conditions": [
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_failed_adalimumab",
+                "operator": "==",
+                "value": true
+              },
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_failed_vedolizumab",
+                "operator": "==",
+                "value": true
+              }
+            ]
+          },
+          "transition": "Set_Failed_Adalimumab_Vedolizumab"
+        },
+        {
+          "condition": {
+            "condition_type": "And",
+            "conditions": [
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_failed_adalimumab",
+                "operator": "==",
+                "value": true
+              },
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_failed_ustekinumab",
+                "operator": "==",
+                "value": true
+              }
+            ]
+          },
+          "transition": "Set_Failed_Adalimumab_Ustekinumab"
+        },
+        {
+          "condition": {
+            "condition_type": "And",
+            "conditions": [
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_failed_mesalamine",
+                "operator": "==",
+                "value": true
+              },
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_failed_infliximab",
+                "operator": "==",
+                "value": true
+              }
+            ]
+          },
+          "transition": "Set_Failed_Mesalamine_Infliximab"
+        },
+        {
+          "condition": {
+            "condition_type": "And",
+            "conditions": [
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_failed_mesalamine",
+                "operator": "==",
+                "value": true
+              },
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_failed_adalimumab",
+                "operator": "==",
+                "value": true
+              }
+            ]
+          },
+          "transition": "Set_Failed_Mesalamine_Adalimumab"
+        },
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_failed_mesalamine",
+            "operator": "==",
+            "value": true
+          },
+          "transition": "Set_Failed_Mesalamine"
+        },
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_failed_infliximab",
+            "operator": "==",
+            "value": true
+          },
+          "transition": "Set_Failed_Infliximab"
+        },
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_failed_adalimumab",
+            "operator": "==",
+            "value": true
+          },
+          "transition": "Set_Failed_Adalimumab"
+        },
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_failed_vedolizumab",
+            "operator": "==",
+            "value": true
+          },
+          "transition": "Set_Failed_Vedolizumab"
+        },
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_failed_ustekinumab",
+            "operator": "==",
+            "value": true
+          },
+          "transition": "Set_Failed_Ustekinumab"
+        },
+        {
+          "transition": "Set_No_Failed_Therapies"
+        }
+      ]
+    },
+    "Set_Failed_AntiTNF_Vedolizumab": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_failed_meds",
+      "value": "infliximab and adalimumab failed, followed by vedolizumab-refractory disease",
+      "direct_transition": "Terminal"
+    },
+    "Set_Failed_AntiTNF_Ustekinumab": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_failed_meds",
+      "value": "infliximab and adalimumab failed, followed by ustekinumab-refractory disease",
+      "direct_transition": "Terminal"
+    },
+    "Set_Failed_Mesalamine_AntiTNF": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_failed_meds",
+      "value": "mesalamine alone did not maintain control and the anti-TNF class later lost durable effectiveness",
+      "direct_transition": "Terminal"
+    },
+    "Set_Failed_Infliximab_Adalimumab": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_failed_meds",
+      "value": "infliximab loss of response followed by adalimumab-refractory disease",
+      "direct_transition": "Terminal"
+    },
+    "Set_Failed_Adalimumab_Vedolizumab": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_failed_meds",
+      "value": "adalimumab failure followed by vedolizumab-refractory disease",
+      "direct_transition": "Terminal"
+    },
+    "Set_Failed_Adalimumab_Ustekinumab": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_failed_meds",
+      "value": "adalimumab failure followed by ustekinumab-refractory disease",
+      "direct_transition": "Terminal"
+    },
+    "Set_Failed_Mesalamine_Infliximab": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_failed_meds",
+      "value": "mesalamine alone did not maintain control before infliximab later lost response",
+      "direct_transition": "Terminal"
+    },
+    "Set_Failed_Mesalamine_Adalimumab": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_failed_meds",
+      "value": "mesalamine alone did not maintain control before adalimumab later became refractory",
+      "direct_transition": "Terminal"
+    },
+    "Set_Failed_Mesalamine": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_failed_meds",
+      "value": "mesalamine alone did not maintain disease control",
+      "direct_transition": "Terminal"
+    },
+    "Set_Failed_Infliximab": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_failed_meds",
+      "value": "infliximab loss of response or refractory disease",
+      "direct_transition": "Terminal"
+    },
+    "Set_Failed_Adalimumab": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_failed_meds",
+      "value": "adalimumab-refractory disease",
+      "direct_transition": "Terminal"
+    },
+    "Set_Failed_Vedolizumab": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_failed_meds",
+      "value": "vedolizumab-refractory disease",
+      "direct_transition": "Terminal"
+    },
+    "Set_Failed_Ustekinumab": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_failed_meds",
+      "value": "ustekinumab-refractory disease",
+      "direct_transition": "Terminal"
+    },
+    "Set_No_Failed_Therapies": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_failed_meds",
+      "value": "no documented failed maintenance therapy before this encounter",
+      "direct_transition": "Terminal"
+    },
+    "Terminal": {
+      "type": "Terminal"
+    }
+  },
+  "gmf_version": 2
+}

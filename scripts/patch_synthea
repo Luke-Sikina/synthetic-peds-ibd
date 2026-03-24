@@ -1,0 +1,62 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+usage() {
+  cat <<'EOF'
+Usage: ./scripts/patch_synthea /path/to/synthea
+
+Copies the pediatric IBD Synthea patch assets from this repository into an
+existing Synthea checkout:
+  - src/main/resources/templates/notes/note.ftl
+  - flexporter/cumulus_note_types.yaml
+  - run_synthea
+EOF
+}
+
+if [ $# -ne 1 ]; then
+  usage >&2
+  exit 1
+fi
+
+SCRIPT_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+REPO_ROOT=$(CDPATH= cd -- "$SCRIPT_DIR/.." && pwd)
+PATCH_ROOT="$REPO_ROOT/synthea_patch"
+TARGET_DIR=${1%/}
+
+if [ ! -d "$PATCH_ROOT" ]; then
+  printf 'Missing patch assets at %s\n' "$PATCH_ROOT" >&2
+  exit 1
+fi
+
+if [ ! -d "$TARGET_DIR" ]; then
+  printf 'Synthea directory not found: %s\n' "$TARGET_DIR" >&2
+  exit 1
+fi
+
+if [ ! -f "$TARGET_DIR/build.gradle" ] || [ ! -f "$TARGET_DIR/gradlew" ]; then
+  printf 'Target does not look like a Synthea checkout: %s\n' "$TARGET_DIR" >&2
+  exit 1
+fi
+
+install -d \
+  "$TARGET_DIR/src/main/resources/templates/notes" \
+  "$TARGET_DIR/flexporter"
+
+install -m 0644 \
+  "$PATCH_ROOT/src/main/resources/templates/notes/note.ftl" \
+  "$TARGET_DIR/src/main/resources/templates/notes/note.ftl"
+
+install -m 0644 \
+  "$PATCH_ROOT/flexporter/cumulus_note_types.yaml" \
+  "$TARGET_DIR/flexporter/cumulus_note_types.yaml"
+
+install -m 0755 \
+  "$PATCH_ROOT/run_synthea" \
+  "$TARGET_DIR/run_synthea"
+
+printf 'Patched Synthea checkout: %s\n' "$TARGET_DIR"
+printf 'Installed files:\n'
+printf '  %s\n' "$TARGET_DIR/src/main/resources/templates/notes/note.ftl"
+printf '  %s\n' "$TARGET_DIR/flexporter/cumulus_note_types.yaml"
+printf '  %s\n' "$TARGET_DIR/run_synthea"

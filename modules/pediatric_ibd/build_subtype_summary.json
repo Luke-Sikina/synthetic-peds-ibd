@@ -1,0 +1,53 @@
+{
+  "name": "pediatric_ibd_build_subtype_summary",
+  "states": {
+    "Initial": {
+      "type": "Simple",
+      "conditional_transition": [
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_is_crohn",
+            "operator": "==",
+            "value": true
+          },
+          "transition": "Set_Crohn_Subtype"
+        },
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_is_uc",
+            "operator": "==",
+            "value": true
+          },
+          "transition": "Set_UC_Subtype"
+        },
+        {
+          "transition": "Set_IBDU_Subtype"
+        }
+      ]
+    },
+    "Set_Crohn_Subtype": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_disease_subtype",
+      "value": "Crohn disease phenotype",
+      "direct_transition": "Terminal"
+    },
+    "Set_UC_Subtype": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_disease_subtype",
+      "value": "Ulcerative colitis phenotype",
+      "direct_transition": "Terminal"
+    },
+    "Set_IBDU_Subtype": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_disease_subtype",
+      "value": "IBD-unclassified phenotype",
+      "direct_transition": "Terminal"
+    },
+    "Terminal": {
+      "type": "Terminal"
+    }
+  },
+  "gmf_version": 2
+}

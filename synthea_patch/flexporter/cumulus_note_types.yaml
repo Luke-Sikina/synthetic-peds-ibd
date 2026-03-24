@@ -1,0 +1,143 @@
+---
+name: Pediatric IBD Cumulus Note Type Compatibility
+applicability: "Bundle.entry.resource.ofType(Observation).code.coding.where(system = 'http://synthetichealth.github.io/synthea/ibd-note-context' and code = 'NOTE_TYPE').exists()"
+
+actions:
+  - name: Remap pediatric IBD DocumentReference types
+    execute_script:
+      - apply_to: bundle
+        function_name: remapIbdCumulusDocumentTypes
+        function: |
+          function remapIbdCumulusDocumentTypes(bundle) {
+            const NOTE_CONTEXT_SYSTEM = 'http://synthetichealth.github.io/synthea/ibd-note-context';
+            const NOTE_TYPE_CODE = 'NOTE_TYPE';
+            const LOINC_SYSTEM = 'http://loinc.org';
+
+            const documentTypeByNoteType = {
+              'Initial diagnostic consult note': {
+                system: LOINC_SYSTEM,
+                code: '34761-7',
+                display: 'Gastroenterology Consult note',
+              },
+              'Transfer-of-care pediatric IBD consult note': {
+                system: LOINC_SYSTEM,
+                code: '34761-7',
+                display: 'Gastroenterology Consult note',
+              },
+              'Routine follow-up progress note': {
+                system: LOINC_SYSTEM,
+                code: '11506-3',
+                display: 'Progress note',
+              },
+              'Outpatient flare progress note': {
+                system: LOINC_SYSTEM,
+                code: '11506-3',
+                display: 'Progress note',
+              },
+              'Post-operative follow-up progress note': {
+                system: LOINC_SYSTEM,
+                code: '11506-3',
+                display: 'Progress note',
+              },
+              'Inpatient severe flare history and progress note': {
+                system: LOINC_SYSTEM,
+                code: '11506-3',
+                display: 'Progress note',
+              },
+              'Discharge summary': {
+                system: LOINC_SYSTEM,
+                code: '18842-5',
+                display: 'Discharge summary',
+              },
+              'Operative note': {
+                system: LOINC_SYSTEM,
+                code: '11504-8',
+                display: 'Surgical operation note',
+              },
+              'Colonoscopy procedure report': {
+                system: LOINC_SYSTEM,
+                code: '28570-0',
+                display: 'Procedure note',
+              },
+              'Diagnostic reassessment and colonoscopy report': {
+                system: LOINC_SYSTEM,
+                code: '28570-0',
+                display: 'Procedure note',
+              },
+            };
+
+            function codings(resource) {
+              return resource && resource.code && Array.isArray(resource.code.coding)
+                ? resource.code.coding
+                : [];
+            }
+
+            function hasCoding(resource, system, code) {
+              return codings(resource).some(
+                (coding) => coding && coding.system === system && coding.code === code
+              );
+            }
+
+            function encounterReference(resource) {
+              if (
+                resource &&
+                resource.context &&
+                Array.isArray(resource.context.encounter) &&
+                resource.context.encounter.length > 0 &&
+                resource.context.encounter[0] &&
+                resource.context.encounter[0].reference
+              ) {
+                return resource.context.encounter[0].reference;
+              }
+
+              if (resource && resource.encounter && resource.encounter.reference) {
+                return resource.encounter.reference;
+              }
+
+              return null;
+            }
+
+            const noteTypeByEncounter = new Map();
+
+            for (const entry of bundle.entry || []) {
+              const resource = entry.resource;
+              if (!resource || resource.resourceType !== 'Observation') {
+                continue;
+              }
+
+              if (!hasCoding(resource, NOTE_CONTEXT_SYSTEM, NOTE_TYPE_CODE)) {
+                continue;
+              }
+
+              const encounterRef = encounterReference(resource);
+              if (!encounterRef || typeof resource.valueString !== 'string') {
+                continue;
+              }
+
+              noteTypeByEncounter.set(encounterRef, resource.valueString);
+            }
+
+            for (const entry of bundle.entry || []) {
+              const resource = entry.resource;
+              if (!resource || resource.resourceType !== 'DocumentReference') {
+                continue;
+              }
+
+              const encounterRef = encounterReference(resource);
+              if (!encounterRef) {
+                continue;
+              }
+
+              const noteType = noteTypeByEncounter.get(encounterRef);
+              const mappedDocumentType = documentTypeByNoteType[noteType];
+
+              if (!mappedDocumentType) {
+                continue;
+              }
+
+              resource.type = {
+                coding: [mappedDocumentType],
+                text: noteType,
+              };
+            }
+          }

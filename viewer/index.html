@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pediatric IBD Example Browser</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <div class="app-header">
+        <h1 class="app-title">Pediatric IBD Example Browser</h1>
+      </div>
+
+      <header class="toolbar">
+        <select id="sampleSelect" class="toolbar-control select-control" aria-label="Sample patient">
+          <option value="">Loading samples…</option>
+        </select>
+
+        <input
+          id="textFilterInput"
+          class="toolbar-control search-control"
+          type="search"
+          placeholder="Filter text"
+          autocomplete="off"
+          aria-label="Text filter"
+        />
+
+        <details class="type-filter">
+          <summary id="resourceTypeSummary" class="toolbar-button">All filters</summary>
+          <div id="resourceTypeFilters" class="type-filter-menu">
+            <span class="empty-inline">Load a patient to filter resources.</span>
+          </div>
+        </details>
+
+        <label class="toggle-filter" for="ibdOnlyToggle">
+          <input id="ibdOnlyToggle" type="checkbox" />
+          <span>IBD only</span>
+        </label>
+
+        <select id="sortOrderSelect" class="toolbar-control sort-control" aria-label="Sort timeline">
+          <option value="asc">Oldest first</option>
+          <option value="desc">Newest first</option>
+        </select>
+      </header>
+
+      <section class="date-filter-bar" aria-label="Date range filter">
+        <div class="date-filter-inputs">
+          <input
+            id="startDateInput"
+            class="date-filter-input"
+            type="date"
+            aria-label="Start date"
+          />
+          <input
+            id="endDateInput"
+            class="date-filter-input"
+            type="date"
+            aria-label="End date"
+          />
+          <button id="clearDateRangeButton" type="button" class="date-filter-button">
+            All dates
+          </button>
+        </div>
+        <div class="date-heatmap-shell">
+          <div id="dateHeatmap" class="date-heatmap" role="img" aria-live="polite"></div>
+          <div class="date-heatmap-axis" aria-hidden="true">
+            <span id="dateHeatmapStartLabel"></span>
+            <span id="dateHeatmapEndLabel"></span>
+          </div>
+        </div>
+      </section>
+
+      <div class="meta-bar">
+        <span id="timelineSummary" class="meta-label" aria-live="polite">No patient loaded</span>
+        <button id="toggleEncounterGroupsButton" type="button" class="meta-button hidden">
+          Collapse encounters
+        </button>
+      </div>
+
+      <main id="timeline" class="timeline">
+        <div class="empty-state">
+          <p>No patient loaded.</p>
+        </div>
+      </main>
+    </div>
+
+    <div id="modalRoot" class="record-modal-root hidden" aria-hidden="true">
+      <div id="modalBackdrop" class="record-modal-backdrop"></div>
+      <div class="record-modal-shell" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="record-modal-header">
+          <div class="record-modal-header-left">
+            <button id="modalBackButton" type="button" class="record-modal-btn" hidden>Back</button>
+            <div class="record-modal-title-block">
+              <h2 id="modalTitle">Resource</h2>
+              <div id="modalSubtitle" class="record-modal-subtitle"></div>
+              <div id="modalResourceId" class="modal-resource-id"></div>
+            </div>
+          </div>
+          <div class="record-modal-header-right">
+            <button id="modalCloseButton" type="button" class="record-modal-btn">Close</button>
+          </div>
+        </div>
+
+        <div class="record-modal-body">
+          <div id="modalTabs" class="record-modal-tabs"></div>
+          <section id="modalTreePanel" class="record-modal-panel"></section>
+          <section id="modalAttachmentPanel" class="record-modal-panel hidden"></section>
+          <section id="modalJsonPanel" class="record-modal-panel hidden"></section>
+        </div>
+      </div>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

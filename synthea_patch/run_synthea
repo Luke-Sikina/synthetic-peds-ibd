@@ -1,0 +1,135 @@
+#!/usr/bin/env sh
+
+##############################################################################
+##
+##  Synthea launcher for UN*X
+##
+##  Prefer running the already-built application directly so the launcher
+##  works in sandboxed environments where Gradle's socket-based locking is
+##  blocked. Fall back to Gradle only when the compiled app or dependency
+##  cache is not available yet.
+##
+##############################################################################
+
+set -eu
+
+APP_HOME=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+BUILD_CLASSES="$APP_HOME/build/classes/java/main"
+SOURCE_RESOURCES="$APP_HOME/src/main/resources"
+BUILD_RESOURCES="$APP_HOME/build/resources/main"
+LOCAL_LIB="$APP_HOME/lib/sbscl/SimulationCoreLibrary_v1.5_slim.jar"
+
+find_ibd_cumulus_mapping() {
+  if [ -n "${SYNTHEA_IBD_CUMULUS_MAPPING:-}" ] \
+    && [ -f "${SYNTHEA_IBD_CUMULUS_MAPPING}" ]; then
+    printf '%s\n' "${SYNTHEA_IBD_CUMULUS_MAPPING}"
+    return 0
+  fi
+
+  if [ -f "$APP_HOME/flexporter/cumulus_note_types.yaml" ]; then
+    printf '%s\n' "$APP_HOME/flexporter/cumulus_note_types.yaml"
+    return 0
+  fi
+
+  if [ -n "${MODULE_REPO:-}" ] \
+    && [ -f "${MODULE_REPO}/synthea_patch/flexporter/cumulus_note_types.yaml" ]; then
+    printf '%s\n' "${MODULE_REPO}/synthea_patch/flexporter/cumulus_note_types.yaml"
+    return 0
+  fi
+
+  return 1
+}
+
+find_dependency_cache_dir() {
+  if [ -n "${GRADLE_USER_HOME:-}" ] \
+    && [ -d "${GRADLE_USER_HOME}/caches/modules-2/files-2.1" ]; then
+    printf '%s\n' "${GRADLE_USER_HOME}/caches/modules-2/files-2.1"
+    return 0
+  fi
+
+  for candidate in \
+    "$APP_HOME/.gradle/caches/modules-2/files-2.1" \
+    "$APP_HOME/../.gradle/caches/modules-2/files-2.1" \
+    "$HOME/.gradle/caches/modules-2/files-2.1"
+  do
+    if [ -d "$candidate" ]; then
+      printf '%s\n' "$candidate"
+      return 0
+    fi
+  done
+
+  return 1
+}
+
+run_with_java() {
+  shadow_jar=
+  for candidate in "$APP_HOME"/build/libs/*with-dependencies.jar; do
+    if [ -f "$candidate" ]; then
+      shadow_jar="$candidate"
+      break
+    fi
+  done
+
+  if [ -n "$shadow_jar" ]; then
+    exec java -jar "$shadow_jar" "$@"
+  fi
+
+  if [ ! -f "$BUILD_CLASSES/App.class" ] || [ ! -f "$LOCAL_LIB" ]; then
+    return 1
+  fi
+
+  dep_cache=$(find_dependency_cache_dir || true)
+  if [ -z "${dep_cache:-}" ]; then
+    return 1
+  fi
+
+  resources_dir=
+  if [ -d "$SOURCE_RESOURCES" ]; then
+    resources_dir="$SOURCE_RESOURCES"
+  elif [ -d "$BUILD_RESOURCES" ]; then
+    resources_dir="$BUILD_RESOURCES"
+  else
+    return 1
+  fi
+
+  deps=$(find "$dep_cache" -type f -name '*.jar' | LC_ALL=C sort | tr '\n' ':')
+  classpath="$BUILD_CLASSES:$LOCAL_LIB:$resources_dir"
+  if [ -n "$deps" ]; then
+    classpath="$classpath:${deps%:}"
+  fi
+
+  exec java -cp "$classpath" App "$@"
+}
+
+if [ "${SYNTHEA_DISABLE_IBD_CUMULUS_NOTE_FIX:-0}" != "1" ]; then
+  ibd_cumulus_mapping=$(find_ibd_cumulus_mapping || true)
+  if [ -n "${ibd_cumulus_mapping:-}" ]; then
+    set -- "$@" -fm "$ibd_cumulus_mapping"
+  fi
+fi
+
+if [ "${SYNTHEA_FORCE_GRADLE:-0}" != "1" ]; then
+  if run_with_java "$@"; then
+    exit 0
+  fi
+fi
+
+if [ -z "${GRADLE_USER_HOME:-}" ]; then
+  if [ -d "$APP_HOME/../.gradle" ]; then
+    GRADLE_USER_HOME="$APP_HOME/../.gradle"
+  else
+    GRADLE_USER_HOME="$APP_HOME/.gradle"
+  fi
+  export GRADLE_USER_HOME
+fi
+
+if [ $# -eq 0 ]; then
+  exec "$APP_HOME/gradlew" run
+fi
+
+SYNTHEA_ARGS=
+for arg in "$@"; do
+  SYNTHEA_ARGS=$SYNTHEA_ARGS\'$arg\',
+done
+
+exec "$APP_HOME/gradlew" run -Params="[$SYNTHEA_ARGS]"

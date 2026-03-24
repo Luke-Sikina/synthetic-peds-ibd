@@ -1,0 +1,1561 @@
+{
+  "name": "pediatric_ibd_build_note_extraction_support",
+  "states": {
+    "Initial": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_include_phenotype_detail",
+      "value": "no",
+      "direct_transition": "Clear_Diagnosis_Date_Mode"
+    },
+    "Clear_Diagnosis_Date_Mode": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_diagnosis_date_mode",
+      "value": "none",
+      "direct_transition": "Clear_Endoscopy_Date_Mode"
+    },
+    "Clear_Endoscopy_Date_Mode": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_endoscopy_date_mode",
+      "value": "none",
+      "direct_transition": "Clear_First_Med_Date_Mode"
+    },
+    "Clear_First_Med_Date_Mode": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_first_med_date_mode",
+      "value": "none",
+      "direct_transition": "Clear_First_Anti_TNF_Date_Mode"
+    },
+    "Clear_First_Anti_TNF_Date_Mode": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_first_antitnf_date_mode",
+      "value": "none",
+      "direct_transition": "Clear_Surgery_Date_Mode"
+    },
+    "Clear_Surgery_Date_Mode": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_surgery_date_mode",
+      "value": "none",
+      "direct_transition": "Clear_Diagnosis_Date_Shift"
+    },
+    "Clear_Diagnosis_Date_Shift": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_diagnosis_date_shift_days",
+      "value": 0,
+      "direct_transition": "Clear_Endoscopy_Date_Shift"
+    },
+    "Clear_Endoscopy_Date_Shift": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_endoscopy_date_shift_days",
+      "value": 0,
+      "direct_transition": "Clear_First_Med_Date_Shift"
+    },
+    "Clear_First_Med_Date_Shift": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_first_med_date_shift_days",
+      "value": 0,
+      "direct_transition": "Clear_First_Anti_TNF_Date_Shift"
+    },
+    "Clear_First_Anti_TNF_Date_Shift": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_first_antitnf_date_shift_days",
+      "value": 0,
+      "direct_transition": "Clear_Surgery_Date_Shift"
+    },
+    "Clear_Surgery_Date_Shift": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_surgery_date_shift_days",
+      "value": 0,
+      "direct_transition": "Clear_Response_Assessment"
+    },
+    "Clear_Response_Assessment": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_response_assessment",
+      "value": "",
+      "direct_transition": "Build_Phenotype_Detail"
+    },
+    "Build_Phenotype_Detail": {
+      "type": "Simple",
+      "conditional_transition": [
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_chart_phenotype_coverage",
+            "operator": "==",
+            "value": "none"
+          },
+          "transition": "Route_Timeline_Profile"
+        },
+        {
+          "condition": {
+            "condition_type": "Or",
+            "conditions": [
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_note_context_mode",
+                "operator": "==",
+                "value": "colonoscopy"
+              },
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_note_context_mode",
+                "operator": "==",
+                "value": "subtype_review"
+              }
+            ]
+          },
+          "transition": "Set_Phenotype_Detail_Yes"
+        },
+        {
+          "condition": {
+            "condition_type": "And",
+            "conditions": [
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_chart_phenotype_coverage",
+                "operator": "==",
+                "value": "present"
+              },
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_note_context_mode",
+                "operator": "==",
+                "value": "maintenance"
+              }
+            ]
+          },
+          "transition": "Set_Phenotype_Detail_Yes"
+        },
+        {
+          "transition": "Route_Timeline_Profile"
+        }
+      ]
+    },
+    "Set_Phenotype_Detail_Yes": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_include_phenotype_detail",
+      "value": "yes",
+      "direct_transition": "Route_Timeline_Profile"
+    },
+    "Route_Timeline_Profile": {
+      "type": "Simple",
+      "conditional_transition": [
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_note_context_mode",
+            "operator": "==",
+            "value": "initial_consult"
+          },
+          "transition": "Initial_Consult_Timeline"
+        },
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_note_context_mode",
+            "operator": "==",
+            "value": "colonoscopy"
+          },
+          "transition": "Colonoscopy_Timeline"
+        },
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_note_context_mode",
+            "operator": "==",
+            "value": "maintenance"
+          },
+          "transition": "Maintenance_Timeline"
+        },
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_note_context_mode",
+            "operator": "==",
+            "value": "outpatient_flare"
+          },
+          "transition": "Outpatient_Flare_Timeline"
+        },
+        {
+          "condition": {
+            "condition_type": "Or",
+            "conditions": [
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_note_context_mode",
+                "operator": "==",
+                "value": "severe_flare_progress"
+              },
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_note_context_mode",
+                "operator": "==",
+                "value": "severe_flare_discharge"
+              },
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_note_context_mode",
+                "operator": "==",
+                "value": "severe_flare_preop"
+              }
+            ]
+          },
+          "transition": "Severe_Flare_Timeline"
+        },
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_note_context_mode",
+            "operator": "==",
+            "value": "operative"
+          },
+          "transition": "Operative_Timeline"
+        },
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_note_context_mode",
+            "operator": "==",
+            "value": "surgery_discharge"
+          },
+          "transition": "Surgery_Discharge_Timeline"
+        },
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_note_context_mode",
+            "operator": "==",
+            "value": "postop_followup"
+          },
+          "transition": "Postop_Followup_Timeline"
+        },
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_note_context_mode",
+            "operator": "==",
+            "value": "subtype_review"
+          },
+          "transition": "Subtype_Review_Timeline"
+        },
+        {
+          "transition": "Build_Response_Assessment"
+        }
+      ]
+    },
+    "Initial_Consult_Timeline": {
+      "type": "Simple",
+      "conditional_transition": [
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_external_records_missing",
+            "operator": "==",
+            "value": true
+          },
+          "transition": "Build_Response_Assessment"
+        },
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_chart_date_coverage",
+            "operator": "==",
+            "value": "rich"
+          },
+          "transition": "Set_Initial_Consult_Diagnosis_Date"
+        },
+        {
+          "transition": "Build_Response_Assessment"
+        }
+      ]
+    },
+    "Set_Initial_Consult_Diagnosis_Date": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_diagnosis_date_mode",
+      "value": "exact",
+      "direct_transition": "Build_Response_Assessment"
+    },
+    "Colonoscopy_Timeline": {
+      "type": "Simple",
+      "conditional_transition": [
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_chart_date_coverage",
+            "operator": "==",
+            "value": "sparse"
+          },
+          "transition": "Build_Response_Assessment"
+        },
+        {
+          "transition": "Set_Colonoscopy_Endoscopy_Date"
+        }
+      ]
+    },
+    "Set_Colonoscopy_Endoscopy_Date": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_endoscopy_date_mode",
+      "value": "exact",
+      "direct_transition": "Colonoscopy_Diagnosis_Check"
+    },
+    "Colonoscopy_Diagnosis_Check": {
+      "type": "Simple",
+      "conditional_transition": [
+        {
+          "condition": {
+            "condition_type": "And",
+            "conditions": [
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_chart_date_coverage",
+                "operator": "==",
+                "value": "rich"
+              },
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_external_records_missing",
+                "operator": "==",
+                "value": false
+              }
+            ]
+          },
+          "transition": "Set_Colonoscopy_Diagnosis_Date"
+        },
+        {
+          "transition": "Build_Response_Assessment"
+        }
+      ]
+    },
+    "Set_Colonoscopy_Diagnosis_Date": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_diagnosis_date_mode",
+      "value": "exact",
+      "direct_transition": "Build_Response_Assessment"
+    },
+    "Maintenance_Timeline": {
+      "type": "Simple",
+      "conditional_transition": [
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_chart_date_coverage",
+            "operator": "==",
+            "value": "rich"
+          },
+          "transition": "Maintenance_Rich_Diagnosis_Check"
+        },
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_chart_date_coverage",
+            "operator": "==",
+            "value": "mixed"
+          },
+          "transition": "Maintenance_Mixed_First_Med_Check"
+        },
+        {
+          "transition": "Build_Response_Assessment"
+        }
+      ]
+    },
+    "Maintenance_Rich_Diagnosis_Check": {
+      "type": "Simple",
+      "conditional_transition": [
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_external_records_missing",
+            "operator": "==",
+            "value": true
+          },
+          "transition": "Maintenance_Rich_First_Med_Check"
+        },
+        {
+          "transition": "Set_Maintenance_Rich_Diagnosis_Date"
+        }
+      ]
+    },
+    "Set_Maintenance_Rich_Diagnosis_Date": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_diagnosis_date_mode",
+      "value": "exact",
+      "direct_transition": "Maintenance_Rich_Date_Noise_Check"
+    },
+    "Maintenance_Rich_Date_Noise_Check": {
+      "type": "Simple",
+      "conditional_transition": [
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_chart_minor_date_noise",
+            "operator": "==",
+            "value": true
+          },
+          "transition": "Set_Maintenance_Rich_Diagnosis_Date_Approx"
+        },
+        {
+          "transition": "Maintenance_Rich_First_Med_Check"
+        }
+      ]
+    },
+    "Set_Maintenance_Rich_Diagnosis_Date_Approx": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_diagnosis_date_mode",
+      "value": "approx",
+      "direct_transition": "Set_Maintenance_Rich_Diagnosis_Shift"
+    },
+    "Set_Maintenance_Rich_Diagnosis_Shift": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_diagnosis_date_shift_days",
+      "value": 7,
+      "direct_transition": "Maintenance_Rich_First_Med_Check"
+    },
+    "Maintenance_Rich_First_Med_Check": {
+      "type": "Simple",
+      "conditional_transition": [
+        {
+          "condition": {
+            "condition_type": "Or",
+            "conditions": [
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_external_initial_note_only_mode",
+                "operator": "==",
+                "value": "none"
+              },
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_external_initial_note_only_mode",
+                "operator": "==",
+                "value": "workup_only"
+              }
+            ]
+          },
+          "transition": "Set_Maintenance_Rich_First_Med_Date"
+        },
+        {
+          "transition": "Maintenance_Rich_First_Anti_TNF_Check"
+        }
+      ]
+    },
+    "Set_Maintenance_Rich_First_Med_Date": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_first_med_date_mode",
+      "value": "exact",
+      "direct_transition": "Maintenance_Rich_First_Med_Noise_Check"
+    },
+    "Maintenance_Rich_First_Med_Noise_Check": {
+      "type": "Simple",
+      "conditional_transition": [
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_chart_minor_date_noise",
+            "operator": "==",
+            "value": true
+          },
+          "transition": "Set_Maintenance_Rich_First_Med_Approx"
+        },
+        {
+          "transition": "Maintenance_Rich_First_Anti_TNF_Check"
+        }
+      ]
+    },
+    "Set_Maintenance_Rich_First_Med_Approx": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_first_med_date_mode",
+      "value": "approx",
+      "direct_transition": "Set_Maintenance_Rich_First_Med_Shift"
+    },
+    "Set_Maintenance_Rich_First_Med_Shift": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_first_med_date_shift_days",
+      "value": 14,
+      "direct_transition": "Maintenance_Rich_First_Anti_TNF_Check"
+    },
+    "Maintenance_Rich_First_Anti_TNF_Check": {
+      "type": "Simple",
+      "conditional_transition": [
+        {
+          "condition": {
+            "condition_type": "Or",
+            "conditions": [
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_external_initial_note_only_mode",
+                "operator": "==",
+                "value": "none"
+              },
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_external_initial_note_only_mode",
+                "operator": "==",
+                "value": "workup_only"
+              }
+            ]
+          },
+          "transition": "Set_Maintenance_Rich_First_Anti_TNF_Date"
+        },
+        {
+          "transition": "Build_Response_Assessment"
+        }
+      ]
+    },
+    "Set_Maintenance_Rich_First_Anti_TNF_Date": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_first_antitnf_date_mode",
+      "value": "exact",
+      "direct_transition": "Maintenance_Rich_Anti_TNF_Noise_Check"
+    },
+    "Maintenance_Rich_Anti_TNF_Noise_Check": {
+      "type": "Simple",
+      "conditional_transition": [
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_chart_minor_date_noise",
+            "operator": "==",
+            "value": true
+          },
+          "transition": "Set_Maintenance_Rich_First_Anti_TNF_Approx"
+        },
+        {
+          "transition": "Build_Response_Assessment"
+        }
+      ]
+    },
+    "Set_Maintenance_Rich_First_Anti_TNF_Approx": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_first_antitnf_date_mode",
+      "value": "approx",
+      "direct_transition": "Set_Maintenance_Rich_First_Anti_TNF_Shift"
+    },
+    "Set_Maintenance_Rich_First_Anti_TNF_Shift": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_first_antitnf_date_shift_days",
+      "value": 7,
+      "direct_transition": "Build_Response_Assessment"
+    },
+    "Maintenance_Mixed_First_Med_Check": {
+      "type": "Simple",
+      "conditional_transition": [
+        {
+          "condition": {
+            "condition_type": "Or",
+            "conditions": [
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_external_initial_note_only_mode",
+                "operator": "==",
+                "value": "none"
+              },
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_external_initial_note_only_mode",
+                "operator": "==",
+                "value": "workup_only"
+              }
+            ]
+          },
+          "transition": "Set_Maintenance_Mixed_First_Med_Date"
+        },
+        {
+          "transition": "Maintenance_Mixed_First_Anti_TNF_Check"
+        }
+      ]
+    },
+    "Set_Maintenance_Mixed_First_Med_Date": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_first_med_date_mode",
+      "value": "exact",
+      "direct_transition": "Maintenance_Mixed_First_Med_Noise_Check"
+    },
+    "Maintenance_Mixed_First_Med_Noise_Check": {
+      "type": "Simple",
+      "conditional_transition": [
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_chart_minor_date_noise",
+            "operator": "==",
+            "value": true
+          },
+          "transition": "Set_Maintenance_Mixed_First_Med_Approx"
+        },
+        {
+          "transition": "Maintenance_Mixed_First_Anti_TNF_Check"
+        }
+      ]
+    },
+    "Set_Maintenance_Mixed_First_Med_Approx": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_first_med_date_mode",
+      "value": "approx",
+      "direct_transition": "Set_Maintenance_Mixed_First_Med_Shift"
+    },
+    "Set_Maintenance_Mixed_First_Med_Shift": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_first_med_date_shift_days",
+      "value": 14,
+      "direct_transition": "Maintenance_Mixed_First_Anti_TNF_Check"
+    },
+    "Maintenance_Mixed_First_Anti_TNF_Check": {
+      "type": "Simple",
+      "conditional_transition": [
+        {
+          "condition": {
+            "condition_type": "Or",
+            "conditions": [
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_external_initial_note_only_mode",
+                "operator": "==",
+                "value": "none"
+              },
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_external_initial_note_only_mode",
+                "operator": "==",
+                "value": "workup_only"
+              }
+            ]
+          },
+          "transition": "Set_Maintenance_Mixed_First_Anti_TNF_Date"
+        },
+        {
+          "transition": "Build_Response_Assessment"
+        }
+      ]
+    },
+    "Set_Maintenance_Mixed_First_Anti_TNF_Date": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_first_antitnf_date_mode",
+      "value": "exact",
+      "direct_transition": "Maintenance_Mixed_Anti_TNF_Noise_Check"
+    },
+    "Maintenance_Mixed_Anti_TNF_Noise_Check": {
+      "type": "Simple",
+      "conditional_transition": [
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_chart_minor_date_noise",
+            "operator": "==",
+            "value": true
+          },
+          "transition": "Set_Maintenance_Mixed_First_Anti_TNF_Approx"
+        },
+        {
+          "transition": "Build_Response_Assessment"
+        }
+      ]
+    },
+    "Set_Maintenance_Mixed_First_Anti_TNF_Approx": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_first_antitnf_date_mode",
+      "value": "approx",
+      "direct_transition": "Set_Maintenance_Mixed_First_Anti_TNF_Shift"
+    },
+    "Set_Maintenance_Mixed_First_Anti_TNF_Shift": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_first_antitnf_date_shift_days",
+      "value": 7,
+      "direct_transition": "Build_Response_Assessment"
+    },
+    "Outpatient_Flare_Timeline": {
+      "type": "Simple",
+      "conditional_transition": [
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_chart_date_coverage",
+            "operator": "==",
+            "value": "rich"
+          },
+          "transition": "Outpatient_Flare_Diagnosis_Check"
+        },
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_chart_date_coverage",
+            "operator": "==",
+            "value": "mixed"
+          },
+          "transition": "Outpatient_Flare_First_Anti_TNF_Check"
+        },
+        {
+          "transition": "Build_Response_Assessment"
+        }
+      ]
+    },
+    "Outpatient_Flare_Diagnosis_Check": {
+      "type": "Simple",
+      "conditional_transition": [
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_external_records_missing",
+            "operator": "==",
+            "value": true
+          },
+          "transition": "Outpatient_Flare_First_Anti_TNF_Check"
+        },
+        {
+          "transition": "Set_Outpatient_Flare_Diagnosis_Date"
+        }
+      ]
+    },
+    "Set_Outpatient_Flare_Diagnosis_Date": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_diagnosis_date_mode",
+      "value": "exact",
+      "direct_transition": "Outpatient_Flare_Diagnosis_Noise_Check"
+    },
+    "Outpatient_Flare_Diagnosis_Noise_Check": {
+      "type": "Simple",
+      "conditional_transition": [
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_chart_minor_date_noise",
+            "operator": "==",
+            "value": true
+          },
+          "transition": "Set_Outpatient_Flare_Diagnosis_Approx"
+        },
+        {
+          "transition": "Outpatient_Flare_First_Anti_TNF_Check"
+        }
+      ]
+    },
+    "Set_Outpatient_Flare_Diagnosis_Approx": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_diagnosis_date_mode",
+      "value": "approx",
+      "direct_transition": "Set_Outpatient_Flare_Diagnosis_Shift"
+    },
+    "Set_Outpatient_Flare_Diagnosis_Shift": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_diagnosis_date_shift_days",
+      "value": -7,
+      "direct_transition": "Outpatient_Flare_First_Anti_TNF_Check"
+    },
+    "Outpatient_Flare_First_Anti_TNF_Check": {
+      "type": "Simple",
+      "conditional_transition": [
+        {
+          "condition": {
+            "condition_type": "Or",
+            "conditions": [
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_external_initial_note_only_mode",
+                "operator": "==",
+                "value": "none"
+              },
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_external_initial_note_only_mode",
+                "operator": "==",
+                "value": "workup_only"
+              }
+            ]
+          },
+          "transition": "Set_Outpatient_Flare_First_Anti_TNF_Date"
+        },
+        {
+          "transition": "Build_Response_Assessment"
+        }
+      ]
+    },
+    "Set_Outpatient_Flare_First_Anti_TNF_Date": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_first_antitnf_date_mode",
+      "value": "exact",
+      "direct_transition": "Outpatient_Flare_Anti_TNF_Noise_Check"
+    },
+    "Outpatient_Flare_Anti_TNF_Noise_Check": {
+      "type": "Simple",
+      "conditional_transition": [
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_chart_minor_date_noise",
+            "operator": "==",
+            "value": true
+          },
+          "transition": "Set_Outpatient_Flare_First_Anti_TNF_Approx"
+        },
+        {
+          "transition": "Build_Response_Assessment"
+        }
+      ]
+    },
+    "Set_Outpatient_Flare_First_Anti_TNF_Approx": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_first_antitnf_date_mode",
+      "value": "approx",
+      "direct_transition": "Set_Outpatient_Flare_First_Anti_TNF_Shift"
+    },
+    "Set_Outpatient_Flare_First_Anti_TNF_Shift": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_first_antitnf_date_shift_days",
+      "value": -14,
+      "direct_transition": "Build_Response_Assessment"
+    },
+    "Severe_Flare_Timeline": {
+      "type": "Simple",
+      "conditional_transition": [
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_chart_date_coverage",
+            "operator": "==",
+            "value": "rich"
+          },
+          "transition": "Severe_Flare_First_Anti_TNF_Check"
+        },
+        {
+          "transition": "Build_Response_Assessment"
+        }
+      ]
+    },
+    "Severe_Flare_First_Anti_TNF_Check": {
+      "type": "Simple",
+      "conditional_transition": [
+        {
+          "condition": {
+            "condition_type": "Or",
+            "conditions": [
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_external_initial_note_only_mode",
+                "operator": "==",
+                "value": "none"
+              },
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_external_initial_note_only_mode",
+                "operator": "==",
+                "value": "workup_only"
+              }
+            ]
+          },
+          "transition": "Set_Severe_Flare_First_Anti_TNF_Date"
+        },
+        {
+          "transition": "Build_Response_Assessment"
+        }
+      ]
+    },
+    "Set_Severe_Flare_First_Anti_TNF_Date": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_first_antitnf_date_mode",
+      "value": "exact",
+      "direct_transition": "Severe_Flare_Anti_TNF_Noise_Check"
+    },
+    "Severe_Flare_Anti_TNF_Noise_Check": {
+      "type": "Simple",
+      "conditional_transition": [
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_chart_minor_date_noise",
+            "operator": "==",
+            "value": true
+          },
+          "transition": "Set_Severe_Flare_First_Anti_TNF_Approx"
+        },
+        {
+          "transition": "Build_Response_Assessment"
+        }
+      ]
+    },
+    "Set_Severe_Flare_First_Anti_TNF_Approx": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_first_antitnf_date_mode",
+      "value": "approx",
+      "direct_transition": "Set_Severe_Flare_First_Anti_TNF_Shift"
+    },
+    "Set_Severe_Flare_First_Anti_TNF_Shift": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_first_antitnf_date_shift_days",
+      "value": 7,
+      "direct_transition": "Build_Response_Assessment"
+    },
+    "Operative_Timeline": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_surgery_date_mode",
+      "value": "exact",
+      "direct_transition": "Build_Response_Assessment"
+    },
+    "Surgery_Discharge_Timeline": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_surgery_date_mode",
+      "value": "exact",
+      "direct_transition": "Build_Response_Assessment"
+    },
+    "Postop_Followup_Timeline": {
+      "type": "Simple",
+      "conditional_transition": [
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_chart_date_coverage",
+            "operator": "==",
+            "value": "sparse"
+          },
+          "transition": "Build_Response_Assessment"
+        },
+        {
+          "transition": "Set_Postop_Followup_Surgery_Date"
+        }
+      ]
+    },
+    "Set_Postop_Followup_Surgery_Date": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_surgery_date_mode",
+      "value": "exact",
+      "direct_transition": "Postop_Followup_Surgery_Noise_Check"
+    },
+    "Postop_Followup_Surgery_Noise_Check": {
+      "type": "Simple",
+      "conditional_transition": [
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_chart_minor_date_noise",
+            "operator": "==",
+            "value": true
+          },
+          "transition": "Set_Postop_Followup_Surgery_Approx"
+        },
+        {
+          "transition": "Build_Response_Assessment"
+        }
+      ]
+    },
+    "Set_Postop_Followup_Surgery_Approx": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_surgery_date_mode",
+      "value": "approx",
+      "direct_transition": "Set_Postop_Followup_Surgery_Shift"
+    },
+    "Set_Postop_Followup_Surgery_Shift": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_surgery_date_shift_days",
+      "value": 7,
+      "direct_transition": "Build_Response_Assessment"
+    },
+    "Subtype_Review_Timeline": {
+      "type": "Simple",
+      "conditional_transition": [
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_chart_date_coverage",
+            "operator": "==",
+            "value": "rich"
+          },
+          "transition": "Subtype_Review_Rich_Diagnosis_Check"
+        },
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_chart_date_coverage",
+            "operator": "==",
+            "value": "mixed"
+          },
+          "transition": "Subtype_Review_Mixed_Diagnosis_Check"
+        },
+        {
+          "transition": "Build_Response_Assessment"
+        }
+      ]
+    },
+    "Subtype_Review_Rich_Diagnosis_Check": {
+      "type": "Simple",
+      "conditional_transition": [
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_external_records_missing",
+            "operator": "==",
+            "value": true
+          },
+          "transition": "Set_Subtype_Review_Rich_Endoscopy_Date"
+        },
+        {
+          "transition": "Set_Subtype_Review_Rich_Diagnosis_Date"
+        }
+      ]
+    },
+    "Set_Subtype_Review_Rich_Diagnosis_Date": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_diagnosis_date_mode",
+      "value": "exact",
+      "direct_transition": "Subtype_Review_Rich_Diagnosis_Noise_Check"
+    },
+    "Subtype_Review_Rich_Diagnosis_Noise_Check": {
+      "type": "Simple",
+      "conditional_transition": [
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_chart_minor_date_noise",
+            "operator": "==",
+            "value": true
+          },
+          "transition": "Set_Subtype_Review_Rich_Diagnosis_Approx"
+        },
+        {
+          "transition": "Set_Subtype_Review_Rich_Endoscopy_Date"
+        }
+      ]
+    },
+    "Set_Subtype_Review_Rich_Diagnosis_Approx": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_diagnosis_date_mode",
+      "value": "approx",
+      "direct_transition": "Set_Subtype_Review_Rich_Diagnosis_Shift"
+    },
+    "Set_Subtype_Review_Rich_Diagnosis_Shift": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_diagnosis_date_shift_days",
+      "value": 14,
+      "direct_transition": "Set_Subtype_Review_Rich_Endoscopy_Date"
+    },
+    "Set_Subtype_Review_Rich_Endoscopy_Date": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_endoscopy_date_mode",
+      "value": "exact",
+      "direct_transition": "Subtype_Review_Rich_Endoscopy_Noise_Check"
+    },
+    "Subtype_Review_Rich_Endoscopy_Noise_Check": {
+      "type": "Simple",
+      "conditional_transition": [
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_chart_minor_date_noise",
+            "operator": "==",
+            "value": true
+          },
+          "transition": "Set_Subtype_Review_Rich_Endoscopy_Approx"
+        },
+        {
+          "transition": "Subtype_Review_Rich_First_Med_Check"
+        }
+      ]
+    },
+    "Set_Subtype_Review_Rich_Endoscopy_Approx": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_endoscopy_date_mode",
+      "value": "approx",
+      "direct_transition": "Set_Subtype_Review_Rich_Endoscopy_Shift"
+    },
+    "Set_Subtype_Review_Rich_Endoscopy_Shift": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_endoscopy_date_shift_days",
+      "value": 7,
+      "direct_transition": "Subtype_Review_Rich_First_Med_Check"
+    },
+    "Subtype_Review_Rich_First_Med_Check": {
+      "type": "Simple",
+      "conditional_transition": [
+        {
+          "condition": {
+            "condition_type": "Or",
+            "conditions": [
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_external_initial_note_only_mode",
+                "operator": "==",
+                "value": "none"
+              },
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_external_initial_note_only_mode",
+                "operator": "==",
+                "value": "workup_only"
+              }
+            ]
+          },
+          "transition": "Set_Subtype_Review_Rich_First_Med_Date"
+        },
+        {
+          "transition": "Build_Response_Assessment"
+        }
+      ]
+    },
+    "Set_Subtype_Review_Rich_First_Med_Date": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_first_med_date_mode",
+      "value": "exact",
+      "direct_transition": "Subtype_Review_Rich_First_Med_Noise_Check"
+    },
+    "Subtype_Review_Rich_First_Med_Noise_Check": {
+      "type": "Simple",
+      "conditional_transition": [
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_chart_minor_date_noise",
+            "operator": "==",
+            "value": true
+          },
+          "transition": "Set_Subtype_Review_Rich_First_Med_Approx"
+        },
+        {
+          "transition": "Build_Response_Assessment"
+        }
+      ]
+    },
+    "Set_Subtype_Review_Rich_First_Med_Approx": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_first_med_date_mode",
+      "value": "approx",
+      "direct_transition": "Set_Subtype_Review_Rich_First_Med_Shift"
+    },
+    "Set_Subtype_Review_Rich_First_Med_Shift": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_first_med_date_shift_days",
+      "value": 14,
+      "direct_transition": "Build_Response_Assessment"
+    },
+    "Subtype_Review_Mixed_Diagnosis_Check": {
+      "type": "Simple",
+      "conditional_transition": [
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_external_records_missing",
+            "operator": "==",
+            "value": true
+          },
+          "transition": "Set_Subtype_Review_Mixed_Endoscopy_Date"
+        },
+        {
+          "transition": "Set_Subtype_Review_Mixed_Diagnosis_Date"
+        }
+      ]
+    },
+    "Set_Subtype_Review_Mixed_Diagnosis_Date": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_diagnosis_date_mode",
+      "value": "approx",
+      "direct_transition": "Set_Subtype_Review_Mixed_Diagnosis_Shift"
+    },
+    "Set_Subtype_Review_Mixed_Diagnosis_Shift": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_diagnosis_date_shift_days",
+      "value": 14,
+      "direct_transition": "Set_Subtype_Review_Mixed_Endoscopy_Date"
+    },
+    "Set_Subtype_Review_Mixed_Endoscopy_Date": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_endoscopy_date_mode",
+      "value": "exact",
+      "direct_transition": "Subtype_Review_Mixed_Endoscopy_Noise_Check"
+    },
+    "Subtype_Review_Mixed_Endoscopy_Noise_Check": {
+      "type": "Simple",
+      "conditional_transition": [
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_chart_minor_date_noise",
+            "operator": "==",
+            "value": true
+          },
+          "transition": "Set_Subtype_Review_Mixed_Endoscopy_Approx"
+        },
+        {
+          "transition": "Build_Response_Assessment"
+        }
+      ]
+    },
+    "Set_Subtype_Review_Mixed_Endoscopy_Approx": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_endoscopy_date_mode",
+      "value": "approx",
+      "direct_transition": "Set_Subtype_Review_Mixed_Endoscopy_Shift"
+    },
+    "Set_Subtype_Review_Mixed_Endoscopy_Shift": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_endoscopy_date_shift_days",
+      "value": 7,
+      "direct_transition": "Build_Response_Assessment"
+    },
+    "Build_Response_Assessment": {
+      "type": "Simple",
+      "conditional_transition": [
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_chart_response_coverage",
+            "operator": "==",
+            "value": "sparse"
+          },
+          "transition": "Terminal"
+        },
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_note_context_mode",
+            "operator": "==",
+            "value": "maintenance"
+          },
+          "transition": "Maintenance_Response"
+        },
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_note_context_mode",
+            "operator": "==",
+            "value": "outpatient_flare"
+          },
+          "transition": "Outpatient_Flare_Response"
+        },
+        {
+          "condition": {
+            "condition_type": "Or",
+            "conditions": [
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_note_context_mode",
+                "operator": "==",
+                "value": "severe_flare_progress"
+              },
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_note_context_mode",
+                "operator": "==",
+                "value": "severe_flare_discharge"
+              },
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_note_context_mode",
+                "operator": "==",
+                "value": "severe_flare_preop"
+              }
+            ]
+          },
+          "transition": "Severe_Flare_Response"
+        },
+        {
+          "condition": {
+            "condition_type": "Or",
+            "conditions": [
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_note_context_mode",
+                "operator": "==",
+                "value": "operative"
+              },
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_note_context_mode",
+                "operator": "==",
+                "value": "surgery_discharge"
+              },
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_note_context_mode",
+                "operator": "==",
+                "value": "postop_followup"
+              }
+            ]
+          },
+          "transition": "Surgery_Response"
+        },
+        {
+          "transition": "Terminal"
+        }
+      ]
+    },
+    "Maintenance_Response": {
+      "type": "Simple",
+      "conditional_transition": [
+        {
+          "condition": {
+            "condition_type": "Or",
+            "conditions": [
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_on_infliximab",
+                "operator": "==",
+                "value": true
+              },
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_on_adalimumab",
+                "operator": "==",
+                "value": true
+              }
+            ]
+          },
+          "transition": "Set_Maintenance_Anti_TNF_Response"
+        },
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_on_vedolizumab",
+            "operator": "==",
+            "value": true
+          },
+          "transition": "Set_Maintenance_Vedolizumab_Response"
+        },
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_on_ustekinumab",
+            "operator": "==",
+            "value": true
+          },
+          "transition": "Set_Maintenance_Ustekinumab_Response"
+        },
+        {
+          "condition": {
+            "condition_type": "And",
+            "conditions": [
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_on_mesalamine",
+                "operator": "==",
+                "value": true
+              },
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_chart_response_coverage",
+                "operator": "==",
+                "value": "rich"
+              }
+            ]
+          },
+          "transition": "Set_Maintenance_Mesalamine_Response"
+        },
+        {
+          "transition": "Terminal"
+        }
+      ]
+    },
+    "Set_Maintenance_Anti_TNF_Response": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_response_assessment",
+      "value": "Current anti-TNF therapy has been clinically effective enough to support outpatient maintenance follow-up and steroid taper.",
+      "direct_transition": "Terminal"
+    },
+    "Set_Maintenance_Vedolizumab_Response": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_response_assessment",
+      "value": "Current anti-integrin therapy is providing partial control after prior anti-TNF failure.",
+      "direct_transition": "Terminal"
+    },
+    "Set_Maintenance_Ustekinumab_Response": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_response_assessment",
+      "value": "Current anti-interleukin therapy is providing partial control after prior anti-TNF failure.",
+      "direct_transition": "Terminal"
+    },
+    "Set_Maintenance_Mesalamine_Response": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_response_assessment",
+      "value": "Current aminosalicylate-based therapy has been clinically effective enough for routine follow-up monitoring.",
+      "direct_transition": "Terminal"
+    },
+    "Outpatient_Flare_Response": {
+      "type": "Simple",
+      "conditional_transition": [
+        {
+          "condition": {
+            "condition_type": "Or",
+            "conditions": [
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_failed_infliximab",
+                "operator": "==",
+                "value": true
+              },
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_failed_adalimumab",
+                "operator": "==",
+                "value": true
+              }
+            ]
+          },
+          "transition": "Set_Outpatient_Anti_TNF_Loss_Response"
+        },
+        {
+          "condition": {
+            "condition_type": "Or",
+            "conditions": [
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_on_vedolizumab",
+                "operator": "==",
+                "value": true
+              },
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_on_ustekinumab",
+                "operator": "==",
+                "value": true
+              }
+            ]
+          },
+          "transition": "Set_Outpatient_Advanced_Therapy_Response"
+        },
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_on_mesalamine",
+            "operator": "==",
+            "value": true
+          },
+          "transition": "Set_Outpatient_Mesalamine_Failure_Response"
+        },
+        {
+          "transition": "Terminal"
+        }
+      ]
+    },
+    "Set_Outpatient_Anti_TNF_Loss_Response": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_response_assessment",
+      "value": "Anti-TNF therapy has had loss of response, so steroid rescue and treatment escalation are being used.",
+      "direct_transition": "Terminal"
+    },
+    "Set_Outpatient_Advanced_Therapy_Response": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_response_assessment",
+      "value": "Current advanced therapy has been only partially effective, with ongoing flare symptoms prompting reassessment.",
+      "direct_transition": "Terminal"
+    },
+    "Set_Outpatient_Mesalamine_Failure_Response": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_response_assessment",
+      "value": "Mesalamine has not maintained control, and corticosteroid rescue is being used during this flare.",
+      "direct_transition": "Terminal"
+    },
+    "Severe_Flare_Response": {
+      "type": "Simple",
+      "conditional_transition": [
+        {
+          "condition": {
+            "condition_type": "Or",
+            "conditions": [
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_on_tacrolimus",
+                "operator": "==",
+                "value": true
+              },
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_on_cyclosporine",
+                "operator": "==",
+                "value": true
+              }
+            ]
+          },
+          "transition": "Set_Severe_Calcineurin_Response"
+        },
+        {
+          "condition": {
+            "condition_type": "Or",
+            "conditions": [
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_failed_infliximab",
+                "operator": "==",
+                "value": true
+              },
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_failed_adalimumab",
+                "operator": "==",
+                "value": true
+              }
+            ]
+          },
+          "transition": "Set_Severe_Anti_TNF_Failure_Response"
+        },
+        {
+          "condition": {
+            "condition_type": "Or",
+            "conditions": [
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_on_infliximab",
+                "operator": "==",
+                "value": true
+              },
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_on_adalimumab",
+                "operator": "==",
+                "value": true
+              }
+            ]
+          },
+          "transition": "Set_Severe_Anti_TNF_Rescue_Response"
+        },
+        {
+          "transition": "Terminal"
+        }
+      ]
+    },
+    "Set_Severe_Calcineurin_Response": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_response_assessment",
+      "value": "Calcineurin rescue is being used as a short-term bridge after corticosteroid-refractory colitis.",
+      "direct_transition": "Terminal"
+    },
+    "Set_Severe_Anti_TNF_Failure_Response": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_response_assessment",
+      "value": "Anti-TNF therapy was ineffective, and severe disease required inpatient rescue treatment.",
+      "direct_transition": "Terminal"
+    },
+    "Set_Severe_Anti_TNF_Rescue_Response": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_response_assessment",
+      "value": "Current anti-TNF rescue is being used for acute severe disease after outpatient treatment failure.",
+      "direct_transition": "Terminal"
+    },
+    "Surgery_Response": {
+      "type": "Simple",
+      "conditional_transition": [
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_is_crohn",
+            "operator": "==",
+            "value": true
+          },
+          "transition": "Set_Surgery_Crohn_Response"
+        },
+        {
+          "transition": "Set_Surgery_Colitis_Response"
+        }
+      ]
+    },
+    "Set_Surgery_Crohn_Response": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_response_assessment",
+      "value": "Prior medical therapy was ineffective, and the disease course ultimately required Ileocecectomy.",
+      "direct_transition": "Terminal"
+    },
+    "Set_Surgery_Colitis_Response": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_response_assessment",
+      "value": "Prior medical therapy was ineffective, and the disease course ultimately required Colectomy.",
+      "direct_transition": "Terminal"
+    },
+    "Terminal": {
+      "type": "Terminal"
+    }
+  },
+  "gmf_version": 2
+}

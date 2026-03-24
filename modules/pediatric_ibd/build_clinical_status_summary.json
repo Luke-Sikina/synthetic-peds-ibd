@@ -1,0 +1,332 @@
+{
+  "name": "pediatric_ibd_build_clinical_status_summary",
+  "states": {
+    "Initial": {
+      "type": "Simple",
+      "conditional_transition": [
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_note_context_mode",
+            "operator": "==",
+            "value": "initial_consult"
+          },
+          "transition": "Initial_Consult_Bowel"
+        },
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_note_context_mode",
+            "operator": "==",
+            "value": "colonoscopy"
+          },
+          "transition": "Colonoscopy_Bowel"
+        },
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_note_context_mode",
+            "operator": "==",
+            "value": "maintenance"
+          },
+          "transition": "Maintenance_Bowel"
+        },
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_note_context_mode",
+            "operator": "==",
+            "value": "outpatient_flare"
+          },
+          "transition": "Outpatient_Flare_Bowel"
+        },
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_note_context_mode",
+            "operator": "==",
+            "value": "severe_flare_progress"
+          },
+          "transition": "Severe_Flare_Progress_Bowel"
+        },
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_note_context_mode",
+            "operator": "==",
+            "value": "severe_flare_discharge"
+          },
+          "transition": "Severe_Flare_Discharge_Bowel"
+        },
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_note_context_mode",
+            "operator": "==",
+            "value": "severe_flare_preop"
+          },
+          "transition": "Severe_Flare_Preop_Bowel"
+        },
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_note_context_mode",
+            "operator": "==",
+            "value": "operative"
+          },
+          "transition": "Operative_Bowel"
+        },
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_note_context_mode",
+            "operator": "==",
+            "value": "postop_followup"
+          },
+          "transition": "Postop_Followup_Bowel"
+        },
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_note_context_mode",
+            "operator": "==",
+            "value": "subtype_review"
+          },
+          "transition": "Subtype_Review_Bowel"
+        },
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_note_context_mode",
+            "operator": "==",
+            "value": "surgery_discharge"
+          },
+          "transition": "Surgery_Discharge_Bowel"
+        },
+        {
+          "transition": "Generic_Bowel"
+        }
+      ]
+    },
+    "Initial_Consult_Bowel": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_bowel_pattern",
+      "value": "Family reports about 4 to 6 loose stools each day with 1 to 2 overnight awakenings, urgency, and intermittent blood or mucus when colonic disease is active.",
+      "direct_transition": "Initial_Consult_Symptoms"
+    },
+    "Initial_Consult_Symptoms": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_symptom_status",
+      "value": "Crampy abdominal pain, fatigue, reduced appetite, and recent disruption of school or activity participation have accompanied the weight loss.",
+      "direct_transition": "Initial_Consult_Diet"
+    },
+    "Initial_Consult_Diet": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_diet_status",
+      "value": "Oral intake is below baseline; the family has already limited greasy or high-fiber trigger foods and is focusing on hydration while the diagnostic workup is completed.",
+      "direct_transition": "Terminal"
+    },
+    "Colonoscopy_Bowel": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_bowel_pattern",
+      "value": "Before bowel preparation the patient had persistent loose stools with nocturnal waking and urgency; prep-related output is expected on the procedure day.",
+      "direct_transition": "Colonoscopy_Symptoms"
+    },
+    "Colonoscopy_Symptoms": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_symptom_status",
+      "value": "Underlying abdominal pain, fatigue, and decreased appetite prompted endoscopic evaluation, and no immediate post-procedure complication is documented in this stub note.",
+      "direct_transition": "Colonoscopy_Diet"
+    },
+    "Colonoscopy_Diet": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_diet_status",
+      "value": "Clear-liquid bowel preparation was completed and diet can advance as tolerated after recovery from the procedure.",
+      "direct_transition": "Terminal"
+    },
+    "Maintenance_Bowel": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_bowel_pattern",
+      "value": "Currently closer to baseline with about 1 to 3 stools per day, no routine nocturnal stooling, and little or no urgency or visible rectal bleeding.",
+      "direct_transition": "Maintenance_Symptoms"
+    },
+    "Maintenance_Symptoms": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_symptom_status",
+      "value": "Appetite and energy are improved, abdominal pain is infrequent, and routine school or daily activity participation is returning toward baseline.",
+      "direct_transition": "Maintenance_Diet"
+    },
+    "Maintenance_Diet": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_diet_status",
+      "value": "A regular diet is tolerated with emphasis on weight regain, iron and vitamin repletion, and consistent hydration.",
+      "direct_transition": "Terminal"
+    },
+    "Outpatient_Flare_Bowel": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_bowel_pattern",
+      "value": "The patient is now having about 5 to 7 loose stools per day with 1 to 2 nocturnal stools, recurrent urgency, and intermittent blood or mucus when colonic inflammation is active.",
+      "direct_transition": "Outpatient_Flare_Symptoms"
+    },
+    "Outpatient_Flare_Symptoms": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_symptom_status",
+      "value": "Abdominal pain, fatigue, poor appetite, and reduced participation in school or sports have recurred with this flare.",
+      "direct_transition": "Outpatient_Flare_Diet"
+    },
+    "Outpatient_Flare_Diet": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_diet_status",
+      "value": "Intake is reduced, so a low-residue or bland diet plus oral nutrition supplements and hydration are being encouraged.",
+      "direct_transition": "Terminal"
+    },
+    "Severe_Flare_Progress_Bowel": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_bowel_pattern",
+      "value": "High-volume diarrhea with about 8 to 10 stools per day, nightly wakening, marked urgency, and frequent blood or mucus is present during this admission.",
+      "direct_transition": "Severe_Flare_Progress_Symptoms"
+    },
+    "Severe_Flare_Progress_Symptoms": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_symptom_status",
+      "value": "There is substantial abdominal pain, fatigue, poor sleep, dizziness or weakness from dehydration, and minimal tolerance for usual activity.",
+      "direct_transition": "Severe_Flare_Progress_Diet"
+    },
+    "Severe_Flare_Progress_Diet": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_diet_status",
+      "value": "Oral intake is poor and nutrition support is needed; IV fluids and low-residue or clear-liquid advancement are being used as tolerated.",
+      "direct_transition": "Terminal"
+    },
+    "Severe_Flare_Discharge_Bowel": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_bowel_pattern",
+      "value": "Bowel frequency has improved but remains above baseline at roughly 4 to 6 stools per day with less nocturnal waking and less visible blood than at admission.",
+      "direct_transition": "Severe_Flare_Discharge_Symptoms"
+    },
+    "Severe_Flare_Discharge_Symptoms": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_symptom_status",
+      "value": "Pain, fatigue, and dehydration have improved enough for discharge, but the patient remains below baseline and needs close monitoring for relapse.",
+      "direct_transition": "Severe_Flare_Discharge_Diet"
+    },
+    "Severe_Flare_Discharge_Diet": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_diet_status",
+      "value": "The patient is tolerating oral hydration and a low-residue diet, with supplements encouraged until appetite and weight recover.",
+      "direct_transition": "Terminal"
+    },
+    "Severe_Flare_Preop_Bowel": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_bowel_pattern",
+      "value": "Despite rescue therapy the patient continues to have frequent loose or bloody stools with nocturnal wakening and ongoing urgency.",
+      "direct_transition": "Severe_Flare_Preop_Symptoms"
+    },
+    "Severe_Flare_Preop_Symptoms": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_symptom_status",
+      "value": "Severe abdominal pain, fatigue, poor intake, and loss of normal daily function remain refractory, prompting operative planning.",
+      "direct_transition": "Severe_Flare_Preop_Diet"
+    },
+    "Severe_Flare_Preop_Diet": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_diet_status",
+      "value": "Oral intake remains limited and perioperative hydration plus nutrition optimization are being maintained.",
+      "direct_transition": "Terminal"
+    },
+    "Operative_Bowel": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_bowel_pattern",
+      "value": "Preoperative bowel symptoms were medically refractory with frequent stooling and nocturnal waking; immediate postoperative bowel function is not yet re-established in the operative note itself.",
+      "direct_transition": "Operative_Symptoms"
+    },
+    "Operative_Symptoms": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_symptom_status",
+      "value": "Surgery was pursued after persistent pain, fatigue, and inflammatory activity despite prior escalation of medical therapy.",
+      "direct_transition": "Operative_Diet"
+    },
+    "Operative_Diet": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_diet_status",
+      "value": "The patient is perioperative and NPO or on restricted intake, with planned gradual diet advancement and supplemental nutrition after surgery.",
+      "direct_transition": "Terminal"
+    },
+    "Postop_Followup_Bowel": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_bowel_pattern",
+      "value": "Bowel or ostomy output is more predictable than before surgery, with fewer overnight awakenings and improving tolerance of daily routines.",
+      "direct_transition": "Postop_Followup_Symptoms"
+    },
+    "Postop_Followup_Symptoms": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_symptom_status",
+      "value": "Incisional discomfort is improving, energy is slowly returning, and no new systemic red flags are reported at this recovery visit.",
+      "direct_transition": "Postop_Followup_Diet"
+    },
+    "Postop_Followup_Diet": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_diet_status",
+      "value": "Diet is being advanced carefully with focus on protein, calories, hydration, and adjustment to stool or ostomy output.",
+      "direct_transition": "Terminal"
+    },
+    "Subtype_Review_Bowel": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_bowel_pattern",
+      "value": "Persistent loose stools with nocturnal waking, urgency, and intermittent blood or mucus prompted repeat endoscopic reassessment.",
+      "direct_transition": "Subtype_Review_Symptoms"
+    },
+    "Subtype_Review_Symptoms": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_symptom_status",
+      "value": "Symptoms and early treatment response have remained concerning enough to revisit the initial phenotype assignment.",
+      "direct_transition": "Subtype_Review_Diet"
+    },
+    "Subtype_Review_Diet": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_diet_status",
+      "value": "Appetite remains inconsistent and intake is still symptom-limited, so nutrition status is being reassessed along with repeat staging.",
+      "direct_transition": "Terminal"
+    },
+    "Surgery_Discharge_Bowel": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_bowel_pattern",
+      "value": "Postoperative bowel or ostomy output is present and being monitored, with fewer overnight symptoms than before surgery.",
+      "direct_transition": "Surgery_Discharge_Symptoms"
+    },
+    "Surgery_Discharge_Symptoms": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_symptom_status",
+      "value": "Pain is controlled on discharge medications, fatigue persists but is improving, and no acute postoperative instability is documented at discharge.",
+      "direct_transition": "Surgery_Discharge_Diet"
+    },
+    "Surgery_Discharge_Diet": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_diet_status",
+      "value": "The patient is leaving on a low-residue postoperative diet with hydration goals, gradual advancement, and nutrition supplements as needed.",
+      "direct_transition": "Terminal"
+    },
+    "Generic_Bowel": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_bowel_pattern",
+      "value": "Bowel frequency, urgency, and nocturnal stooling are being monitored as part of longitudinal IBD care.",
+      "direct_transition": "Generic_Symptoms"
+    },
+    "Generic_Symptoms": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_symptom_status",
+      "value": "Abdominal pain, appetite, energy, and daily function are being reviewed in the current IBD encounter.",
+      "direct_transition": "Generic_Diet"
+    },
+    "Generic_Diet": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_diet_status",
+      "value": "Diet tolerance, hydration, and nutrition support are being reassessed alongside disease activity.",
+      "direct_transition": "Terminal"
+    },
+    "Terminal": {
+      "type": "Terminal"
+    }
+  },
+  "gmf_version": 2
+}

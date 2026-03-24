@@ -1,0 +1,714 @@
+{
+  "name": "pediatric_ibd_build_current_regimen_summary",
+  "states": {
+    "Initial": {
+      "type": "Simple",
+      "conditional_transition": [
+        {
+          "condition": {
+            "condition_type": "And",
+            "conditions": [
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_on_tacrolimus",
+                "operator": "==",
+                "value": true
+              },
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_on_steroid",
+                "operator": "==",
+                "value": true
+              }
+            ]
+          },
+          "transition": "Set_Tacrolimus_Steroid"
+        },
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_on_tacrolimus",
+            "operator": "==",
+            "value": true
+          },
+          "transition": "Set_Tacrolimus_Only"
+        },
+        {
+          "condition": {
+            "condition_type": "And",
+            "conditions": [
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_on_cyclosporine",
+                "operator": "==",
+                "value": true
+              },
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_on_steroid",
+                "operator": "==",
+                "value": true
+              }
+            ]
+          },
+          "transition": "Set_Cyclosporine_Steroid"
+        },
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_on_cyclosporine",
+            "operator": "==",
+            "value": true
+          },
+          "transition": "Set_Cyclosporine_Only"
+        },
+        {
+          "condition": {
+            "condition_type": "And",
+            "conditions": [
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_on_ustekinumab",
+                "operator": "==",
+                "value": true
+              },
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_on_methotrexate",
+                "operator": "==",
+                "value": true
+              },
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_on_steroid",
+                "operator": "==",
+                "value": true
+              }
+            ]
+          },
+          "transition": "Set_Ustekinumab_Methotrexate_Steroid"
+        },
+        {
+          "condition": {
+            "condition_type": "And",
+            "conditions": [
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_on_ustekinumab",
+                "operator": "==",
+                "value": true
+              },
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_on_methotrexate",
+                "operator": "==",
+                "value": true
+              }
+            ]
+          },
+          "transition": "Set_Ustekinumab_Methotrexate"
+        },
+        {
+          "condition": {
+            "condition_type": "And",
+            "conditions": [
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_on_ustekinumab",
+                "operator": "==",
+                "value": true
+              },
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_on_steroid",
+                "operator": "==",
+                "value": true
+              }
+            ]
+          },
+          "transition": "Set_Ustekinumab_Steroid"
+        },
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_on_ustekinumab",
+            "operator": "==",
+            "value": true
+          },
+          "transition": "Set_Ustekinumab_Only"
+        },
+        {
+          "condition": {
+            "condition_type": "And",
+            "conditions": [
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_on_vedolizumab",
+                "operator": "==",
+                "value": true
+              },
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_on_mesalamine",
+                "operator": "==",
+                "value": true
+              },
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_on_steroid",
+                "operator": "==",
+                "value": true
+              }
+            ]
+          },
+          "transition": "Set_Vedolizumab_Mesalamine_Steroid"
+        },
+        {
+          "condition": {
+            "condition_type": "And",
+            "conditions": [
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_on_vedolizumab",
+                "operator": "==",
+                "value": true
+              },
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_on_mesalamine",
+                "operator": "==",
+                "value": true
+              }
+            ]
+          },
+          "transition": "Set_Vedolizumab_Mesalamine"
+        },
+        {
+          "condition": {
+            "condition_type": "And",
+            "conditions": [
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_on_vedolizumab",
+                "operator": "==",
+                "value": true
+              },
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_on_steroid",
+                "operator": "==",
+                "value": true
+              }
+            ]
+          },
+          "transition": "Set_Vedolizumab_Steroid"
+        },
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_on_vedolizumab",
+            "operator": "==",
+            "value": true
+          },
+          "transition": "Set_Vedolizumab_Only"
+        },
+        {
+          "condition": {
+            "condition_type": "And",
+            "conditions": [
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_on_infliximab",
+                "operator": "==",
+                "value": true
+              },
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_on_methotrexate",
+                "operator": "==",
+                "value": true
+              },
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_on_steroid",
+                "operator": "==",
+                "value": true
+              }
+            ]
+          },
+          "transition": "Set_Infliximab_Methotrexate_Steroid"
+        },
+        {
+          "condition": {
+            "condition_type": "And",
+            "conditions": [
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_on_infliximab",
+                "operator": "==",
+                "value": true
+              },
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_on_methotrexate",
+                "operator": "==",
+                "value": true
+              }
+            ]
+          },
+          "transition": "Set_Infliximab_Methotrexate"
+        },
+        {
+          "condition": {
+            "condition_type": "And",
+            "conditions": [
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_on_infliximab",
+                "operator": "==",
+                "value": true
+              },
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_on_mesalamine",
+                "operator": "==",
+                "value": true
+              },
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_on_steroid",
+                "operator": "==",
+                "value": true
+              }
+            ]
+          },
+          "transition": "Set_Infliximab_Mesalamine_Steroid"
+        },
+        {
+          "condition": {
+            "condition_type": "And",
+            "conditions": [
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_on_infliximab",
+                "operator": "==",
+                "value": true
+              },
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_on_mesalamine",
+                "operator": "==",
+                "value": true
+              }
+            ]
+          },
+          "transition": "Set_Infliximab_Mesalamine"
+        },
+        {
+          "condition": {
+            "condition_type": "And",
+            "conditions": [
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_on_infliximab",
+                "operator": "==",
+                "value": true
+              },
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_on_steroid",
+                "operator": "==",
+                "value": true
+              }
+            ]
+          },
+          "transition": "Set_Infliximab_Steroid"
+        },
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_on_infliximab",
+            "operator": "==",
+            "value": true
+          },
+          "transition": "Set_Infliximab_Only"
+        },
+        {
+          "condition": {
+            "condition_type": "And",
+            "conditions": [
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_on_adalimumab",
+                "operator": "==",
+                "value": true
+              },
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_on_methotrexate",
+                "operator": "==",
+                "value": true
+              },
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_on_steroid",
+                "operator": "==",
+                "value": true
+              }
+            ]
+          },
+          "transition": "Set_Adalimumab_Methotrexate_Steroid"
+        },
+        {
+          "condition": {
+            "condition_type": "And",
+            "conditions": [
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_on_adalimumab",
+                "operator": "==",
+                "value": true
+              },
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_on_methotrexate",
+                "operator": "==",
+                "value": true
+              }
+            ]
+          },
+          "transition": "Set_Adalimumab_Methotrexate"
+        },
+        {
+          "condition": {
+            "condition_type": "And",
+            "conditions": [
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_on_adalimumab",
+                "operator": "==",
+                "value": true
+              },
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_on_mesalamine",
+                "operator": "==",
+                "value": true
+              },
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_on_steroid",
+                "operator": "==",
+                "value": true
+              }
+            ]
+          },
+          "transition": "Set_Adalimumab_Mesalamine_Steroid"
+        },
+        {
+          "condition": {
+            "condition_type": "And",
+            "conditions": [
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_on_adalimumab",
+                "operator": "==",
+                "value": true
+              },
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_on_mesalamine",
+                "operator": "==",
+                "value": true
+              }
+            ]
+          },
+          "transition": "Set_Adalimumab_Mesalamine"
+        },
+        {
+          "condition": {
+            "condition_type": "And",
+            "conditions": [
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_on_adalimumab",
+                "operator": "==",
+                "value": true
+              },
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_on_steroid",
+                "operator": "==",
+                "value": true
+              }
+            ]
+          },
+          "transition": "Set_Adalimumab_Steroid"
+        },
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_on_adalimumab",
+            "operator": "==",
+            "value": true
+          },
+          "transition": "Set_Adalimumab_Only"
+        },
+        {
+          "condition": {
+            "condition_type": "And",
+            "conditions": [
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_on_methotrexate",
+                "operator": "==",
+                "value": true
+              },
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_on_steroid",
+                "operator": "==",
+                "value": true
+              }
+            ]
+          },
+          "transition": "Set_Methotrexate_Steroid"
+        },
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_on_methotrexate",
+            "operator": "==",
+            "value": true
+          },
+          "transition": "Set_Methotrexate_Only"
+        },
+        {
+          "condition": {
+            "condition_type": "And",
+            "conditions": [
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_on_mesalamine",
+                "operator": "==",
+                "value": true
+              },
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_on_steroid",
+                "operator": "==",
+                "value": true
+              }
+            ]
+          },
+          "transition": "Set_Mesalamine_Steroid"
+        },
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_on_mesalamine",
+            "operator": "==",
+            "value": true
+          },
+          "transition": "Set_Mesalamine_Only"
+        },
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_on_steroid",
+            "operator": "==",
+            "value": true
+          },
+          "transition": "Set_Steroid_Only"
+        },
+        {
+          "transition": "Set_No_IBD_Medications"
+        }
+      ]
+    },
+    "Set_Tacrolimus_Steroid": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_current_regimen",
+      "value": "tacrolimus rescue and prednisolone",
+      "direct_transition": "Terminal"
+    },
+    "Set_Tacrolimus_Only": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_current_regimen",
+      "value": "tacrolimus rescue",
+      "direct_transition": "Terminal"
+    },
+    "Set_Cyclosporine_Steroid": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_current_regimen",
+      "value": "cyclosporine rescue and prednisolone",
+      "direct_transition": "Terminal"
+    },
+    "Set_Cyclosporine_Only": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_current_regimen",
+      "value": "cyclosporine rescue",
+      "direct_transition": "Terminal"
+    },
+    "Set_Ustekinumab_Methotrexate_Steroid": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_current_regimen",
+      "value": "ustekinumab maintenance, methotrexate, and prednisolone",
+      "direct_transition": "Terminal"
+    },
+    "Set_Ustekinumab_Methotrexate": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_current_regimen",
+      "value": "ustekinumab maintenance with methotrexate",
+      "direct_transition": "Terminal"
+    },
+    "Set_Ustekinumab_Steroid": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_current_regimen",
+      "value": "ustekinumab maintenance and prednisolone",
+      "direct_transition": "Terminal"
+    },
+    "Set_Ustekinumab_Only": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_current_regimen",
+      "value": "ustekinumab maintenance",
+      "direct_transition": "Terminal"
+    },
+    "Set_Vedolizumab_Mesalamine_Steroid": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_current_regimen",
+      "value": "vedolizumab maintenance, mesalamine, and prednisolone",
+      "direct_transition": "Terminal"
+    },
+    "Set_Vedolizumab_Mesalamine": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_current_regimen",
+      "value": "vedolizumab maintenance and mesalamine",
+      "direct_transition": "Terminal"
+    },
+    "Set_Vedolizumab_Steroid": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_current_regimen",
+      "value": "vedolizumab maintenance and prednisolone",
+      "direct_transition": "Terminal"
+    },
+    "Set_Vedolizumab_Only": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_current_regimen",
+      "value": "vedolizumab maintenance",
+      "direct_transition": "Terminal"
+    },
+    "Set_Infliximab_Methotrexate_Steroid": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_current_regimen",
+      "value": "infliximab maintenance, methotrexate, and prednisolone",
+      "direct_transition": "Terminal"
+    },
+    "Set_Infliximab_Methotrexate": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_current_regimen",
+      "value": "infliximab maintenance with methotrexate",
+      "direct_transition": "Terminal"
+    },
+    "Set_Infliximab_Mesalamine_Steroid": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_current_regimen",
+      "value": "infliximab maintenance, mesalamine, and prednisolone",
+      "direct_transition": "Terminal"
+    },
+    "Set_Infliximab_Mesalamine": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_current_regimen",
+      "value": "infliximab maintenance and mesalamine",
+      "direct_transition": "Terminal"
+    },
+    "Set_Infliximab_Steroid": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_current_regimen",
+      "value": "infliximab maintenance and prednisolone",
+      "direct_transition": "Terminal"
+    },
+    "Set_Infliximab_Only": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_current_regimen",
+      "value": "infliximab maintenance",
+      "direct_transition": "Terminal"
+    },
+    "Set_Adalimumab_Methotrexate_Steroid": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_current_regimen",
+      "value": "adalimumab maintenance, methotrexate, and prednisolone",
+      "direct_transition": "Terminal"
+    },
+    "Set_Adalimumab_Methotrexate": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_current_regimen",
+      "value": "adalimumab maintenance with methotrexate",
+      "direct_transition": "Terminal"
+    },
+    "Set_Adalimumab_Mesalamine_Steroid": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_current_regimen",
+      "value": "adalimumab maintenance, mesalamine, and prednisolone",
+      "direct_transition": "Terminal"
+    },
+    "Set_Adalimumab_Mesalamine": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_current_regimen",
+      "value": "adalimumab maintenance and mesalamine",
+      "direct_transition": "Terminal"
+    },
+    "Set_Adalimumab_Steroid": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_current_regimen",
+      "value": "adalimumab maintenance and prednisolone",
+      "direct_transition": "Terminal"
+    },
+    "Set_Adalimumab_Only": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_current_regimen",
+      "value": "adalimumab maintenance",
+      "direct_transition": "Terminal"
+    },
+    "Set_Methotrexate_Steroid": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_current_regimen",
+      "value": "methotrexate and prednisolone",
+      "direct_transition": "Terminal"
+    },
+    "Set_Methotrexate_Only": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_current_regimen",
+      "value": "methotrexate",
+      "direct_transition": "Terminal"
+    },
+    "Set_Mesalamine_Steroid": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_current_regimen",
+      "value": "mesalamine and prednisolone",
+      "direct_transition": "Terminal"
+    },
+    "Set_Mesalamine_Only": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_current_regimen",
+      "value": "mesalamine",
+      "direct_transition": "Terminal"
+    },
+    "Set_Steroid_Only": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_current_regimen",
+      "value": "prednisolone",
+      "direct_transition": "Terminal"
+    },
+    "Set_No_IBD_Medications": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_current_regimen",
+      "value": "no active IBD-targeted medication",
+      "direct_transition": "Terminal"
+    },
+    "Terminal": {
+      "type": "Terminal"
+    }
+  },
+  "gmf_version": 2
+}

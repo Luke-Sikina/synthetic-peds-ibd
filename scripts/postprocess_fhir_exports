@@ -1,0 +1,124 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+usage() {
+  cat <<'EOF'
+Usage: ./scripts/postprocess_fhir_exports /path/to/fhir-or-output [/path/to/output_dir]
+
+Post-processes Synthea pediatric IBD FHIR bundle exports with jq to remove the
+synthetic helper note resources used for note rendering, along with duplicate
+note DiagnosticReport resources that mirror the same narrative carried by
+DocumentReference, while preserving the narrative DocumentReference notes and
+the rest of the structured chart.
+
+Accepted input locations:
+  - /path/to/synthea/output
+  - /path/to/synthea/output/fhir
+  - any directory containing per-patient FHIR bundle JSON files
+
+Default output:
+  - input/output/fhir_ehr_like when given .../output
+  - input/fhir_ehr_like when given .../output/fhir
+  - sibling directory named <input>_ehr_like otherwise
+EOF
+}
+
+if [ $# -lt 1 ] || [ $# -gt 2 ]; then
+  usage >&2
+  exit 1
+fi
+
+if ! command -v jq >/dev/null 2>&1; then
+  printf 'This script requires jq on PATH.\n' >&2
+  exit 1
+fi
+
+INPUT_DIR=${1%/}
+
+if [ ! -d "$INPUT_DIR" ]; then
+  printf 'Input directory not found: %s\n' "$INPUT_DIR" >&2
+  exit 1
+fi
+
+if [ -d "$INPUT_DIR/output/fhir" ]; then
+  FHIR_DIR="$INPUT_DIR/output/fhir"
+  DEFAULT_OUTPUT="$INPUT_DIR/output/fhir_ehr_like"
+elif [ -d "$INPUT_DIR/fhir" ]; then
+  FHIR_DIR="$INPUT_DIR/fhir"
+  DEFAULT_OUTPUT="$INPUT_DIR/fhir_ehr_like"
+else
+  FHIR_DIR="$INPUT_DIR"
+  DEFAULT_OUTPUT="$(dirname "$INPUT_DIR")/$(basename "$INPUT_DIR")_ehr_like"
+fi
+
+OUTPUT_DIR=${2:-"$DEFAULT_OUTPUT"}
+
+if ! find "$FHIR_DIR" -maxdepth 1 -type f -name '*.json' | grep -q .; then
+  printf 'No FHIR bundle JSON files found in %s\n' "$FHIR_DIR" >&2
+  exit 1
+fi
+
+mkdir -p "$OUTPUT_DIR"
+
+processed=0
+find "$FHIR_DIR" -maxdepth 1 -type f -name '*.json' | LC_ALL=C sort | while IFS= read -r bundle; do
+  jq '
+    def is_note_context_report($r):
+      $r.resourceType == "DiagnosticReport" and
+      (
+        ([ $r.code.coding[]?.code ] | index("IBDNOTECTXFULL")) != null or
+        ([ $r.code.coding[]?.code ] | index("IBDNOTECTXBRIEF")) != null
+      );
+
+    def duplicate_note_report_ids:
+      [
+        .entry[].resource
+        | select(.resourceType == "DocumentReference")
+        | .identifier[]?.value
+        | select(type == "string" and startswith("urn:uuid:"))
+        | ltrimstr("urn:uuid:")
+      ];
+
+    def note_context_helper_observation_ids:
+      [
+        .entry[].resource
+        | select(is_note_context_report(.))
+        | .result[]?.reference
+        | select(type == "string" and startswith("urn:uuid:"))
+        | ltrimstr("urn:uuid:")
+      ];
+
+    def is_synthetic_ibd_helper($r; $helper_observation_ids):
+      (
+        is_note_context_report($r)
+      ) or (
+        $r.resourceType == "Observation" and
+        (
+          ([ $r.code.coding[]?.system ] | index("http://synthetichealth.github.io/synthea/ibd-note-context")) != null or
+          ([ $r.code.coding[]?.code ] | index("PUCAI_SUMMARY")) != null or
+          ($helper_observation_ids | index($r.id)) != null
+        )
+      );
+
+    def is_duplicate_note_report($r; $report_ids):
+      $r.resourceType == "DiagnosticReport" and
+      (($r.presentedForm // []) | length > 0) and
+      ($report_ids | index($r.id)) != null;
+
+    (note_context_helper_observation_ids) as $note_context_helper_observation_ids
+    | (duplicate_note_report_ids) as $duplicate_note_report_ids
+    | .entry |= map(
+        select(
+          (
+            is_synthetic_ibd_helper(.resource; $note_context_helper_observation_ids)
+            or is_duplicate_note_report(.resource; $duplicate_note_report_ids)
+          ) | not
+        )
+      )
+  ' "$bundle" > "$OUTPUT_DIR/$(basename "$bundle")"
+  processed=$((processed + 1))
+  printf 'Processed %s\n' "$(basename "$bundle")"
+done
+
+printf 'Wrote filtered bundles to %s\n' "$OUTPUT_DIR"

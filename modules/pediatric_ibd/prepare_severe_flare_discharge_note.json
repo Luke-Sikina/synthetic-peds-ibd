@@ -1,0 +1,91 @@
+{
+  "name": "pediatric_ibd_prepare_severe_flare_discharge_note",
+  "states": {
+    "Initial": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_type",
+      "value": "Inpatient severe flare history and progress note",
+      "direct_transition": "Set_Context_Mode"
+    },
+    "Set_Context_Mode": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_context_mode",
+      "value": "severe_flare_progress",
+      "direct_transition": "Set_History"
+    },
+    "Set_History": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_history",
+      "value": "Hospitalized for severe pediatric IBD flare with substantial weight loss, tachycardia, fever, and markedly abnormal inflammatory markers after insufficient outpatient control.",
+      "direct_transition": "Set_Activity"
+    },
+    "Set_Activity": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_activity",
+      "value": "Acute severe flare requiring inpatient rescue therapy",
+      "direct_transition": "Set_Plan"
+    },
+    "Set_Plan": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_plan",
+      "value": "Continue inpatient rescue treatment, assess response to steroid and biologic escalation, and discharge when clinically improving.",
+      "direct_transition": "Set_Disposition"
+    },
+    "Set_Disposition": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_disposition",
+      "value": "Improved enough for hospital discharge planning after inpatient therapy.",
+      "direct_transition": "Set_Procedure_Summary"
+    },
+    "Set_Procedure_Summary": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_procedure_summary",
+      "value": "No operative intervention performed during this severe flare admission.",
+      "direct_transition": "Build_Subtype_Summary"
+    },
+    "Build_Subtype_Summary": {
+      "type": "CallSubmodule",
+      "submodule": "pediatric_ibd/build_subtype_summary",
+      "direct_transition": "Build_Current_Regimen"
+    },
+    "Build_Current_Regimen": {
+      "type": "CallSubmodule",
+      "submodule": "pediatric_ibd/build_current_regimen_summary",
+      "direct_transition": "Build_Failed_Meds"
+    },
+    "Build_Failed_Meds": {
+      "type": "CallSubmodule",
+      "submodule": "pediatric_ibd/build_failed_med_summary",
+      "direct_transition": "Build_Clinical_Status"
+    },
+    "Build_Clinical_Status": {
+      "type": "CallSubmodule",
+      "submodule": "pediatric_ibd/build_clinical_status_summary",
+      "direct_transition": "Build_Record_Gap_Summary"
+    },
+    "Build_Record_Gap_Summary": {
+      "type": "CallSubmodule",
+      "submodule": "pediatric_ibd/build_record_gap_summary",
+      "direct_transition": "Build_Note_Extraction_Support"
+    },
+    "Build_Note_Extraction_Support": {
+      "type": "CallSubmodule",
+      "submodule": "pediatric_ibd/build_note_extraction_support",
+      "direct_transition": "Build_PUCAI"
+    },
+    "Build_PUCAI": {
+      "type": "CallSubmodule",
+      "submodule": "pediatric_ibd/build_pucai_summary",
+      "direct_transition": "Emit_Note_Context"
+    },
+    "Emit_Note_Context": {
+      "type": "CallSubmodule",
+      "submodule": "pediatric_ibd/note_context_full_bundle",
+      "direct_transition": "Terminal"
+    },
+    "Terminal": {
+      "type": "Terminal"
+    }
+  },
+  "gmf_version": 2
+}

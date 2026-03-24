@@ -1,0 +1,270 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+usage() {
+  cat <<'EOF'
+Usage: ./scripts/build_examples [--skip-postprocess] /path/to/synthea [/path/to/examples]
+
+Builds a checked-in examples set from Synthea FHIR bundle output.
+
+Inputs:
+  /path/to/synthea/output/fhir/*.json
+
+Outputs:
+  examples/bundles/*.json
+  examples/ndjson/*.ndjson
+  examples/manifest.tsv
+
+Default behavior:
+  - post-process selected bundles before writing examples, removing the
+    synthetic helper note resources used for note rendering and duplicate
+    note DiagnosticReports that mirror DocumentReference notes
+
+Selection policy:
+  - 2 Crohn bundles without surgery
+  - 2 Crohn bundles with surgery
+  - 2 UC bundles without surgery
+  - 2 UC bundles with surgery
+  - 2 IBD-U bundles without surgery
+  - 2 IBD-U bundles with surgery
+
+If a category has fewer than 2 bundles, the script fills the remaining slots
+from the richest remaining IBD bundles by note count.
+
+Flags:
+  --skip-postprocess   keep the raw bundle exports unchanged
+EOF
+}
+
+if ! command -v jq >/dev/null 2>&1; then
+  printf 'This script requires jq on PATH.\n' >&2
+  exit 1
+fi
+
+SKIP_POSTPROCESS=0
+POSITIONAL_ARGS=()
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --skip-postprocess)
+      SKIP_POSTPROCESS=1
+      shift
+      ;;
+    --help|-h)
+      usage
+      exit 0
+      ;;
+    *)
+      POSITIONAL_ARGS+=("$1")
+      shift
+      ;;
+  esac
+done
+
+if [ "${#POSITIONAL_ARGS[@]}" -lt 1 ] || [ "${#POSITIONAL_ARGS[@]}" -gt 2 ]; then
+  usage >&2
+  exit 1
+fi
+
+SCRIPT_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+REPO_ROOT=$(CDPATH= cd -- "$SCRIPT_DIR/.." && pwd)
+SYNTHEA_DIR=${POSITIONAL_ARGS[0]%/}
+OUTPUT_DIR=${POSITIONAL_ARGS[1]:-"$REPO_ROOT/examples"}
+FHIR_DIR="$SYNTHEA_DIR/output/fhir"
+SOURCE_FHIR_DIR="$FHIR_DIR"
+BUNDLE_DIR="$OUTPUT_DIR/bundles"
+NDJSON_DIR="$OUTPUT_DIR/ndjson"
+MANIFEST="$OUTPUT_DIR/manifest.tsv"
+TMP_DIR=$(mktemp -d "${TMPDIR:-/tmp}/synthetic-peds-ibd-build-examples.XXXXXX")
+
+if [ ! -d "$FHIR_DIR" ]; then
+  printf 'FHIR output directory not found: %s\n' "$FHIR_DIR" >&2
+  exit 1
+fi
+
+mkdir -p "$TMP_DIR" "$BUNDLE_DIR" "$NDJSON_DIR"
+trap 'rm -rf "$TMP_DIR"' EXIT
+
+filter_bundle() {
+  local input_bundle=$1
+  local output_bundle=$2
+
+  jq '
+    def is_note_context_report($r):
+      $r.resourceType == "DiagnosticReport" and
+      (
+        ([ $r.code.coding[]?.code ] | index("IBDNOTECTXFULL")) != null or
+        ([ $r.code.coding[]?.code ] | index("IBDNOTECTXBRIEF")) != null
+      );
+
+    def duplicate_note_report_ids:
+      [
+        .entry[].resource
+        | select(.resourceType == "DocumentReference")
+        | .identifier[]?.value
+        | select(type == "string" and startswith("urn:uuid:"))
+        | ltrimstr("urn:uuid:")
+      ];
+
+    def note_context_helper_observation_ids:
+      [
+        .entry[].resource
+        | select(is_note_context_report(.))
+        | .result[]?.reference
+        | select(type == "string" and startswith("urn:uuid:"))
+        | ltrimstr("urn:uuid:")
+      ];
+
+    def is_synthetic_ibd_helper($r; $helper_observation_ids):
+      (
+        is_note_context_report($r)
+      ) or (
+        $r.resourceType == "Observation" and
+        (
+          ([ $r.code.coding[]?.system ] | index("http://synthetichealth.github.io/synthea/ibd-note-context")) != null or
+          ([ $r.code.coding[]?.code ] | index("PUCAI_SUMMARY")) != null or
+          ($helper_observation_ids | index($r.id)) != null
+        )
+      );
+
+    def is_duplicate_note_report($r; $report_ids):
+      $r.resourceType == "DiagnosticReport" and
+      (($r.presentedForm // []) | length > 0) and
+      ($report_ids | index($r.id)) != null;
+
+    (note_context_helper_observation_ids) as $note_context_helper_observation_ids
+    | (duplicate_note_report_ids) as $duplicate_note_report_ids
+    | .entry |= map(
+        select(
+          (
+            is_synthetic_ibd_helper(.resource; $note_context_helper_observation_ids)
+            or is_duplicate_note_report(.resource; $duplicate_note_report_ids)
+          ) | not
+        )
+      )
+  ' "$input_bundle" > "$output_bundle"
+}
+
+if [ "$SKIP_POSTPROCESS" -eq 0 ]; then
+  FILTERED_FHIR_DIR="$TMP_DIR/filtered_fhir"
+  mkdir -p "$FILTERED_FHIR_DIR"
+  find "$FHIR_DIR" -maxdepth 1 -type f -name '*.json' | LC_ALL=C sort | while IFS= read -r bundle; do
+    filter_bundle "$bundle" "$FILTERED_FHIR_DIR/$(basename "$bundle")"
+  done
+  SOURCE_FHIR_DIR="$FILTERED_FHIR_DIR"
+fi
+
+find "$SOURCE_FHIR_DIR" -maxdepth 1 -type f -name '*.json' | LC_ALL=C sort | while IFS= read -r bundle; do
+  jq -r '
+    def has_code($type; $code):
+      any(
+        .entry[].resource?;
+        .resourceType == $type and any(.code.coding[]?; .code == $code)
+      );
+
+    def phenotype:
+      if has_code("Condition"; "34000006") then "crohn"
+      elif has_code("Condition"; "64766004") then "uc"
+      elif has_code("Condition"; "K52.3") then "ibd_u"
+      else "other"
+      end;
+
+    def surgery_status:
+      if has_code("Procedure"; "44120") or has_code("Procedure"; "44150") then
+        "surgery"
+      else
+        "no_surgery"
+      end;
+
+    def patient_name:
+      ([.entry[].resource | select(.resourceType == "Patient")][0].name[0] // {}) as $name
+      | (($name.given[0] // "unknown") + "_" + ($name.family // "unknown"));
+
+    [
+      phenotype,
+      surgery_status,
+      ([.entry[].resource | select(.resourceType == "DocumentReference")] | length),
+      ([.entry[].resource] | length),
+      patient_name
+    ] | @tsv
+  ' "$bundle" | while IFS=$'\t' read -r phenotype surgery notes resources patient; do
+    if [ "$phenotype" != "other" ]; then
+      printf '%s\t%s\t%s\t%s\t%s\t%s\n' \
+        "$phenotype" "$surgery" "$notes" "$resources" "$patient" "$bundle"
+    fi
+  done
+done > "$TMP_DIR/candidates.tsv"
+
+if [ ! -s "$TMP_DIR/candidates.tsv" ]; then
+  printf 'No pediatric IBD bundles found in %s\n' "$FHIR_DIR" >&2
+  exit 1
+fi
+
+> "$TMP_DIR/selected.tsv"
+for phenotype in crohn uc ibd_u; do
+  for surgery in no_surgery surgery; do
+    awk -F'\t' -v phenotype="$phenotype" -v surgery="$surgery" \
+      '$1 == phenotype && $2 == surgery' "$TMP_DIR/candidates.tsv" \
+      | sort -t$'\t' -k3,3nr -k4,4nr -k5,5 -k6,6 \
+      | head -n 2 >> "$TMP_DIR/selected.tsv"
+  done
+done
+
+selected_count=$(wc -l < "$TMP_DIR/selected.tsv")
+selected_count=${selected_count//[[:space:]]/}
+
+if [ "$selected_count" -lt 12 ]; then
+  remaining=$((12 - selected_count))
+  awk -F'\t' 'NR == FNR { seen[$6] = 1; next } !seen[$6]' \
+    "$TMP_DIR/selected.tsv" "$TMP_DIR/candidates.tsv" \
+    | sort -t$'\t' -k3,3nr -k4,4nr -k1,1 -k2,2 -k5,5 -k6,6 \
+    | head -n "$remaining" >> "$TMP_DIR/selected.tsv"
+fi
+
+awk -F'\t' '!seen[$6]++' "$TMP_DIR/selected.tsv" > "$TMP_DIR/final.tsv"
+
+final_count=$(wc -l < "$TMP_DIR/final.tsv")
+final_count=${final_count//[[:space:]]/}
+if [ "$final_count" -lt 12 ]; then
+  printf 'Only found %s IBD bundles; need at least 12 to build examples.\n' "$final_count" >&2
+  exit 1
+fi
+
+rm -f "$BUNDLE_DIR"/*.json "$NDJSON_DIR"/*.ndjson "$MANIFEST"
+printf 'index\tphenotype\tsurgery\tnote_count\tresource_count\tpatient\tsource_bundle\tbundle_file\tndjson_file\n' > "$MANIFEST"
+
+index=1
+while IFS=$'\t' read -r phenotype surgery notes resources patient source; do
+  slug=$(printf '%s' "$patient" | tr '[:upper:]' '[:lower:]' | tr -cs 'a-z0-9' '_' | sed 's/^_//; s/_$//')
+  if [ -z "$slug" ]; then
+    slug="patient_$index"
+  fi
+
+  bundle_name=$(printf '%02d_%s_%s_%s.json' "$index" "$phenotype" "$surgery" "$slug")
+  ndjson_name=${bundle_name%.json}.ndjson
+
+  cp "$source" "$BUNDLE_DIR/$bundle_name"
+  jq -c '.entry[].resource' "$source" > "$NDJSON_DIR/$ndjson_name"
+
+  printf '%02d\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n' \
+    "$index" \
+    "$phenotype" \
+    "$surgery" \
+    "$notes" \
+    "$resources" \
+    "$patient" \
+    "$(basename "$source")" \
+    "$bundle_name" \
+    "$ndjson_name" >> "$MANIFEST"
+
+  index=$((index + 1))
+done < "$TMP_DIR/final.tsv"
+
+if [ "$SKIP_POSTPROCESS" -eq 0 ]; then
+  printf 'Post-processed bundles before writing examples.\n'
+else
+  printf 'Skipped bundle post-processing; examples contain raw exports.\n'
+fi
+printf 'Wrote %s bundle examples to %s\n' "$((index - 1))" "$BUNDLE_DIR"
+printf 'Wrote %s NDJSON examples to %s\n' "$((index - 1))" "$NDJSON_DIR"
+printf 'Manifest: %s\n' "$MANIFEST"

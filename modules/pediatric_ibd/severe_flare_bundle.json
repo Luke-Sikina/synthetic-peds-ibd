@@ -1,0 +1,443 @@
+{
+  "name": "pediatric_ibd_severe_flare_bundle",
+  "remarks": [
+    "Records an inpatient severe flare with larger weight loss and more abnormal inflammatory and nutrition markers."
+  ],
+  "states": {
+    "Initial": {
+      "type": "VitalSign",
+      "vital_sign": "Weight",
+      "unit": "kg",
+      "expression": "#{Weight} - #{ibd_weight_delta_kg}",
+      "direct_transition": "Recalculate_BMI"
+    },
+    "Recalculate_BMI": {
+      "type": "VitalSign",
+      "vital_sign": "BMI",
+      "unit": "kg/m2",
+      "expression": "#{Weight} / ((#{Height} / 100.0) * (#{Height} / 100.0))",
+      "direct_transition": "Set_Note_Weight"
+    },
+    "Set_Note_Weight": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_weight_kg",
+      "expression": "#{Weight}",
+      "direct_transition": "Set_Note_BMI"
+    },
+    "Set_Note_BMI": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_bmi",
+      "expression": "#{BMI}",
+      "direct_transition": "Set_Note_Systolic_BP"
+    },
+    "Set_Note_Systolic_BP": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_systolic_bp",
+      "range": {
+        "low": 86,
+        "high": 102
+      },
+      "direct_transition": "Set_Note_Diastolic_BP"
+    },
+    "Set_Note_Diastolic_BP": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_diastolic_bp",
+      "range": {
+        "low": 48,
+        "high": 64
+      },
+      "direct_transition": "Set_Note_Heart_Rate"
+    },
+    "Set_Note_Heart_Rate": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_heart_rate",
+      "range": {
+        "low": 110,
+        "high": 135
+      },
+      "direct_transition": "Set_Note_Temperature"
+    },
+    "Set_Note_Temperature": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_temperature_c",
+      "range": {
+        "low": 37.8,
+        "high": 39.2
+      },
+      "direct_transition": "Observe_Height"
+    },
+    "Observe_Height": {
+      "type": "Observation",
+      "category": "vital-signs",
+      "vital_sign": "Height",
+      "codes": [
+        {
+          "system": "LOINC",
+          "code": "8302-2",
+          "display": "Body height"
+        }
+      ],
+      "unit": "cm",
+      "direct_transition": "Observe_Weight"
+    },
+    "Observe_Weight": {
+      "type": "Observation",
+      "category": "vital-signs",
+      "vital_sign": "Weight",
+      "codes": [
+        {
+          "system": "LOINC",
+          "code": "29463-7",
+          "display": "Body weight"
+        }
+      ],
+      "unit": "kg",
+      "direct_transition": "Observe_BMI"
+    },
+    "Observe_BMI": {
+      "type": "Observation",
+      "category": "vital-signs",
+      "vital_sign": "BMI",
+      "codes": [
+        {
+          "system": "LOINC",
+          "code": "39156-5",
+          "display": "Body mass index (BMI) [Ratio]"
+        }
+      ],
+      "unit": "kg/m2",
+      "direct_transition": "Observe_BP"
+    },
+    "Observe_BP": {
+      "type": "MultiObservation",
+      "category": "vital-signs",
+      "codes": [
+        {
+          "system": "LOINC",
+          "code": "85354-9",
+          "display": "Blood pressure panel with all children optional"
+        }
+      ],
+      "observations": [
+        {
+          "category": "vital-signs",
+          "attribute": "ibd_note_systolic_bp",
+          "codes": [
+            {
+              "system": "LOINC",
+              "code": "8480-6",
+              "display": "Systolic blood pressure"
+            }
+          ],
+          "unit": "mm[Hg]"
+        },
+        {
+          "category": "vital-signs",
+          "attribute": "ibd_note_diastolic_bp",
+          "codes": [
+            {
+              "system": "LOINC",
+              "code": "8462-4",
+              "display": "Diastolic blood pressure"
+            }
+          ],
+          "unit": "mm[Hg]"
+        }
+      ],
+      "direct_transition": "Observe_Heart_Rate"
+    },
+    "Observe_Heart_Rate": {
+      "type": "Observation",
+      "category": "vital-signs",
+      "attribute": "ibd_note_heart_rate",
+      "codes": [
+        {
+          "system": "LOINC",
+          "code": "8867-4",
+          "display": "Heart rate"
+        }
+      ],
+      "unit": "/min",
+      "direct_transition": "Observe_Temperature"
+    },
+    "Observe_Temperature": {
+      "type": "Observation",
+      "category": "vital-signs",
+      "attribute": "ibd_note_temperature_c",
+      "codes": [
+        {
+          "system": "LOINC",
+          "code": "8310-5",
+          "display": "Body temperature"
+        }
+      ],
+      "unit": "Cel",
+      "direct_transition": "Severe_Flare_Labs"
+    },
+    "Severe_Flare_Labs": {
+      "type": "DiagnosticReport",
+      "codes": [
+        {
+          "system": "LOINC",
+          "code": "11502-2",
+          "display": "Laboratory report"
+        }
+      ],
+      "observations": [
+        {
+          "category": "laboratory",
+          "codes": [
+            {
+              "system": "LOINC",
+              "code": "6690-2",
+              "display": "Leukocytes [#/volume] in Blood by Automated count"
+            }
+          ],
+          "unit": "10*3/uL",
+          "range": {
+            "low": 10,
+            "high": 16
+          }
+        },
+        {
+          "category": "laboratory",
+          "codes": [
+            {
+              "system": "LOINC",
+              "code": "718-7",
+              "display": "Hemoglobin [Mass/volume] in Blood"
+            }
+          ],
+          "unit": "g/dL",
+          "range": {
+            "low": 8.4,
+            "high": 11.0
+          }
+        },
+        {
+          "category": "laboratory",
+          "codes": [
+            {
+              "system": "LOINC",
+              "code": "4544-3",
+              "display": "Hematocrit [Volume Fraction] of Blood by Automated count"
+            }
+          ],
+          "unit": "%",
+          "range": {
+            "low": 27,
+            "high": 34
+          }
+        },
+        {
+          "category": "laboratory",
+          "codes": [
+            {
+              "system": "LOINC",
+              "code": "777-3",
+              "display": "Platelets [#/volume] in Blood by Automated count"
+            }
+          ],
+          "unit": "10*3/uL",
+          "range": {
+            "low": 450,
+            "high": 700
+          }
+        },
+        {
+          "category": "laboratory",
+          "codes": [
+            {
+              "system": "LOINC",
+              "code": "1988-5",
+              "display": "C reactive protein [Mass/volume] in Serum or Plasma"
+            }
+          ],
+          "unit": "mg/L",
+          "range": {
+            "low": 20,
+            "high": 80
+          }
+        },
+        {
+          "category": "laboratory",
+          "codes": [
+            {
+              "system": "LOINC",
+              "code": "4537-7",
+              "display": "Erythrocyte sedimentation rate by Westergren method"
+            }
+          ],
+          "unit": "mm/h",
+          "range": {
+            "low": 35,
+            "high": 75
+          }
+        },
+        {
+          "category": "laboratory",
+          "codes": [
+            {
+              "system": "LOINC",
+              "code": "1751-7",
+              "display": "Albumin [Mass/volume] in Serum or Plasma"
+            }
+          ],
+          "unit": "g/dL",
+          "range": {
+            "low": 2.6,
+            "high": 3.3
+          }
+        },
+        {
+          "category": "laboratory",
+          "codes": [
+            {
+              "system": "LOINC",
+              "code": "2276-4",
+              "display": "Ferritin [Mass/volume] in Serum or Plasma"
+            }
+          ],
+          "unit": "ng/mL",
+          "range": {
+            "low": 3,
+            "high": 18
+          }
+        },
+        {
+          "category": "laboratory",
+          "codes": [
+            {
+              "system": "LOINC",
+              "code": "62292-8",
+              "display": "25-Hydroxyvitamin D3+25-Hydroxyvitamin D2 [Mass/volume] in Serum or Plasma"
+            }
+          ],
+          "unit": "ng/mL",
+          "range": {
+            "low": 10,
+            "high": 24
+          }
+        },
+        {
+          "category": "laboratory",
+          "codes": [
+            {
+              "system": "LOINC",
+              "code": "38445-3",
+              "display": "Calprotectin [Mass/mass] in Stool"
+            }
+          ],
+          "unit": "ug/g",
+          "range": {
+            "low": 800,
+            "high": 2000
+          }
+        }
+      ],
+      "direct_transition": "PUCAI_Eligibility_Check"
+    },
+    "PUCAI_Eligibility_Check": {
+      "type": "Simple",
+      "conditional_transition": [
+        {
+          "condition": {
+            "condition_type": "And",
+            "conditions": [
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_surgery_done",
+                "operator": "==",
+                "value": false
+              },
+              {
+                "condition_type": "Or",
+                "conditions": [
+                  {
+                    "condition_type": "Attribute",
+                    "attribute": "ibd_is_uc",
+                    "operator": "==",
+                    "value": true
+                  },
+                  {
+                    "condition_type": "Attribute",
+                    "attribute": "ibd_is_ibdu",
+                    "operator": "==",
+                    "value": true
+                  }
+                ]
+              }
+            ]
+          },
+          "transition": "PUCAI_Severe_Score"
+        },
+        {
+          "transition": "Terminal"
+        }
+      ]
+    },
+    "PUCAI_Severe_Score": {
+      "type": "Simple",
+      "distributed_transition": [
+        {
+          "transition": "Set_PUCAI_65",
+          "distribution": 0.15
+        },
+        {
+          "transition": "Set_PUCAI_70",
+          "distribution": 0.2
+        },
+        {
+          "transition": "Set_PUCAI_75",
+          "distribution": 0.25
+        },
+        {
+          "transition": "Set_PUCAI_80",
+          "distribution": 0.25
+        },
+        {
+          "transition": "Set_PUCAI_85",
+          "distribution": 0.15
+        }
+      ]
+    },
+    "Set_PUCAI_65": {
+      "type": "SetAttribute",
+      "attribute": "ibd_pucai_score",
+      "value": 65,
+      "direct_transition": "Observe_PUCAI"
+    },
+    "Set_PUCAI_70": {
+      "type": "SetAttribute",
+      "attribute": "ibd_pucai_score",
+      "value": 70,
+      "direct_transition": "Observe_PUCAI"
+    },
+    "Set_PUCAI_75": {
+      "type": "SetAttribute",
+      "attribute": "ibd_pucai_score",
+      "value": 75,
+      "direct_transition": "Observe_PUCAI"
+    },
+    "Set_PUCAI_80": {
+      "type": "SetAttribute",
+      "attribute": "ibd_pucai_score",
+      "value": 80,
+      "direct_transition": "Observe_PUCAI"
+    },
+    "Set_PUCAI_85": {
+      "type": "SetAttribute",
+      "attribute": "ibd_pucai_score",
+      "value": 85,
+      "direct_transition": "Observe_PUCAI"
+    },
+    "Observe_PUCAI": {
+      "type": "Simple",
+      "direct_transition": "Terminal"
+    },
+    "Terminal": {
+      "type": "Terminal"
+    }
+  },
+  "gmf_version": 2
+}

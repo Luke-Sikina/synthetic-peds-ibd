@@ -1,0 +1,65 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+usage() {
+  cat <<'EOF'
+Usage: ./scripts/build_pages_site /path/to/output_dir
+
+Stages the checked-in viewer and example NDJSON assets for static hosting:
+  - index.html redirecting to ./viewer/
+  - viewer/*
+  - examples/*
+
+This script does not regenerate examples; it publishes the files already
+checked into the repository.
+EOF
+}
+
+if [ $# -ne 1 ]; then
+  usage >&2
+  exit 1
+fi
+
+SCRIPT_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+REPO_ROOT=$(CDPATH= cd -- "$SCRIPT_DIR/.." && pwd)
+OUTPUT_DIR=${1%/}
+VIEWER_DIR="$REPO_ROOT/viewer"
+EXAMPLES_DIR="$REPO_ROOT/examples"
+
+if [ ! -d "$VIEWER_DIR" ]; then
+  printf 'Viewer directory not found: %s\n' "$VIEWER_DIR" >&2
+  exit 1
+fi
+
+if [ ! -d "$EXAMPLES_DIR" ]; then
+  printf 'Examples directory not found: %s\n' "$EXAMPLES_DIR" >&2
+  exit 1
+fi
+
+install -d "$OUTPUT_DIR" "$OUTPUT_DIR/viewer" "$OUTPUT_DIR/examples"
+
+cp -R "$VIEWER_DIR/." "$OUTPUT_DIR/viewer/"
+cp -R "$EXAMPLES_DIR/." "$OUTPUT_DIR/examples/"
+
+cat <<'EOF' > "$OUTPUT_DIR/index.html"
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="refresh" content="0; url=./viewer/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>synthetic-peds-ibd Example Browser</title>
+  </head>
+  <body>
+    <script>
+      window.location.replace("./viewer/");
+    </script>
+    <p>Open <a href="./viewer/">the example browser</a>.</p>
+  </body>
+</html>
+EOF
+
+touch "$OUTPUT_DIR/.nojekyll"
+
+printf 'Staged GitHub Pages site at %s\n' "$OUTPUT_DIR"

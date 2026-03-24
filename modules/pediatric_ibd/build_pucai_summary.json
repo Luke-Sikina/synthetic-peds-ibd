@@ -1,0 +1,248 @@
+{
+  "name": "pediatric_ibd_build_pucai_summary",
+  "states": {
+    "Initial": {
+      "type": "Simple",
+      "conditional_transition": [
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_surgery_done",
+            "operator": "==",
+            "value": true
+          },
+          "transition": "Set_Post_Surgery_PUCAI"
+        },
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_is_crohn",
+            "operator": "==",
+            "value": true
+          },
+          "transition": "Set_Crohn_PUCAI"
+        },
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_pucai_score",
+            "operator": "==",
+            "value": 0
+          },
+          "transition": "Set_PUCAI_0"
+        },
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_pucai_score",
+            "operator": "==",
+            "value": 5
+          },
+          "transition": "Set_PUCAI_5"
+        },
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_pucai_score",
+            "operator": "==",
+            "value": 35
+          },
+          "transition": "Set_PUCAI_35"
+        },
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_pucai_score",
+            "operator": "==",
+            "value": 40
+          },
+          "transition": "Set_PUCAI_40"
+        },
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_pucai_score",
+            "operator": "==",
+            "value": 45
+          },
+          "transition": "Set_PUCAI_45"
+        },
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_pucai_score",
+            "operator": "==",
+            "value": 50
+          },
+          "transition": "Set_PUCAI_50"
+        },
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_pucai_score",
+            "operator": "==",
+            "value": 55
+          },
+          "transition": "Set_PUCAI_55"
+        },
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_pucai_score",
+            "operator": "==",
+            "value": 60
+          },
+          "transition": "Set_PUCAI_60"
+        },
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_pucai_score",
+            "operator": "==",
+            "value": 65
+          },
+          "transition": "Set_PUCAI_65"
+        },
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_pucai_score",
+            "operator": "==",
+            "value": 70
+          },
+          "transition": "Set_PUCAI_70"
+        },
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_pucai_score",
+            "operator": "==",
+            "value": 75
+          },
+          "transition": "Set_PUCAI_75"
+        },
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_pucai_score",
+            "operator": "==",
+            "value": 80
+          },
+          "transition": "Set_PUCAI_80"
+        },
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_pucai_score",
+            "operator": "==",
+            "value": 85
+          },
+          "transition": "Set_PUCAI_85"
+        },
+        {
+          "transition": "Set_No_PUCAI"
+        }
+      ]
+    },
+    "Set_Post_Surgery_PUCAI": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_pucai",
+      "value": "PUCAI not used after intestinal surgery in this pathway",
+      "direct_transition": "Terminal"
+    },
+    "Set_Crohn_PUCAI": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_pucai",
+      "value": "PUCAI not routinely used for Crohn disease phenotype",
+      "direct_transition": "Terminal"
+    },
+    "Set_PUCAI_0": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_pucai",
+      "value": "PUCAI 0, consistent with remission",
+      "direct_transition": "Terminal"
+    },
+    "Set_PUCAI_5": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_pucai",
+      "value": "PUCAI 5, still within remission range",
+      "direct_transition": "Terminal"
+    },
+    "Set_PUCAI_35": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_pucai",
+      "value": "PUCAI 35, mild activity",
+      "direct_transition": "Terminal"
+    },
+    "Set_PUCAI_40": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_pucai",
+      "value": "PUCAI 40, moderate activity",
+      "direct_transition": "Terminal"
+    },
+    "Set_PUCAI_45": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_pucai",
+      "value": "PUCAI 45, moderate activity",
+      "direct_transition": "Terminal"
+    },
+    "Set_PUCAI_50": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_pucai",
+      "value": "PUCAI 50, moderate activity",
+      "direct_transition": "Terminal"
+    },
+    "Set_PUCAI_55": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_pucai",
+      "value": "PUCAI 55, moderate activity",
+      "direct_transition": "Terminal"
+    },
+    "Set_PUCAI_60": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_pucai",
+      "value": "PUCAI 60, moderate activity at the upper range before severe disease",
+      "direct_transition": "Terminal"
+    },
+    "Set_PUCAI_65": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_pucai",
+      "value": "PUCAI 65, severe disease activity",
+      "direct_transition": "Terminal"
+    },
+    "Set_PUCAI_70": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_pucai",
+      "value": "PUCAI 70, severe disease activity",
+      "direct_transition": "Terminal"
+    },
+    "Set_PUCAI_75": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_pucai",
+      "value": "PUCAI 75, severe disease activity",
+      "direct_transition": "Terminal"
+    },
+    "Set_PUCAI_80": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_pucai",
+      "value": "PUCAI 80, severe disease activity",
+      "direct_transition": "Terminal"
+    },
+    "Set_PUCAI_85": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_pucai",
+      "value": "PUCAI 85, very severe disease activity",
+      "direct_transition": "Terminal"
+    },
+    "Set_No_PUCAI": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_pucai",
+      "value": "PUCAI not recorded in this encounter",
+      "direct_transition": "Terminal"
+    },
+    "Terminal": {
+      "type": "Terminal"
+    }
+  },
+  "gmf_version": 2
+}

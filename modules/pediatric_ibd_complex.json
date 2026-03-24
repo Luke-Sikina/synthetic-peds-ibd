@@ -1,0 +1,5474 @@
+{
+  "name": "pediatric_ibd_complex",
+  "specialty": "GASTROENTEROLOGY",
+  "remarks": [
+    "Complex pediatric inflammatory bowel disease module covering Crohn disease, ulcerative colitis, and IBD-unclassified.",
+    "Designed for local loading with -d and focused generation with -m pediatric_ibd_complex*.",
+    "Clinical assumptions, flow details, and citations are documented in ../docs/pediatric_ibd_flow_briefing.md."
+  ],
+  "states": {
+    "Initial": {
+      "type": "Initial",
+      "direct_transition": "Wait_Until_Age_6"
+    },
+    "Wait_Until_Age_6": {
+      "type": "Guard",
+      "allow": {
+        "condition_type": "Age",
+        "operator": ">=",
+        "quantity": 6,
+        "unit": "years"
+      },
+      "direct_transition": "Delay_To_Diagnosis"
+    },
+    "Delay_To_Diagnosis": {
+      "type": "Delay",
+      "range": {
+        "low": 0,
+        "high": 6,
+        "unit": "years"
+      },
+      "direct_transition": "Init_Followup_Count"
+    },
+    "Init_Followup_Count": {
+      "type": "SetAttribute",
+      "attribute": "ibd_followup_count",
+      "value": 0,
+      "direct_transition": "Init_Flare_Count"
+    },
+    "Init_Flare_Count": {
+      "type": "SetAttribute",
+      "attribute": "ibd_flare_count",
+      "value": 0,
+      "direct_transition": "Init_Biologic_Line"
+    },
+    "Init_Biologic_Line": {
+      "type": "SetAttribute",
+      "attribute": "ibd_biologic_line",
+      "value": 0,
+      "direct_transition": "Init_Surgery_Flag"
+    },
+    "Init_Surgery_Flag": {
+      "type": "SetAttribute",
+      "attribute": "ibd_surgery_done",
+      "value": false,
+      "direct_transition": "Init_Infliximab_Flag"
+    },
+    "Init_Infliximab_Flag": {
+      "type": "SetAttribute",
+      "attribute": "ibd_on_infliximab",
+      "value": false,
+      "direct_transition": "Init_Adalimumab_Flag"
+    },
+    "Init_Adalimumab_Flag": {
+      "type": "SetAttribute",
+      "attribute": "ibd_on_adalimumab",
+      "value": false,
+      "direct_transition": "Init_Vedolizumab_Flag"
+    },
+    "Init_Vedolizumab_Flag": {
+      "type": "SetAttribute",
+      "attribute": "ibd_on_vedolizumab",
+      "value": false,
+      "direct_transition": "Init_Ustekinumab_Flag"
+    },
+    "Init_Ustekinumab_Flag": {
+      "type": "SetAttribute",
+      "attribute": "ibd_on_ustekinumab",
+      "value": false,
+      "direct_transition": "Init_Methotrexate_Flag"
+    },
+    "Init_Methotrexate_Flag": {
+      "type": "SetAttribute",
+      "attribute": "ibd_on_methotrexate",
+      "value": false,
+      "direct_transition": "Init_Tacrolimus_Flag"
+    },
+    "Init_Tacrolimus_Flag": {
+      "type": "SetAttribute",
+      "attribute": "ibd_on_tacrolimus",
+      "value": false,
+      "direct_transition": "Init_Cyclosporine_Flag"
+    },
+    "Init_Cyclosporine_Flag": {
+      "type": "SetAttribute",
+      "attribute": "ibd_on_cyclosporine",
+      "value": false,
+      "direct_transition": "Init_Mesalamine_Flag"
+    },
+    "Init_Mesalamine_Flag": {
+      "type": "SetAttribute",
+      "attribute": "ibd_on_mesalamine",
+      "value": false,
+      "direct_transition": "Init_Steroid_Flag"
+    },
+    "Init_Steroid_Flag": {
+      "type": "SetAttribute",
+      "attribute": "ibd_on_steroid",
+      "value": false,
+      "direct_transition": "Init_PSC_Flag"
+    },
+    "Init_PSC_Flag": {
+      "type": "SetAttribute",
+      "attribute": "ibd_has_psc",
+      "value": false,
+      "direct_transition": "Init_Crohn_Flag"
+    },
+    "Init_Crohn_Flag": {
+      "type": "SetAttribute",
+      "attribute": "ibd_is_crohn",
+      "value": false,
+      "direct_transition": "Init_UC_Flag"
+    },
+    "Init_UC_Flag": {
+      "type": "SetAttribute",
+      "attribute": "ibd_is_uc",
+      "value": false,
+      "direct_transition": "Init_IBDU_Flag"
+    },
+    "Init_IBDU_Flag": {
+      "type": "SetAttribute",
+      "attribute": "ibd_is_ibdu",
+      "value": false,
+      "direct_transition": "Init_Subtype_Review_Flag"
+    },
+    "Init_Subtype_Review_Flag": {
+      "type": "SetAttribute",
+      "attribute": "ibd_subtype_review_complete",
+      "value": false,
+      "direct_transition": "Init_Diagnosis_Revised_Flag"
+    },
+    "Init_Diagnosis_Revised_Flag": {
+      "type": "SetAttribute",
+      "attribute": "ibd_diagnosis_revised",
+      "value": false,
+      "direct_transition": "Init_Failed_Mesalamine_Flag"
+    },
+    "Init_Failed_Mesalamine_Flag": {
+      "type": "SetAttribute",
+      "attribute": "ibd_failed_mesalamine",
+      "value": false,
+      "direct_transition": "Init_Failed_Infliximab_Flag"
+    },
+    "Init_Failed_Infliximab_Flag": {
+      "type": "SetAttribute",
+      "attribute": "ibd_failed_infliximab",
+      "value": false,
+      "direct_transition": "Init_Failed_Adalimumab_Flag"
+    },
+    "Init_Failed_Adalimumab_Flag": {
+      "type": "SetAttribute",
+      "attribute": "ibd_failed_adalimumab",
+      "value": false,
+      "direct_transition": "Init_Failed_Vedolizumab_Flag"
+    },
+    "Init_Failed_Vedolizumab_Flag": {
+      "type": "SetAttribute",
+      "attribute": "ibd_failed_vedolizumab",
+      "value": false,
+      "direct_transition": "Init_Failed_Ustekinumab_Flag"
+    },
+    "Init_Failed_Ustekinumab_Flag": {
+      "type": "SetAttribute",
+      "attribute": "ibd_failed_ustekinumab",
+      "value": false,
+      "direct_transition": "Init_External_Records_Flag"
+    },
+    "Init_External_Records_Flag": {
+      "type": "SetAttribute",
+      "attribute": "ibd_external_records_missing",
+      "value": false,
+      "direct_transition": "Init_External_Initial_Mode"
+    },
+    "Init_External_Initial_Mode": {
+      "type": "SetAttribute",
+      "attribute": "ibd_external_initial_note_only_mode",
+      "value": "none",
+      "direct_transition": "Init_Note_Only_Infliximab_Admin_Gap"
+    },
+    "Init_Note_Only_Infliximab_Admin_Gap": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_only_infliximab_admin_gap",
+      "value": false,
+      "direct_transition": "Init_Note_Only_Adalimumab_Admin_Gap"
+    },
+    "Init_Note_Only_Adalimumab_Admin_Gap": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_only_adalimumab_admin_gap",
+      "value": false,
+      "direct_transition": "Init_External_Surgery_Detail_Gap"
+    },
+    "Init_External_Surgery_Detail_Gap": {
+      "type": "SetAttribute",
+      "attribute": "ibd_external_surgery_detail_gap",
+      "value": false,
+      "direct_transition": "Init_Pending_Outside_Surgery_Flag"
+    },
+    "Init_Pending_Outside_Surgery_Flag": {
+      "type": "SetAttribute",
+      "attribute": "ibd_pending_outside_surgery",
+      "value": false,
+      "direct_transition": "Init_Data_Availability_Summary"
+    },
+    "Init_Data_Availability_Summary": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_data_availability",
+      "value": "Most key IBD diagnostic and treatment milestones are available as structured local data in this record.",
+      "direct_transition": "Init_Note_Only_Items_Summary"
+    },
+    "Init_Note_Only_Items_Summary": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_note_only_items",
+      "value": "No major IBD-specific note-only items are flagged in this record.",
+      "direct_transition": "Choose_Date_Coverage"
+    },
+    "Choose_Date_Coverage": {
+      "type": "Simple",
+      "distributed_transition": [
+        {
+          "transition": "Set_Date_Coverage_Rich",
+          "distribution": 0.35
+        },
+        {
+          "transition": "Set_Date_Coverage_Mixed",
+          "distribution": 0.45
+        },
+        {
+          "transition": "Set_Date_Coverage_Sparse",
+          "distribution": 0.2
+        }
+      ]
+    },
+    "Set_Date_Coverage_Rich": {
+      "type": "SetAttribute",
+      "attribute": "ibd_chart_date_coverage",
+      "value": "rich",
+      "direct_transition": "Choose_Phenotype_Coverage"
+    },
+    "Set_Date_Coverage_Mixed": {
+      "type": "SetAttribute",
+      "attribute": "ibd_chart_date_coverage",
+      "value": "mixed",
+      "direct_transition": "Choose_Phenotype_Coverage"
+    },
+    "Set_Date_Coverage_Sparse": {
+      "type": "SetAttribute",
+      "attribute": "ibd_chart_date_coverage",
+      "value": "sparse",
+      "direct_transition": "Choose_Phenotype_Coverage"
+    },
+    "Choose_Phenotype_Coverage": {
+      "type": "Simple",
+      "distributed_transition": [
+        {
+          "transition": "Set_Phenotype_Coverage_Present",
+          "distribution": 0.4
+        },
+        {
+          "transition": "Set_Phenotype_Coverage_Limited",
+          "distribution": 0.35
+        },
+        {
+          "transition": "Set_Phenotype_Coverage_None",
+          "distribution": 0.25
+        }
+      ]
+    },
+    "Set_Phenotype_Coverage_Present": {
+      "type": "SetAttribute",
+      "attribute": "ibd_chart_phenotype_coverage",
+      "value": "present",
+      "direct_transition": "Choose_Response_Coverage"
+    },
+    "Set_Phenotype_Coverage_Limited": {
+      "type": "SetAttribute",
+      "attribute": "ibd_chart_phenotype_coverage",
+      "value": "limited",
+      "direct_transition": "Choose_Response_Coverage"
+    },
+    "Set_Phenotype_Coverage_None": {
+      "type": "SetAttribute",
+      "attribute": "ibd_chart_phenotype_coverage",
+      "value": "none",
+      "direct_transition": "Choose_Response_Coverage"
+    },
+    "Choose_Response_Coverage": {
+      "type": "Simple",
+      "distributed_transition": [
+        {
+          "transition": "Set_Response_Coverage_Rich",
+          "distribution": 0.55
+        },
+        {
+          "transition": "Set_Response_Coverage_Mixed",
+          "distribution": 0.3
+        },
+        {
+          "transition": "Set_Response_Coverage_Sparse",
+          "distribution": 0.15
+        }
+      ]
+    },
+    "Set_Response_Coverage_Rich": {
+      "type": "SetAttribute",
+      "attribute": "ibd_chart_response_coverage",
+      "value": "rich",
+      "direct_transition": "Choose_Date_Noise"
+    },
+    "Set_Response_Coverage_Mixed": {
+      "type": "SetAttribute",
+      "attribute": "ibd_chart_response_coverage",
+      "value": "mixed",
+      "direct_transition": "Choose_Date_Noise"
+    },
+    "Set_Response_Coverage_Sparse": {
+      "type": "SetAttribute",
+      "attribute": "ibd_chart_response_coverage",
+      "value": "sparse",
+      "direct_transition": "Choose_Date_Noise"
+    },
+    "Choose_Date_Noise": {
+      "type": "Simple",
+      "distributed_transition": [
+        {
+          "transition": "Set_Date_Noise_True",
+          "distribution": 0.28
+        },
+        {
+          "transition": "Set_Date_Noise_False",
+          "distribution": 0.72
+        }
+      ]
+    },
+    "Set_Date_Noise_True": {
+      "type": "SetAttribute",
+      "attribute": "ibd_chart_minor_date_noise",
+      "value": true,
+      "direct_transition": "Init_CD_Paris_Location"
+    },
+    "Set_Date_Noise_False": {
+      "type": "SetAttribute",
+      "attribute": "ibd_chart_minor_date_noise",
+      "value": false,
+      "direct_transition": "Init_CD_Paris_Location"
+    },
+    "Init_CD_Paris_Location": {
+      "type": "SetAttribute",
+      "attribute": "ibd_cd_paris_location",
+      "value": "",
+      "direct_transition": "Init_CD_Paris_Behavior"
+    },
+    "Init_CD_Paris_Behavior": {
+      "type": "SetAttribute",
+      "attribute": "ibd_cd_paris_behavior",
+      "value": "",
+      "direct_transition": "Init_CD_Paris_L4A"
+    },
+    "Init_CD_Paris_L4A": {
+      "type": "SetAttribute",
+      "attribute": "ibd_cd_paris_l4a",
+      "value": false,
+      "direct_transition": "Init_CD_Paris_L4B"
+    },
+    "Init_CD_Paris_L4B": {
+      "type": "SetAttribute",
+      "attribute": "ibd_cd_paris_l4b",
+      "value": false,
+      "direct_transition": "Init_CD_Paris_Perianal"
+    },
+    "Init_CD_Paris_Perianal": {
+      "type": "SetAttribute",
+      "attribute": "ibd_cd_paris_perianal",
+      "value": false,
+      "direct_transition": "Init_UC_Paris_Location"
+    },
+    "Init_UC_Paris_Location": {
+      "type": "SetAttribute",
+      "attribute": "ibd_uc_paris_location",
+      "value": "",
+      "direct_transition": "Init_UC_Paris_Severity"
+    },
+    "Init_UC_Paris_Severity": {
+      "type": "SetAttribute",
+      "attribute": "ibd_uc_paris_severity",
+      "value": "",
+      "direct_transition": "Choose_Phenotype"
+    },
+    "Choose_Phenotype": {
+      "type": "Simple",
+      "distributed_transition": [
+        {
+          "transition": "Set_Crohn_Flag",
+          "distribution": 0.55
+        },
+        {
+          "transition": "Set_UC_Flag",
+          "distribution": 0.35
+        },
+        {
+          "transition": "Set_IBDU_Flag",
+          "distribution": 0.1
+        }
+      ]
+    },
+    "Set_Crohn_Flag": {
+      "type": "SetAttribute",
+      "attribute": "ibd_is_crohn",
+      "value": true,
+      "direct_transition": "Choose_Crohn_Paris_Location"
+    },
+    "Set_UC_Flag": {
+      "type": "SetAttribute",
+      "attribute": "ibd_is_uc",
+      "value": true,
+      "direct_transition": "Choose_UC_Paris_Location"
+    },
+    "Set_IBDU_Flag": {
+      "type": "SetAttribute",
+      "attribute": "ibd_is_ibdu",
+      "value": true,
+      "direct_transition": "Clear_Paris_For_IBDU"
+    },
+    "Choose_Crohn_Paris_Location": {
+      "type": "Simple",
+      "distributed_transition": [
+        {
+          "transition": "Set_Crohn_Paris_L1",
+          "distribution": 0.24
+        },
+        {
+          "transition": "Set_Crohn_Paris_L2",
+          "distribution": 0.22
+        },
+        {
+          "transition": "Set_Crohn_Paris_L3",
+          "distribution": 0.54
+        }
+      ]
+    },
+    "Set_Crohn_Paris_L1": {
+      "type": "SetAttribute",
+      "attribute": "ibd_cd_paris_location",
+      "value": "L1",
+      "direct_transition": "Choose_Crohn_Paris_Behavior"
+    },
+    "Set_Crohn_Paris_L2": {
+      "type": "SetAttribute",
+      "attribute": "ibd_cd_paris_location",
+      "value": "L2",
+      "direct_transition": "Choose_Crohn_Paris_Behavior"
+    },
+    "Set_Crohn_Paris_L3": {
+      "type": "SetAttribute",
+      "attribute": "ibd_cd_paris_location",
+      "value": "L3",
+      "direct_transition": "Choose_Crohn_Paris_Behavior"
+    },
+    "Choose_Crohn_Paris_Behavior": {
+      "type": "Simple",
+      "distributed_transition": [
+        {
+          "transition": "Set_Crohn_Paris_B1",
+          "distribution": 0.72
+        },
+        {
+          "transition": "Set_Crohn_Paris_B2",
+          "distribution": 0.11
+        },
+        {
+          "transition": "Set_Crohn_Paris_B3",
+          "distribution": 0.11
+        },
+        {
+          "transition": "Set_Crohn_Paris_B2B3",
+          "distribution": 0.06
+        }
+      ]
+    },
+    "Set_Crohn_Paris_B1": {
+      "type": "SetAttribute",
+      "attribute": "ibd_cd_paris_behavior",
+      "value": "B1",
+      "direct_transition": "Choose_Crohn_Paris_L4A"
+    },
+    "Set_Crohn_Paris_B2": {
+      "type": "SetAttribute",
+      "attribute": "ibd_cd_paris_behavior",
+      "value": "B2",
+      "direct_transition": "Choose_Crohn_Paris_L4A"
+    },
+    "Set_Crohn_Paris_B3": {
+      "type": "SetAttribute",
+      "attribute": "ibd_cd_paris_behavior",
+      "value": "B3",
+      "direct_transition": "Choose_Crohn_Paris_L4A"
+    },
+    "Set_Crohn_Paris_B2B3": {
+      "type": "SetAttribute",
+      "attribute": "ibd_cd_paris_behavior",
+      "value": "B2B3",
+      "direct_transition": "Choose_Crohn_Paris_L4A"
+    },
+    "Choose_Crohn_Paris_L4A": {
+      "type": "Simple",
+      "distributed_transition": [
+        {
+          "transition": "Set_Crohn_Paris_L4A_True",
+          "distribution": 0.15
+        },
+        {
+          "transition": "Set_Crohn_Paris_L4A_False",
+          "distribution": 0.85
+        }
+      ]
+    },
+    "Set_Crohn_Paris_L4A_True": {
+      "type": "SetAttribute",
+      "attribute": "ibd_cd_paris_l4a",
+      "value": true,
+      "direct_transition": "Choose_Crohn_Paris_L4B"
+    },
+    "Set_Crohn_Paris_L4A_False": {
+      "type": "SetAttribute",
+      "attribute": "ibd_cd_paris_l4a",
+      "value": false,
+      "direct_transition": "Choose_Crohn_Paris_L4B"
+    },
+    "Choose_Crohn_Paris_L4B": {
+      "type": "Simple",
+      "distributed_transition": [
+        {
+          "transition": "Set_Crohn_Paris_L4B_True",
+          "distribution": 0.08
+        },
+        {
+          "transition": "Set_Crohn_Paris_L4B_False",
+          "distribution": 0.92
+        }
+      ]
+    },
+    "Set_Crohn_Paris_L4B_True": {
+      "type": "SetAttribute",
+      "attribute": "ibd_cd_paris_l4b",
+      "value": true,
+      "direct_transition": "Crohn_Disease"
+    },
+    "Set_Crohn_Paris_L4B_False": {
+      "type": "SetAttribute",
+      "attribute": "ibd_cd_paris_l4b",
+      "value": false,
+      "direct_transition": "Crohn_Disease"
+    },
+    "Choose_UC_Paris_Location": {
+      "type": "Simple",
+      "distributed_transition": [
+        {
+          "transition": "Set_UC_Paris_E1",
+          "distribution": 0.05
+        },
+        {
+          "transition": "Set_UC_Paris_E2",
+          "distribution": 0.2
+        },
+        {
+          "transition": "Set_UC_Paris_E3",
+          "distribution": 0.25
+        },
+        {
+          "transition": "Set_UC_Paris_E4",
+          "distribution": 0.5
+        }
+      ]
+    },
+    "Set_UC_Paris_E1": {
+      "type": "SetAttribute",
+      "attribute": "ibd_uc_paris_location",
+      "value": "E1",
+      "direct_transition": "Set_UC_Paris_S0"
+    },
+    "Set_UC_Paris_E2": {
+      "type": "SetAttribute",
+      "attribute": "ibd_uc_paris_location",
+      "value": "E2",
+      "direct_transition": "Set_UC_Paris_S0"
+    },
+    "Set_UC_Paris_E3": {
+      "type": "SetAttribute",
+      "attribute": "ibd_uc_paris_location",
+      "value": "E3",
+      "direct_transition": "Set_UC_Paris_S0"
+    },
+    "Set_UC_Paris_E4": {
+      "type": "SetAttribute",
+      "attribute": "ibd_uc_paris_location",
+      "value": "E4",
+      "direct_transition": "Set_UC_Paris_S0"
+    },
+    "Set_UC_Paris_S0": {
+      "type": "SetAttribute",
+      "attribute": "ibd_uc_paris_severity",
+      "value": "S0",
+      "direct_transition": "Ulcerative_Colitis"
+    },
+    "Clear_Paris_For_IBDU": {
+      "type": "SetAttribute",
+      "attribute": "ibd_cd_paris_location",
+      "value": "",
+      "direct_transition": "Clear_CD_Paris_Behavior_For_IBDU"
+    },
+    "Clear_CD_Paris_Behavior_For_IBDU": {
+      "type": "SetAttribute",
+      "attribute": "ibd_cd_paris_behavior",
+      "value": "",
+      "direct_transition": "Clear_CD_Paris_L4A_For_IBDU"
+    },
+    "Clear_CD_Paris_L4A_For_IBDU": {
+      "type": "SetAttribute",
+      "attribute": "ibd_cd_paris_l4a",
+      "value": false,
+      "direct_transition": "Clear_CD_Paris_L4B_For_IBDU"
+    },
+    "Clear_CD_Paris_L4B_For_IBDU": {
+      "type": "SetAttribute",
+      "attribute": "ibd_cd_paris_l4b",
+      "value": false,
+      "direct_transition": "Clear_CD_Paris_Perianal_For_IBDU"
+    },
+    "Clear_CD_Paris_Perianal_For_IBDU": {
+      "type": "SetAttribute",
+      "attribute": "ibd_cd_paris_perianal",
+      "value": false,
+      "direct_transition": "Clear_UC_Paris_Location_For_IBDU"
+    },
+    "Clear_UC_Paris_Location_For_IBDU": {
+      "type": "SetAttribute",
+      "attribute": "ibd_uc_paris_location",
+      "value": "",
+      "direct_transition": "Clear_UC_Paris_Severity_For_IBDU"
+    },
+    "Clear_UC_Paris_Severity_For_IBDU": {
+      "type": "SetAttribute",
+      "attribute": "ibd_uc_paris_severity",
+      "value": "",
+      "direct_transition": "IBDU_Disease"
+    },
+    "Crohn_Disease": {
+      "type": "ConditionOnset",
+      "assign_to_attribute": "ibd_primary_condition",
+      "codes": [
+        {
+          "system": "SNOMED-CT",
+          "code": "34000006",
+          "display": "Crohn's disease"
+        }
+      ],
+      "direct_transition": "Store_Index_Diagnosis_From_Crohn"
+    },
+    "Store_Index_Diagnosis_From_Crohn": {
+      "type": "SetAttribute",
+      "attribute": "ibd_index_diagnosis_entry",
+      "value_attribute": "ibd_primary_condition",
+      "direct_transition": "Crohn_Comorbidity_1"
+    },
+    "Crohn_Comorbidity_1": {
+      "type": "Simple",
+      "distributed_transition": [
+        {
+          "transition": "Crohn_Anemia",
+          "distribution": 0.32
+        },
+        {
+          "transition": "Crohn_Growth_Failure",
+          "distribution": 0.18
+        },
+        {
+          "transition": "Crohn_Anal_Fissure",
+          "distribution": 0.12
+        },
+        {
+          "transition": "Crohn_Perianal_Disease",
+          "distribution": 0.08
+        },
+        {
+          "transition": "Crohn_Comorbidity_2",
+          "distribution": 0.3
+        }
+      ]
+    },
+    "Crohn_Anemia": {
+      "type": "ConditionOnset",
+      "codes": [
+        {
+          "system": "ICD-10-CM",
+          "code": "D50.9",
+          "display": "Iron deficiency anemia, unspecified"
+        }
+      ],
+      "direct_transition": "Crohn_Comorbidity_2"
+    },
+    "Crohn_Growth_Failure": {
+      "type": "ConditionOnset",
+      "codes": [
+        {
+          "system": "ICD-10-CM",
+          "code": "R62.51",
+          "display": "Failure to thrive (child)"
+        }
+      ],
+      "direct_transition": "Crohn_Comorbidity_2"
+    },
+    "Crohn_Anal_Fissure": {
+      "type": "ConditionOnset",
+      "codes": [
+        {
+          "system": "ICD-10-CM",
+          "code": "K60.2",
+          "display": "Anal fissure, unspecified"
+        }
+      ],
+      "direct_transition": "Set_Crohn_Paris_Perianal_True_Fissure"
+    },
+    "Set_Crohn_Paris_Perianal_True_Fissure": {
+      "type": "SetAttribute",
+      "attribute": "ibd_cd_paris_perianal",
+      "value": true,
+      "direct_transition": "Crohn_Comorbidity_2"
+    },
+    "Crohn_Perianal_Disease": {
+      "type": "ConditionOnset",
+      "codes": [
+        {
+          "system": "ICD-10-CM",
+          "code": "K60.3",
+          "display": "Anal fistula"
+        }
+      ],
+      "direct_transition": "Set_Crohn_Paris_Perianal_True_Fistula"
+    },
+    "Set_Crohn_Paris_Perianal_True_Fistula": {
+      "type": "SetAttribute",
+      "attribute": "ibd_cd_paris_perianal",
+      "value": true,
+      "direct_transition": "Crohn_Comorbidity_2"
+    },
+    "Crohn_Comorbidity_2": {
+      "type": "Simple",
+      "distributed_transition": [
+        {
+          "transition": "Crohn_Arthritis",
+          "distribution": 0.1
+        },
+        {
+          "transition": "Crohn_Anxiety",
+          "distribution": 0.12
+        },
+        {
+          "transition": "Crohn_Depression",
+          "distribution": 0.08
+        },
+        {
+          "transition": "Crohn_Vitamin_D_Deficiency",
+          "distribution": 0.2
+        },
+        {
+          "transition": "Set_Diagnosis_Weight_Loss",
+          "distribution": 0.5
+        }
+      ]
+    },
+    "Crohn_Arthritis": {
+      "type": "ConditionOnset",
+      "codes": [
+        {
+          "system": "ICD-10-CM",
+          "code": "M07.60",
+          "display": "Enteropathic arthropathies, unspecified site"
+        }
+      ],
+      "direct_transition": "Set_Diagnosis_Weight_Loss"
+    },
+    "Crohn_Anxiety": {
+      "type": "ConditionOnset",
+      "codes": [
+        {
+          "system": "ICD-10-CM",
+          "code": "F41.9",
+          "display": "Anxiety disorder, unspecified"
+        }
+      ],
+      "direct_transition": "Set_Diagnosis_Weight_Loss"
+    },
+    "Crohn_Depression": {
+      "type": "ConditionOnset",
+      "codes": [
+        {
+          "system": "ICD-10-CM",
+          "code": "F32.A",
+          "display": "Depression, unspecified"
+        }
+      ],
+      "direct_transition": "Set_Diagnosis_Weight_Loss"
+    },
+    "Crohn_Vitamin_D_Deficiency": {
+      "type": "ConditionOnset",
+      "codes": [
+        {
+          "system": "ICD-10-CM",
+          "code": "E55.9",
+          "display": "Vitamin D deficiency, unspecified"
+        }
+      ],
+      "direct_transition": "Set_Diagnosis_Weight_Loss"
+    },
+    "Ulcerative_Colitis": {
+      "type": "ConditionOnset",
+      "assign_to_attribute": "ibd_primary_condition",
+      "codes": [
+        {
+          "system": "SNOMED-CT",
+          "code": "64766004",
+          "display": "Ulcerative colitis"
+        }
+      ],
+      "direct_transition": "Store_Index_Diagnosis_From_UC"
+    },
+    "Store_Index_Diagnosis_From_UC": {
+      "type": "SetAttribute",
+      "attribute": "ibd_index_diagnosis_entry",
+      "value_attribute": "ibd_primary_condition",
+      "direct_transition": "UC_Comorbidity_1"
+    },
+    "UC_Comorbidity_1": {
+      "type": "Simple",
+      "distributed_transition": [
+        {
+          "transition": "UC_Anemia",
+          "distribution": 0.3
+        },
+        {
+          "transition": "UC_Growth_Failure",
+          "distribution": 0.15
+        },
+        {
+          "transition": "UC_PSC",
+          "distribution": 0.06
+        },
+        {
+          "transition": "UC_Comorbidity_2",
+          "distribution": 0.49
+        }
+      ]
+    },
+    "UC_Anemia": {
+      "type": "ConditionOnset",
+      "codes": [
+        {
+          "system": "ICD-10-CM",
+          "code": "D50.9",
+          "display": "Iron deficiency anemia, unspecified"
+        }
+      ],
+      "direct_transition": "UC_Comorbidity_2"
+    },
+    "UC_Growth_Failure": {
+      "type": "ConditionOnset",
+      "codes": [
+        {
+          "system": "ICD-10-CM",
+          "code": "R62.51",
+          "display": "Failure to thrive (child)"
+        }
+      ],
+      "direct_transition": "UC_Comorbidity_2"
+    },
+    "UC_PSC": {
+      "type": "ConditionOnset",
+      "codes": [
+        {
+          "system": "ICD-10-CM",
+          "code": "K83.01",
+          "display": "Primary sclerosing cholangitis"
+        }
+      ],
+      "direct_transition": "Set_PSC_True_UC"
+    },
+    "Set_PSC_True_UC": {
+      "type": "SetAttribute",
+      "attribute": "ibd_has_psc",
+      "value": true,
+      "direct_transition": "UC_Comorbidity_2"
+    },
+    "UC_Comorbidity_2": {
+      "type": "Simple",
+      "distributed_transition": [
+        {
+          "transition": "UC_Arthritis",
+          "distribution": 0.1
+        },
+        {
+          "transition": "UC_Anxiety",
+          "distribution": 0.12
+        },
+        {
+          "transition": "UC_Depression",
+          "distribution": 0.08
+        },
+        {
+          "transition": "UC_Vitamin_D_Deficiency",
+          "distribution": 0.2
+        },
+        {
+          "transition": "Set_Diagnosis_Weight_Loss",
+          "distribution": 0.5
+        }
+      ]
+    },
+    "UC_Arthritis": {
+      "type": "ConditionOnset",
+      "codes": [
+        {
+          "system": "ICD-10-CM",
+          "code": "M07.60",
+          "display": "Enteropathic arthropathies, unspecified site"
+        }
+      ],
+      "direct_transition": "Set_Diagnosis_Weight_Loss"
+    },
+    "UC_Anxiety": {
+      "type": "ConditionOnset",
+      "codes": [
+        {
+          "system": "ICD-10-CM",
+          "code": "F41.9",
+          "display": "Anxiety disorder, unspecified"
+        }
+      ],
+      "direct_transition": "Set_Diagnosis_Weight_Loss"
+    },
+    "UC_Depression": {
+      "type": "ConditionOnset",
+      "codes": [
+        {
+          "system": "ICD-10-CM",
+          "code": "F32.A",
+          "display": "Depression, unspecified"
+        }
+      ],
+      "direct_transition": "Set_Diagnosis_Weight_Loss"
+    },
+    "UC_Vitamin_D_Deficiency": {
+      "type": "ConditionOnset",
+      "codes": [
+        {
+          "system": "ICD-10-CM",
+          "code": "E55.9",
+          "display": "Vitamin D deficiency, unspecified"
+        }
+      ],
+      "direct_transition": "Set_Diagnosis_Weight_Loss"
+    },
+    "IBDU_Disease": {
+      "type": "ConditionOnset",
+      "assign_to_attribute": "ibd_primary_condition",
+      "codes": [
+        {
+          "system": "http://hl7.org/fhir/sid/icd-10-cm",
+          "code": "K52.3",
+          "display": "Indeterminate colitis"
+        }
+      ],
+      "direct_transition": "Store_Index_Diagnosis_From_IBDU"
+    },
+    "Store_Index_Diagnosis_From_IBDU": {
+      "type": "SetAttribute",
+      "attribute": "ibd_index_diagnosis_entry",
+      "value_attribute": "ibd_primary_condition",
+      "direct_transition": "IBDU_Comorbidity_1"
+    },
+    "IBDU_Comorbidity_1": {
+      "type": "Simple",
+      "distributed_transition": [
+        {
+          "transition": "IBDU_Anemia",
+          "distribution": 0.3
+        },
+        {
+          "transition": "IBDU_Growth_Failure",
+          "distribution": 0.15
+        },
+        {
+          "transition": "IBDU_PSC",
+          "distribution": 0.04
+        },
+        {
+          "transition": "IBDU_Comorbidity_2",
+          "distribution": 0.51
+        }
+      ]
+    },
+    "IBDU_Anemia": {
+      "type": "ConditionOnset",
+      "codes": [
+        {
+          "system": "ICD-10-CM",
+          "code": "D50.9",
+          "display": "Iron deficiency anemia, unspecified"
+        }
+      ],
+      "direct_transition": "IBDU_Comorbidity_2"
+    },
+    "IBDU_Growth_Failure": {
+      "type": "ConditionOnset",
+      "codes": [
+        {
+          "system": "ICD-10-CM",
+          "code": "R62.51",
+          "display": "Failure to thrive (child)"
+        }
+      ],
+      "direct_transition": "IBDU_Comorbidity_2"
+    },
+    "IBDU_PSC": {
+      "type": "ConditionOnset",
+      "codes": [
+        {
+          "system": "ICD-10-CM",
+          "code": "K83.01",
+          "display": "Primary sclerosing cholangitis"
+        }
+      ],
+      "direct_transition": "Set_PSC_True_IBDU"
+    },
+    "Set_PSC_True_IBDU": {
+      "type": "SetAttribute",
+      "attribute": "ibd_has_psc",
+      "value": true,
+      "direct_transition": "IBDU_Comorbidity_2"
+    },
+    "IBDU_Comorbidity_2": {
+      "type": "Simple",
+      "distributed_transition": [
+        {
+          "transition": "IBDU_Arthritis",
+          "distribution": 0.1
+        },
+        {
+          "transition": "IBDU_Anxiety",
+          "distribution": 0.12
+        },
+        {
+          "transition": "IBDU_Depression",
+          "distribution": 0.08
+        },
+        {
+          "transition": "IBDU_Vitamin_D_Deficiency",
+          "distribution": 0.2
+        },
+        {
+          "transition": "Set_Diagnosis_Weight_Loss",
+          "distribution": 0.5
+        }
+      ]
+    },
+    "IBDU_Arthritis": {
+      "type": "ConditionOnset",
+      "codes": [
+        {
+          "system": "ICD-10-CM",
+          "code": "M07.60",
+          "display": "Enteropathic arthropathies, unspecified site"
+        }
+      ],
+      "direct_transition": "Set_Diagnosis_Weight_Loss"
+    },
+    "IBDU_Anxiety": {
+      "type": "ConditionOnset",
+      "codes": [
+        {
+          "system": "ICD-10-CM",
+          "code": "F41.9",
+          "display": "Anxiety disorder, unspecified"
+        }
+      ],
+      "direct_transition": "Set_Diagnosis_Weight_Loss"
+    },
+    "IBDU_Depression": {
+      "type": "ConditionOnset",
+      "codes": [
+        {
+          "system": "ICD-10-CM",
+          "code": "F32.A",
+          "display": "Depression, unspecified"
+        }
+      ],
+      "direct_transition": "Set_Diagnosis_Weight_Loss"
+    },
+    "IBDU_Vitamin_D_Deficiency": {
+      "type": "ConditionOnset",
+      "codes": [
+        {
+          "system": "ICD-10-CM",
+          "code": "E55.9",
+          "display": "Vitamin D deficiency, unspecified"
+        }
+      ],
+      "direct_transition": "Set_Diagnosis_Weight_Loss"
+    },
+    "Set_Diagnosis_Weight_Loss": {
+      "type": "SetAttribute",
+      "attribute": "ibd_weight_delta_kg",
+      "range": {
+        "low": 0.8,
+        "high": 2.5
+      },
+      "direct_transition": "Documentation_Path_Decision"
+    },
+    "Documentation_Path_Decision": {
+      "type": "Simple",
+      "distributed_transition": [
+        {
+          "transition": "Local_Diagnosis_Path",
+          "distribution": 0.72
+        },
+        {
+          "transition": "External_Workup_Path",
+          "distribution": 0.18
+        },
+        {
+          "transition": "External_Workup_And_Prior_Therapy_Path",
+          "distribution": 0.1
+        }
+      ]
+    },
+    "Local_Diagnosis_Path": {
+      "type": "Simple",
+      "direct_transition": "Diagnosis_Consult_Encounter"
+    },
+    "External_Workup_Path": {
+      "type": "SetAttribute",
+      "attribute": "ibd_external_records_missing",
+      "value": true,
+      "direct_transition": "Set_External_Data_Availability"
+    },
+    "Set_External_Data_Availability": {
+      "type": "SetAttribute",
+      "attribute": "ibd_external_initial_note_only_mode",
+      "value": "workup_only",
+      "direct_transition": "Set_External_Workup_Note_Only_Items"
+    },
+    "Set_External_Workup_Note_Only_Items": {
+      "type": "Simple",
+      "direct_transition": "Diagnosis_Consult_Encounter"
+    },
+    "External_Workup_And_Prior_Therapy_Path": {
+      "type": "SetAttribute",
+      "attribute": "ibd_external_records_missing",
+      "value": true,
+      "direct_transition": "Set_External_Therapy_Data_Availability"
+    },
+    "Set_External_Therapy_Data_Availability": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_data_availability",
+      "value": "Initial diagnosis and early treatment occurred at another institution, so some original medications and procedures are available only as narrative history rather than local structured data.",
+      "direct_transition": "External_Therapy_Note_Only_By_Phenotype"
+    },
+    "External_Therapy_Note_Only_By_Phenotype": {
+      "type": "Simple",
+      "conditional_transition": [
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_is_crohn",
+            "operator": "==",
+            "value": true
+          },
+          "transition": "Crohn_External_Therapy_Decision"
+        },
+        {
+          "transition": "Colitis_External_Therapy_Decision"
+        }
+      ]
+    },
+    "Crohn_External_Therapy_Decision": {
+      "type": "Simple",
+      "distributed_transition": [
+        {
+          "transition": "Set_Crohn_External_EEN_Note_Only",
+          "distribution": 0.45
+        },
+        {
+          "transition": "Set_Crohn_External_Steroid_Note_Only",
+          "distribution": 0.35
+        },
+        {
+          "transition": "Set_Crohn_External_EEN_And_Steroid_Note_Only",
+          "distribution": 0.2
+        }
+      ]
+    },
+    "Set_Crohn_External_EEN_Note_Only": {
+      "type": "SetAttribute",
+      "attribute": "ibd_external_initial_note_only_mode",
+      "value": "crohn_een",
+      "direct_transition": "Diagnosis_Consult_Encounter"
+    },
+    "Set_Crohn_External_Steroid_Note_Only": {
+      "type": "SetAttribute",
+      "attribute": "ibd_external_initial_note_only_mode",
+      "value": "crohn_steroid",
+      "direct_transition": "Diagnosis_Consult_Encounter"
+    },
+    "Set_Crohn_External_EEN_And_Steroid_Note_Only": {
+      "type": "SetAttribute",
+      "attribute": "ibd_external_initial_note_only_mode",
+      "value": "crohn_een_steroid",
+      "direct_transition": "Diagnosis_Consult_Encounter"
+    },
+    "Colitis_External_Therapy_Decision": {
+      "type": "Simple",
+      "distributed_transition": [
+        {
+          "transition": "Set_Colitis_External_Mesalamine_Note_Only",
+          "distribution": 0.35
+        },
+        {
+          "transition": "Set_Colitis_External_Mesalamine_And_Steroid_Note_Only",
+          "distribution": 0.65
+        }
+      ]
+    },
+    "Set_Colitis_External_Mesalamine_Note_Only": {
+      "type": "SetAttribute",
+      "attribute": "ibd_external_initial_note_only_mode",
+      "value": "colitis_mesalamine",
+      "direct_transition": "Diagnosis_Consult_Encounter"
+    },
+    "Set_Colitis_External_Mesalamine_And_Steroid_Note_Only": {
+      "type": "SetAttribute",
+      "attribute": "ibd_external_initial_note_only_mode",
+      "value": "colitis_mesalamine_steroid",
+      "direct_transition": "Diagnosis_Consult_Encounter"
+    },
+    "Diagnosis_Consult_Encounter": {
+      "type": "Encounter",
+      "encounter_class": "ambulatory",
+      "reason": "ibd_primary_condition",
+      "codes": [
+        {
+          "system": "SNOMED-CT",
+          "code": "185347001",
+          "display": "Encounter for problem (procedure)"
+        }
+      ],
+      "direct_transition": "Diagnosis_Bundle"
+    },
+    "Diagnosis_Bundle": {
+      "type": "CallSubmodule",
+      "submodule": "pediatric_ibd/outpatient_flare_bundle",
+      "direct_transition": "Prepare_Initial_Consult_Note"
+    },
+    "Prepare_Initial_Consult_Note": {
+      "type": "CallSubmodule",
+      "submodule": "pediatric_ibd/prepare_initial_consult_note",
+      "direct_transition": "End_Diagnosis_Consult_Encounter"
+    },
+    "End_Diagnosis_Consult_Encounter": {
+      "type": "EncounterEnd",
+      "direct_transition": "Need_Local_Diagnostic_Colonoscopy"
+    },
+    "Need_Local_Diagnostic_Colonoscopy": {
+      "type": "Simple",
+      "conditional_transition": [
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_external_records_missing",
+            "operator": "==",
+            "value": true
+          },
+          "transition": "Start_IBD_CarePlan"
+        },
+        {
+          "transition": "Diagnostic_Colonoscopy_Delay"
+        }
+      ]
+    },
+    "Diagnostic_Colonoscopy_Delay": {
+      "type": "Delay",
+      "range": {
+        "low": 1,
+        "high": 21,
+        "unit": "days"
+      },
+      "direct_transition": "Diagnostic_Colonoscopy_Encounter"
+    },
+    "Diagnostic_Colonoscopy_Encounter": {
+      "type": "Encounter",
+      "encounter_class": "ambulatory",
+      "reason": "ibd_primary_condition",
+      "codes": [
+        {
+          "system": "SNOMED-CT",
+          "code": "185347001",
+          "display": "Encounter for problem (procedure)"
+        }
+      ],
+      "direct_transition": "Diagnostic_Colonoscopy"
+    },
+    "Diagnostic_Colonoscopy": {
+      "type": "Procedure",
+      "assign_to_attribute": "ibd_current_endoscopy_procedure",
+      "reason": "ibd_primary_condition",
+      "codes": [
+        {
+          "system": "CPT",
+          "code": "45380",
+          "display": "Colonoscopy, flexible; with biopsy, single or multiple"
+        }
+      ],
+      "duration": {
+        "low": 30,
+        "high": 60,
+        "unit": "minutes"
+      },
+      "direct_transition": "Store_Index_Endoscopy_Procedure"
+    },
+    "Store_Index_Endoscopy_Procedure": {
+      "type": "SetAttribute",
+      "attribute": "ibd_index_endoscopy_procedure",
+      "value_attribute": "ibd_current_endoscopy_procedure",
+      "direct_transition": "Prepare_Diagnostic_Colonoscopy_Note"
+    },
+    "Prepare_Diagnostic_Colonoscopy_Note": {
+      "type": "CallSubmodule",
+      "submodule": "pediatric_ibd/prepare_colonoscopy_note",
+      "direct_transition": "End_Diagnostic_Colonoscopy_Encounter"
+    },
+    "End_Diagnostic_Colonoscopy_Encounter": {
+      "type": "EncounterEnd",
+      "direct_transition": "Start_IBD_CarePlan"
+    },
+    "Start_IBD_CarePlan": {
+      "type": "CarePlanStart",
+      "assign_to_attribute": "ibd_careplan",
+      "reason": "ibd_primary_condition",
+      "codes": [
+        {
+          "system": "SNOMED-CT",
+          "code": "734163000",
+          "display": "Care plan"
+        }
+      ],
+      "activities": [
+        {
+          "system": "SNOMED-CT",
+          "code": "430193006",
+          "display": "Medication reconciliation (procedure)"
+        },
+        {
+          "system": "SNOMED-CT",
+          "code": "386373004",
+          "display": "Nutrition therapy (regime/therapy)"
+        },
+        {
+          "system": "SNOMED-CT",
+          "code": "11816003",
+          "display": "Diet education (procedure)"
+        }
+      ],
+      "direct_transition": "Initial_Therapy_Decision"
+    },
+    "Initial_Therapy_Decision": {
+      "type": "Simple",
+      "conditional_transition": [
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_is_crohn",
+            "operator": "==",
+            "value": true
+          },
+          "transition": "Crohn_Initial_Therapy"
+        },
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_is_uc",
+            "operator": "==",
+            "value": true
+          },
+          "transition": "UC_Initial_Therapy"
+        },
+        {
+          "transition": "IBDU_Initial_Therapy"
+        }
+      ]
+    },
+    "Crohn_Initial_Therapy": {
+      "type": "Simple",
+      "distributed_transition": [
+        {
+          "transition": "Crohn_EEN_CarePlan",
+          "distribution": 0.45
+        },
+        {
+          "transition": "Start_Infliximab_Diagnosis",
+          "distribution": 0.55
+        }
+      ]
+    },
+    "Crohn_EEN_CarePlan": {
+      "type": "CarePlanStart",
+      "assign_to_attribute": "ibd_een_plan",
+      "reason": "ibd_primary_condition",
+      "codes": [
+        {
+          "system": "SNOMED-CT",
+          "code": "734163000",
+          "display": "Care plan"
+        }
+      ],
+      "activities": [
+        {
+          "system": "SNOMED-CT",
+          "code": "386373004",
+          "display": "Nutrition therapy (regime/therapy)"
+        },
+        {
+          "system": "SNOMED-CT",
+          "code": "11816003",
+          "display": "Diet education (procedure)"
+        }
+      ],
+      "direct_transition": "Crohn_Prednisolone_Decision"
+    },
+    "Start_Infliximab_Diagnosis": {
+      "type": "MedicationOrder",
+      "assign_to_attribute": "ibd_biologic_med",
+      "reason": "ibd_primary_condition",
+      "administration": true,
+      "chronic": true,
+      "codes": [
+        {
+          "system": "RxNorm",
+          "code": "310994",
+          "display": "infliximab 100 MG Injection"
+        }
+      ],
+      "direct_transition": "Check_First_IBD_Med_From_Infliximab_Diagnosis"
+    },
+    "Check_First_IBD_Med_From_Infliximab_Diagnosis": {
+      "type": "Simple",
+      "conditional_transition": [
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_first_ibd_med_entry",
+            "operator": "is nil"
+          },
+          "transition": "Store_First_IBD_Med_From_Infliximab_Diagnosis"
+        },
+        {
+          "transition": "Check_First_Anti_TNF_From_Infliximab_Diagnosis"
+        }
+      ]
+    },
+    "Store_First_IBD_Med_From_Infliximab_Diagnosis": {
+      "type": "SetAttribute",
+      "attribute": "ibd_first_ibd_med_entry",
+      "value_attribute": "ibd_biologic_med",
+      "direct_transition": "Check_First_Anti_TNF_From_Infliximab_Diagnosis"
+    },
+    "Check_First_Anti_TNF_From_Infliximab_Diagnosis": {
+      "type": "Simple",
+      "conditional_transition": [
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_first_anti_tnf_med_entry",
+            "operator": "is nil"
+          },
+          "transition": "Store_First_Anti_TNF_From_Infliximab_Diagnosis"
+        },
+        {
+          "transition": "Set_Infliximab_On_Diagnosis"
+        }
+      ]
+    },
+    "Store_First_Anti_TNF_From_Infliximab_Diagnosis": {
+      "type": "SetAttribute",
+      "attribute": "ibd_first_anti_tnf_med_entry",
+      "value_attribute": "ibd_biologic_med",
+      "direct_transition": "Set_Infliximab_On_Diagnosis"
+    },
+    "Set_Infliximab_On_Diagnosis": {
+      "type": "SetAttribute",
+      "attribute": "ibd_on_infliximab",
+      "value": true,
+      "direct_transition": "Set_Biologic_Line_1_Diagnosis"
+    },
+    "Set_Biologic_Line_1_Diagnosis": {
+      "type": "SetAttribute",
+      "attribute": "ibd_biologic_line",
+      "value": 1,
+      "direct_transition": "Crohn_Methotrexate_Diagnosis_Decision"
+    },
+    "Crohn_Methotrexate_Diagnosis_Decision": {
+      "type": "Simple",
+      "conditional_transition": [
+        {
+          "condition": {
+            "condition_type": "And",
+            "conditions": [
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_is_crohn",
+                "operator": "==",
+                "value": true
+              },
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_on_methotrexate",
+                "operator": "==",
+                "value": false
+              }
+            ]
+          },
+          "transition": "Crohn_Methotrexate_Diagnosis_Chance"
+        },
+        {
+          "transition": "Crohn_Prednisolone_Decision"
+        }
+      ]
+    },
+    "Crohn_Methotrexate_Diagnosis_Chance": {
+      "type": "Simple",
+      "distributed_transition": [
+        {
+          "transition": "Start_Methotrexate_Diagnosis",
+          "distribution": 0.35
+        },
+        {
+          "transition": "Crohn_Prednisolone_Decision",
+          "distribution": 0.65
+        }
+      ]
+    },
+    "Start_Methotrexate_Diagnosis": {
+      "type": "MedicationOrder",
+      "assign_to_attribute": "ibd_methotrexate_med",
+      "reason": "ibd_primary_condition",
+      "chronic": true,
+      "codes": [
+        {
+          "system": "RxNorm",
+          "code": "105585",
+          "display": "Methotrexate 2.5 MG Oral Tablet"
+        }
+      ],
+      "direct_transition": "Check_First_IBD_Med_From_Methotrexate_Diagnosis"
+    },
+    "Check_First_IBD_Med_From_Methotrexate_Diagnosis": {
+      "type": "Simple",
+      "conditional_transition": [
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_first_ibd_med_entry",
+            "operator": "is nil"
+          },
+          "transition": "Store_First_IBD_Med_From_Methotrexate_Diagnosis"
+        },
+        {
+          "transition": "Set_Methotrexate_On_Diagnosis"
+        }
+      ]
+    },
+    "Store_First_IBD_Med_From_Methotrexate_Diagnosis": {
+      "type": "SetAttribute",
+      "attribute": "ibd_first_ibd_med_entry",
+      "value_attribute": "ibd_methotrexate_med",
+      "direct_transition": "Set_Methotrexate_On_Diagnosis"
+    },
+    "Set_Methotrexate_On_Diagnosis": {
+      "type": "SetAttribute",
+      "attribute": "ibd_on_methotrexate",
+      "value": true,
+      "direct_transition": "Crohn_Prednisolone_Decision"
+    },
+    "Crohn_Prednisolone_Decision": {
+      "type": "Simple",
+      "distributed_transition": [
+        {
+          "transition": "Start_Prednisolone_Diagnosis",
+          "distribution": 0.65
+        },
+        {
+          "transition": "Diagnosis_Therapy_End",
+          "distribution": 0.35
+        }
+      ]
+    },
+    "UC_Initial_Therapy": {
+      "type": "MedicationOrder",
+      "assign_to_attribute": "ibd_mesalamine_med",
+      "reason": "ibd_primary_condition",
+      "chronic": true,
+      "codes": [
+        {
+          "system": "RxNorm",
+          "code": "52582",
+          "display": "mesalamine"
+        }
+      ],
+      "direct_transition": "Check_First_IBD_Med_From_UC_Mesalamine"
+    },
+    "IBDU_Initial_Therapy": {
+      "type": "MedicationOrder",
+      "assign_to_attribute": "ibd_mesalamine_med",
+      "reason": "ibd_primary_condition",
+      "chronic": true,
+      "codes": [
+        {
+          "system": "RxNorm",
+          "code": "52582",
+          "display": "mesalamine"
+        }
+      ],
+      "direct_transition": "Check_First_IBD_Med_From_IBDU_Mesalamine"
+    },
+    "Check_First_IBD_Med_From_UC_Mesalamine": {
+      "type": "Simple",
+      "conditional_transition": [
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_first_ibd_med_entry",
+            "operator": "is nil"
+          },
+          "transition": "Store_First_IBD_Med_From_UC_Mesalamine"
+        },
+        {
+          "transition": "Set_Mesalamine_On_Diagnosis"
+        }
+      ]
+    },
+    "Store_First_IBD_Med_From_UC_Mesalamine": {
+      "type": "SetAttribute",
+      "attribute": "ibd_first_ibd_med_entry",
+      "value_attribute": "ibd_mesalamine_med",
+      "direct_transition": "Set_Mesalamine_On_Diagnosis"
+    },
+    "Check_First_IBD_Med_From_IBDU_Mesalamine": {
+      "type": "Simple",
+      "conditional_transition": [
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_first_ibd_med_entry",
+            "operator": "is nil"
+          },
+          "transition": "Store_First_IBD_Med_From_IBDU_Mesalamine"
+        },
+        {
+          "transition": "Set_Mesalamine_On_Diagnosis"
+        }
+      ]
+    },
+    "Store_First_IBD_Med_From_IBDU_Mesalamine": {
+      "type": "SetAttribute",
+      "attribute": "ibd_first_ibd_med_entry",
+      "value_attribute": "ibd_mesalamine_med",
+      "direct_transition": "Set_Mesalamine_On_Diagnosis"
+    },
+    "Set_Mesalamine_On_Diagnosis": {
+      "type": "SetAttribute",
+      "attribute": "ibd_on_mesalamine",
+      "value": true,
+      "direct_transition": "Start_Prednisolone_Diagnosis"
+    },
+    "Start_Prednisolone_Diagnosis": {
+      "type": "MedicationOrder",
+      "assign_to_attribute": "ibd_steroid_med",
+      "reason": "ibd_primary_condition",
+      "codes": [
+        {
+          "system": "RxNorm",
+          "code": "8638",
+          "display": "prednisolone"
+        }
+      ],
+      "direct_transition": "Check_First_IBD_Med_From_Prednisolone_Diagnosis"
+    },
+    "Check_First_IBD_Med_From_Prednisolone_Diagnosis": {
+      "type": "Simple",
+      "conditional_transition": [
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_first_ibd_med_entry",
+            "operator": "is nil"
+          },
+          "transition": "Store_First_IBD_Med_From_Prednisolone_Diagnosis"
+        },
+        {
+          "transition": "Set_Steroid_On_Diagnosis"
+        }
+      ]
+    },
+    "Store_First_IBD_Med_From_Prednisolone_Diagnosis": {
+      "type": "SetAttribute",
+      "attribute": "ibd_first_ibd_med_entry",
+      "value_attribute": "ibd_steroid_med",
+      "direct_transition": "Set_Steroid_On_Diagnosis"
+    },
+    "Set_Steroid_On_Diagnosis": {
+      "type": "SetAttribute",
+      "attribute": "ibd_on_steroid",
+      "value": true,
+      "direct_transition": "Diagnosis_Therapy_End"
+    },
+    "Diagnosis_Therapy_End": {
+      "type": "Simple",
+      "direct_transition": "Maintenance_Delay"
+    },
+    "Maintenance_Delay": {
+      "type": "Delay",
+      "range": {
+        "low": 2,
+        "high": 4,
+        "unit": "months"
+      },
+      "direct_transition": "Maintenance_Encounter"
+    },
+    "Maintenance_Encounter": {
+      "type": "Encounter",
+      "encounter_class": "ambulatory",
+      "reason": "ibd_primary_condition",
+      "codes": [
+        {
+          "system": "SNOMED-CT",
+          "code": "185389009",
+          "display": "Follow-up encounter"
+        }
+      ],
+      "direct_transition": "Set_Remission_Weight_Regain"
+    },
+    "Set_Remission_Weight_Regain": {
+      "type": "SetAttribute",
+      "attribute": "ibd_weight_regain_kg",
+      "range": {
+        "low": 0.2,
+        "high": 1.2
+      },
+      "direct_transition": "Remission_Bundle"
+    },
+    "Remission_Bundle": {
+      "type": "CallSubmodule",
+      "submodule": "pediatric_ibd/remission_bundle",
+      "direct_transition": "Maintenance_Biologic_Admin_Check"
+    },
+    "Maintenance_Biologic_Admin_Check": {
+      "type": "Simple",
+      "conditional_transition": [
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_on_infliximab",
+            "operator": "==",
+            "value": true
+          },
+          "transition": "Infliximab_Maintenance_Admin_Decision"
+        },
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_on_adalimumab",
+            "operator": "==",
+            "value": true
+          },
+          "transition": "Adalimumab_Maintenance_Admin_Decision"
+        },
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_on_vedolizumab",
+            "operator": "==",
+            "value": true
+          },
+          "transition": "Vedolizumab_Maintenance_Admin"
+        },
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_on_ustekinumab",
+            "operator": "==",
+            "value": true
+          },
+          "transition": "Ustekinumab_Maintenance_Admin"
+        },
+        {
+          "transition": "Maintenance_End_Steroid_Check"
+        }
+      ]
+    },
+    "Infliximab_Maintenance_Admin_Decision": {
+      "type": "Simple",
+      "distributed_transition": [
+        {
+          "transition": "Infliximab_Maintenance_Admin",
+          "distribution": 0.86
+        },
+        {
+          "transition": "Flag_Note_Only_Infliximab_Maintenance_Admin",
+          "distribution": 0.14
+        }
+      ]
+    },
+    "Infliximab_Maintenance_Admin": {
+      "type": "MedicationOrder",
+      "administration": true,
+      "reason": "ibd_primary_condition",
+      "codes": [
+        {
+          "system": "RxNorm",
+          "code": "310994",
+          "display": "infliximab 100 MG Injection"
+        }
+      ],
+      "direct_transition": "Maintenance_End_Steroid_Check"
+    },
+    "Flag_Note_Only_Infliximab_Maintenance_Admin": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_only_infliximab_admin_gap",
+      "value": true,
+      "direct_transition": "Maintenance_End_Steroid_Check"
+    },
+    "Adalimumab_Maintenance_Admin_Decision": {
+      "type": "Simple",
+      "distributed_transition": [
+        {
+          "transition": "Adalimumab_Maintenance_Admin",
+          "distribution": 0.84
+        },
+        {
+          "transition": "Flag_Note_Only_Adalimumab_Maintenance_Admin",
+          "distribution": 0.16
+        }
+      ]
+    },
+    "Adalimumab_Maintenance_Admin": {
+      "type": "MedicationOrder",
+      "administration": true,
+      "reason": "ibd_primary_condition",
+      "codes": [
+        {
+          "system": "RxNorm",
+          "code": "327361",
+          "display": "adalimumab"
+        }
+      ],
+      "direct_transition": "Maintenance_End_Steroid_Check"
+    },
+    "Flag_Note_Only_Adalimumab_Maintenance_Admin": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_only_adalimumab_admin_gap",
+      "value": true,
+      "direct_transition": "Maintenance_End_Steroid_Check"
+    },
+    "Vedolizumab_Maintenance_Admin": {
+      "type": "MedicationOrder",
+      "administration": true,
+      "reason": "ibd_primary_condition",
+      "codes": [
+        {
+          "system": "RxNorm",
+          "code": "1538097",
+          "display": "vedolizumab"
+        }
+      ],
+      "direct_transition": "Maintenance_End_Steroid_Check"
+    },
+    "Ustekinumab_Maintenance_Admin": {
+      "type": "MedicationOrder",
+      "administration": true,
+      "reason": "ibd_primary_condition",
+      "codes": [
+        {
+          "system": "RxNorm",
+          "code": "847083",
+          "display": "ustekinumab"
+        }
+      ],
+      "direct_transition": "Maintenance_End_Steroid_Check"
+    },
+    "Maintenance_End_Steroid_Check": {
+      "type": "Simple",
+      "conditional_transition": [
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_on_steroid",
+            "operator": "==",
+            "value": true
+          },
+          "transition": "End_Current_Steroid"
+        },
+        {
+          "transition": "Prepare_Maintenance_Note"
+        }
+      ]
+    },
+    "End_Current_Steroid": {
+      "type": "MedicationEnd",
+      "referenced_by_attribute": "ibd_steroid_med",
+      "direct_transition": "Clear_Steroid_Flag"
+    },
+    "Clear_Steroid_Flag": {
+      "type": "SetAttribute",
+      "attribute": "ibd_on_steroid",
+      "value": false,
+      "direct_transition": "Prepare_Maintenance_Note"
+    },
+    "Prepare_Maintenance_Note": {
+      "type": "CallSubmodule",
+      "submodule": "pediatric_ibd/prepare_maintenance_note",
+      "direct_transition": "End_Maintenance_Encounter"
+    },
+    "End_Maintenance_Encounter": {
+      "type": "EncounterEnd",
+      "direct_transition": "Increment_Followup_Count"
+    },
+    "Increment_Followup_Count": {
+      "type": "Counter",
+      "attribute": "ibd_followup_count",
+      "action": "increment",
+      "direct_transition": "Subtype_Review_Check"
+    },
+    "Subtype_Review_Check": {
+      "type": "Simple",
+      "conditional_transition": [
+        {
+          "condition": {
+            "condition_type": "And",
+            "conditions": [
+              {
+                "condition_type": "Age",
+                "operator": "<",
+                "quantity": 18,
+                "unit": "years"
+              },
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_subtype_review_complete",
+                "operator": "==",
+                "value": false
+              },
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_surgery_done",
+                "operator": "==",
+                "value": false
+              },
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_followup_count",
+                "operator": ">=",
+                "value": 1
+              },
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_followup_count",
+                "operator": "<=",
+                "value": 2
+              }
+            ]
+          },
+          "transition": "Subtype_Review_Delay"
+        },
+        {
+          "transition": "Course_Decision"
+        }
+      ]
+    },
+    "Subtype_Review_Delay": {
+      "type": "Delay",
+      "range": {
+        "low": 2,
+        "high": 8,
+        "unit": "months"
+      },
+      "direct_transition": "Subtype_Review_Encounter"
+    },
+    "Subtype_Review_Encounter": {
+      "type": "Encounter",
+      "encounter_class": "ambulatory",
+      "reason": "ibd_primary_condition",
+      "codes": [
+        {
+          "system": "SNOMED-CT",
+          "code": "185389009",
+          "display": "Follow-up encounter"
+        }
+      ],
+      "direct_transition": "Subtype_Review_Colonoscopy"
+    },
+    "Subtype_Review_Colonoscopy": {
+      "type": "Procedure",
+      "assign_to_attribute": "ibd_current_endoscopy_procedure",
+      "reason": "ibd_primary_condition",
+      "codes": [
+        {
+          "system": "CPT",
+          "code": "45380",
+          "display": "Colonoscopy, flexible; with biopsy, single or multiple"
+        }
+      ],
+      "duration": {
+        "low": 30,
+        "high": 60,
+        "unit": "minutes"
+      },
+      "direct_transition": "Subtype_Review_Endoscopy_Anchor_Check"
+    },
+    "Subtype_Review_Endoscopy_Anchor_Check": {
+      "type": "Simple",
+      "conditional_transition": [
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_index_endoscopy_procedure",
+            "operator": "is nil"
+          },
+          "transition": "Store_Subtype_Review_As_Index_Endoscopy"
+        },
+        {
+          "transition": "Subtype_Review_By_Phenotype"
+        }
+      ]
+    },
+    "Store_Subtype_Review_As_Index_Endoscopy": {
+      "type": "SetAttribute",
+      "attribute": "ibd_index_endoscopy_procedure",
+      "value_attribute": "ibd_current_endoscopy_procedure",
+      "direct_transition": "Subtype_Review_By_Phenotype"
+    },
+    "Subtype_Review_By_Phenotype": {
+      "type": "Simple",
+      "conditional_transition": [
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_is_crohn",
+            "operator": "==",
+            "value": true
+          },
+          "transition": "Crohn_Reclassification_Decision"
+        },
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_is_uc",
+            "operator": "==",
+            "value": true
+          },
+          "transition": "UC_Reclassification_Decision"
+        },
+        {
+          "transition": "IBDU_Reclassification_Decision"
+        }
+      ]
+    },
+    "Crohn_Reclassification_Decision": {
+      "type": "Simple",
+      "distributed_transition": [
+        {
+          "transition": "Finalize_Subtype_Review_No_Change",
+          "distribution": 0.979
+        },
+        {
+          "transition": "Set_Revision_Target_UC",
+          "distribution": 0.014
+        },
+        {
+          "transition": "Set_Revision_Target_IBDU",
+          "distribution": 0.007
+        }
+      ]
+    },
+    "UC_Reclassification_Decision": {
+      "type": "Simple",
+      "distributed_transition": [
+        {
+          "transition": "Finalize_Subtype_Review_No_Change",
+          "distribution": 0.927
+        },
+        {
+          "transition": "Set_Revision_Target_Crohn",
+          "distribution": 0.05
+        },
+        {
+          "transition": "Set_Revision_Target_IBDU",
+          "distribution": 0.023
+        }
+      ]
+    },
+    "IBDU_Reclassification_Decision": {
+      "type": "Simple",
+      "distributed_transition": [
+        {
+          "transition": "Finalize_Subtype_Review_No_Change",
+          "distribution": 0.558
+        },
+        {
+          "transition": "Set_Revision_Target_Crohn",
+          "distribution": 0.27
+        },
+        {
+          "transition": "Set_Revision_Target_UC",
+          "distribution": 0.172
+        }
+      ]
+    },
+    "Finalize_Subtype_Review_No_Change": {
+      "type": "SetAttribute",
+      "attribute": "ibd_subtype_review_complete",
+      "value": true,
+      "direct_transition": "Prepare_Subtype_Review_Note"
+    },
+    "Set_Revision_Target_Crohn": {
+      "type": "SetAttribute",
+      "attribute": "ibd_revision_target",
+      "value": "crohn",
+      "direct_transition": "Set_Diagnosis_Revised_True"
+    },
+    "Set_Revision_Target_UC": {
+      "type": "SetAttribute",
+      "attribute": "ibd_revision_target",
+      "value": "uc",
+      "direct_transition": "Set_Diagnosis_Revised_True"
+    },
+    "Set_Revision_Target_IBDU": {
+      "type": "SetAttribute",
+      "attribute": "ibd_revision_target",
+      "value": "ibdu",
+      "direct_transition": "Set_Diagnosis_Revised_True"
+    },
+    "Set_Diagnosis_Revised_True": {
+      "type": "SetAttribute",
+      "attribute": "ibd_diagnosis_revised",
+      "value": true,
+      "direct_transition": "End_Primary_IBD_Condition"
+    },
+    "End_Primary_IBD_Condition": {
+      "type": "ConditionEnd",
+      "referenced_by_attribute": "ibd_primary_condition",
+      "direct_transition": "End_IBD_CarePlan_For_Revision"
+    },
+    "End_IBD_CarePlan_For_Revision": {
+      "type": "CarePlanEnd",
+      "referenced_by_attribute": "ibd_careplan",
+      "direct_transition": "Reset_Crohn_Flag_For_Revision"
+    },
+    "Reset_Crohn_Flag_For_Revision": {
+      "type": "SetAttribute",
+      "attribute": "ibd_is_crohn",
+      "value": false,
+      "direct_transition": "Reset_UC_Flag_For_Revision"
+    },
+    "Reset_UC_Flag_For_Revision": {
+      "type": "SetAttribute",
+      "attribute": "ibd_is_uc",
+      "value": false,
+      "direct_transition": "Reset_IBDU_Flag_For_Revision"
+    },
+    "Reset_IBDU_Flag_For_Revision": {
+      "type": "SetAttribute",
+      "attribute": "ibd_is_ibdu",
+      "value": false,
+      "direct_transition": "Apply_Revised_Phenotype"
+    },
+    "Apply_Revised_Phenotype": {
+      "type": "Simple",
+      "conditional_transition": [
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_revision_target",
+            "operator": "==",
+            "value": "crohn"
+          },
+          "transition": "Set_Crohn_Flag_Revised"
+        },
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_revision_target",
+            "operator": "==",
+            "value": "uc"
+          },
+          "transition": "Set_UC_Flag_Revised"
+        },
+        {
+          "transition": "Set_IBDU_Flag_Revised"
+        }
+      ]
+    },
+    "Set_Crohn_Flag_Revised": {
+      "type": "SetAttribute",
+      "attribute": "ibd_is_crohn",
+      "value": true,
+      "direct_transition": "Choose_Crohn_Paris_Location_Revised"
+    },
+    "Set_UC_Flag_Revised": {
+      "type": "SetAttribute",
+      "attribute": "ibd_is_uc",
+      "value": true,
+      "direct_transition": "Choose_UC_Paris_Location_Revised"
+    },
+    "Set_IBDU_Flag_Revised": {
+      "type": "SetAttribute",
+      "attribute": "ibd_is_ibdu",
+      "value": true,
+      "direct_transition": "Clear_Paris_For_IBDU_Revised"
+    },
+    "Choose_Crohn_Paris_Location_Revised": {
+      "type": "Simple",
+      "distributed_transition": [
+        {
+          "transition": "Set_Crohn_Paris_L1_Revised",
+          "distribution": 0.24
+        },
+        {
+          "transition": "Set_Crohn_Paris_L2_Revised",
+          "distribution": 0.22
+        },
+        {
+          "transition": "Set_Crohn_Paris_L3_Revised",
+          "distribution": 0.54
+        }
+      ]
+    },
+    "Set_Crohn_Paris_L1_Revised": {
+      "type": "SetAttribute",
+      "attribute": "ibd_cd_paris_location",
+      "value": "L1",
+      "direct_transition": "Choose_Crohn_Paris_Behavior_Revised"
+    },
+    "Set_Crohn_Paris_L2_Revised": {
+      "type": "SetAttribute",
+      "attribute": "ibd_cd_paris_location",
+      "value": "L2",
+      "direct_transition": "Choose_Crohn_Paris_Behavior_Revised"
+    },
+    "Set_Crohn_Paris_L3_Revised": {
+      "type": "SetAttribute",
+      "attribute": "ibd_cd_paris_location",
+      "value": "L3",
+      "direct_transition": "Choose_Crohn_Paris_Behavior_Revised"
+    },
+    "Choose_Crohn_Paris_Behavior_Revised": {
+      "type": "Simple",
+      "distributed_transition": [
+        {
+          "transition": "Set_Crohn_Paris_B1_Revised",
+          "distribution": 0.72
+        },
+        {
+          "transition": "Set_Crohn_Paris_B2_Revised",
+          "distribution": 0.11
+        },
+        {
+          "transition": "Set_Crohn_Paris_B3_Revised",
+          "distribution": 0.11
+        },
+        {
+          "transition": "Set_Crohn_Paris_B2B3_Revised",
+          "distribution": 0.06
+        }
+      ]
+    },
+    "Set_Crohn_Paris_B1_Revised": {
+      "type": "SetAttribute",
+      "attribute": "ibd_cd_paris_behavior",
+      "value": "B1",
+      "direct_transition": "Choose_Crohn_Paris_L4A_Revised"
+    },
+    "Set_Crohn_Paris_B2_Revised": {
+      "type": "SetAttribute",
+      "attribute": "ibd_cd_paris_behavior",
+      "value": "B2",
+      "direct_transition": "Choose_Crohn_Paris_L4A_Revised"
+    },
+    "Set_Crohn_Paris_B3_Revised": {
+      "type": "SetAttribute",
+      "attribute": "ibd_cd_paris_behavior",
+      "value": "B3",
+      "direct_transition": "Choose_Crohn_Paris_L4A_Revised"
+    },
+    "Set_Crohn_Paris_B2B3_Revised": {
+      "type": "SetAttribute",
+      "attribute": "ibd_cd_paris_behavior",
+      "value": "B2B3",
+      "direct_transition": "Choose_Crohn_Paris_L4A_Revised"
+    },
+    "Choose_Crohn_Paris_L4A_Revised": {
+      "type": "Simple",
+      "distributed_transition": [
+        {
+          "transition": "Set_Crohn_Paris_L4A_True_Revised",
+          "distribution": 0.15
+        },
+        {
+          "transition": "Set_Crohn_Paris_L4A_False_Revised",
+          "distribution": 0.85
+        }
+      ]
+    },
+    "Set_Crohn_Paris_L4A_True_Revised": {
+      "type": "SetAttribute",
+      "attribute": "ibd_cd_paris_l4a",
+      "value": true,
+      "direct_transition": "Choose_Crohn_Paris_L4B_Revised"
+    },
+    "Set_Crohn_Paris_L4A_False_Revised": {
+      "type": "SetAttribute",
+      "attribute": "ibd_cd_paris_l4a",
+      "value": false,
+      "direct_transition": "Choose_Crohn_Paris_L4B_Revised"
+    },
+    "Choose_Crohn_Paris_L4B_Revised": {
+      "type": "Simple",
+      "distributed_transition": [
+        {
+          "transition": "Set_Crohn_Paris_L4B_True_Revised",
+          "distribution": 0.08
+        },
+        {
+          "transition": "Set_Crohn_Paris_L4B_False_Revised",
+          "distribution": 0.92
+        }
+      ]
+    },
+    "Set_Crohn_Paris_L4B_True_Revised": {
+      "type": "SetAttribute",
+      "attribute": "ibd_cd_paris_l4b",
+      "value": true,
+      "direct_transition": "Revised_Crohn_Disease"
+    },
+    "Set_Crohn_Paris_L4B_False_Revised": {
+      "type": "SetAttribute",
+      "attribute": "ibd_cd_paris_l4b",
+      "value": false,
+      "direct_transition": "Revised_Crohn_Disease"
+    },
+    "Choose_UC_Paris_Location_Revised": {
+      "type": "Simple",
+      "distributed_transition": [
+        {
+          "transition": "Set_UC_Paris_E1_Revised",
+          "distribution": 0.05
+        },
+        {
+          "transition": "Set_UC_Paris_E2_Revised",
+          "distribution": 0.2
+        },
+        {
+          "transition": "Set_UC_Paris_E3_Revised",
+          "distribution": 0.25
+        },
+        {
+          "transition": "Set_UC_Paris_E4_Revised",
+          "distribution": 0.5
+        }
+      ]
+    },
+    "Set_UC_Paris_E1_Revised": {
+      "type": "SetAttribute",
+      "attribute": "ibd_uc_paris_location",
+      "value": "E1",
+      "direct_transition": "Set_UC_Paris_S0_Revised"
+    },
+    "Set_UC_Paris_E2_Revised": {
+      "type": "SetAttribute",
+      "attribute": "ibd_uc_paris_location",
+      "value": "E2",
+      "direct_transition": "Set_UC_Paris_S0_Revised"
+    },
+    "Set_UC_Paris_E3_Revised": {
+      "type": "SetAttribute",
+      "attribute": "ibd_uc_paris_location",
+      "value": "E3",
+      "direct_transition": "Set_UC_Paris_S0_Revised"
+    },
+    "Set_UC_Paris_E4_Revised": {
+      "type": "SetAttribute",
+      "attribute": "ibd_uc_paris_location",
+      "value": "E4",
+      "direct_transition": "Set_UC_Paris_S0_Revised"
+    },
+    "Set_UC_Paris_S0_Revised": {
+      "type": "SetAttribute",
+      "attribute": "ibd_uc_paris_severity",
+      "value": "S0",
+      "direct_transition": "Revised_Ulcerative_Colitis"
+    },
+    "Clear_Paris_For_IBDU_Revised": {
+      "type": "SetAttribute",
+      "attribute": "ibd_cd_paris_location",
+      "value": "",
+      "direct_transition": "Clear_CD_Paris_Behavior_For_IBDU_Revised"
+    },
+    "Clear_CD_Paris_Behavior_For_IBDU_Revised": {
+      "type": "SetAttribute",
+      "attribute": "ibd_cd_paris_behavior",
+      "value": "",
+      "direct_transition": "Clear_CD_Paris_L4A_For_IBDU_Revised"
+    },
+    "Clear_CD_Paris_L4A_For_IBDU_Revised": {
+      "type": "SetAttribute",
+      "attribute": "ibd_cd_paris_l4a",
+      "value": false,
+      "direct_transition": "Clear_CD_Paris_L4B_For_IBDU_Revised"
+    },
+    "Clear_CD_Paris_L4B_For_IBDU_Revised": {
+      "type": "SetAttribute",
+      "attribute": "ibd_cd_paris_l4b",
+      "value": false,
+      "direct_transition": "Clear_CD_Paris_Perianal_For_IBDU_Revised"
+    },
+    "Clear_CD_Paris_Perianal_For_IBDU_Revised": {
+      "type": "SetAttribute",
+      "attribute": "ibd_cd_paris_perianal",
+      "value": false,
+      "direct_transition": "Clear_UC_Paris_Location_For_IBDU_Revised"
+    },
+    "Clear_UC_Paris_Location_For_IBDU_Revised": {
+      "type": "SetAttribute",
+      "attribute": "ibd_uc_paris_location",
+      "value": "",
+      "direct_transition": "Clear_UC_Paris_Severity_For_IBDU_Revised"
+    },
+    "Clear_UC_Paris_Severity_For_IBDU_Revised": {
+      "type": "SetAttribute",
+      "attribute": "ibd_uc_paris_severity",
+      "value": "",
+      "direct_transition": "Revised_IBDU_Disease"
+    },
+    "Revised_Crohn_Disease": {
+      "type": "ConditionOnset",
+      "assign_to_attribute": "ibd_primary_condition",
+      "codes": [
+        {
+          "system": "SNOMED-CT",
+          "code": "34000006",
+          "display": "Crohn's disease"
+        }
+      ],
+      "direct_transition": "Restart_IBD_CarePlan_After_Revision"
+    },
+    "Revised_Ulcerative_Colitis": {
+      "type": "ConditionOnset",
+      "assign_to_attribute": "ibd_primary_condition",
+      "codes": [
+        {
+          "system": "SNOMED-CT",
+          "code": "64766004",
+          "display": "Ulcerative colitis"
+        }
+      ],
+      "direct_transition": "Restart_IBD_CarePlan_After_Revision"
+    },
+    "Revised_IBDU_Disease": {
+      "type": "ConditionOnset",
+      "assign_to_attribute": "ibd_primary_condition",
+      "codes": [
+        {
+          "system": "http://hl7.org/fhir/sid/icd-10-cm",
+          "code": "K52.3",
+          "display": "Indeterminate colitis"
+        }
+      ],
+      "direct_transition": "Restart_IBD_CarePlan_After_Revision"
+    },
+    "Restart_IBD_CarePlan_After_Revision": {
+      "type": "CarePlanStart",
+      "assign_to_attribute": "ibd_careplan",
+      "reason": "ibd_primary_condition",
+      "codes": [
+        {
+          "system": "SNOMED-CT",
+          "code": "734163000",
+          "display": "Care plan"
+        }
+      ],
+      "activities": [
+        {
+          "system": "SNOMED-CT",
+          "code": "430193006",
+          "display": "Medication reconciliation (procedure)"
+        },
+        {
+          "system": "SNOMED-CT",
+          "code": "386373004",
+          "display": "Nutrition therapy (regime/therapy)"
+        },
+        {
+          "system": "SNOMED-CT",
+          "code": "11816003",
+          "display": "Diet education (procedure)"
+        }
+      ],
+      "direct_transition": "Revision_Treatment_Adjustment"
+    },
+    "Revision_Treatment_Adjustment": {
+      "type": "Simple",
+      "conditional_transition": [
+        {
+          "condition": {
+            "condition_type": "And",
+            "conditions": [
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_is_crohn",
+                "operator": "==",
+                "value": true
+              },
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_on_mesalamine",
+                "operator": "==",
+                "value": true
+              }
+            ]
+          },
+          "transition": "End_Mesalamine_After_Revision"
+        },
+        {
+          "condition": {
+            "condition_type": "And",
+            "conditions": [
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_on_mesalamine",
+                "operator": "==",
+                "value": false
+              },
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_surgery_done",
+                "operator": "==",
+                "value": false
+              },
+              {
+                "condition_type": "Or",
+                "conditions": [
+                  {
+                    "condition_type": "Attribute",
+                    "attribute": "ibd_is_uc",
+                    "operator": "==",
+                    "value": true
+                  },
+                  {
+                    "condition_type": "Attribute",
+                    "attribute": "ibd_is_ibdu",
+                    "operator": "==",
+                    "value": true
+                  }
+                ]
+              }
+            ]
+          },
+          "transition": "Start_Mesalamine_After_Revision"
+        },
+        {
+          "transition": "Finalize_Subtype_Review_With_Change"
+        }
+      ]
+    },
+    "End_Mesalamine_After_Revision": {
+      "type": "MedicationEnd",
+      "referenced_by_attribute": "ibd_mesalamine_med",
+      "direct_transition": "Clear_Mesalamine_Flag_After_Revision"
+    },
+    "Clear_Mesalamine_Flag_After_Revision": {
+      "type": "SetAttribute",
+      "attribute": "ibd_on_mesalamine",
+      "value": false,
+      "direct_transition": "Finalize_Subtype_Review_With_Change"
+    },
+    "Start_Mesalamine_After_Revision": {
+      "type": "MedicationOrder",
+      "assign_to_attribute": "ibd_mesalamine_med",
+      "reason": "ibd_primary_condition",
+      "chronic": true,
+      "codes": [
+        {
+          "system": "RxNorm",
+          "code": "52582",
+          "display": "mesalamine"
+        }
+      ],
+      "direct_transition": "Set_Mesalamine_On_After_Revision"
+    },
+    "Set_Mesalamine_On_After_Revision": {
+      "type": "SetAttribute",
+      "attribute": "ibd_on_mesalamine",
+      "value": true,
+      "direct_transition": "Finalize_Subtype_Review_With_Change"
+    },
+    "Finalize_Subtype_Review_With_Change": {
+      "type": "SetAttribute",
+      "attribute": "ibd_subtype_review_complete",
+      "value": true,
+      "direct_transition": "Prepare_Subtype_Review_Note"
+    },
+    "Prepare_Subtype_Review_Note": {
+      "type": "CallSubmodule",
+      "submodule": "pediatric_ibd/prepare_subtype_review_note",
+      "direct_transition": "End_Subtype_Review_Encounter"
+    },
+    "End_Subtype_Review_Encounter": {
+      "type": "EncounterEnd",
+      "direct_transition": "Course_Decision"
+    },
+    "Course_Decision": {
+      "type": "Simple",
+      "complex_transition": [
+        {
+          "condition": {
+            "condition_type": "Age",
+            "operator": ">=",
+            "quantity": 18,
+            "unit": "years"
+          },
+          "transition": "End_IBD_CarePlan"
+        },
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_followup_count",
+            "operator": ">=",
+            "value": 8
+          },
+          "transition": "End_IBD_CarePlan"
+        },
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_surgery_done",
+            "operator": "==",
+            "value": true
+          },
+          "distributions": [
+            {
+              "transition": "Post_Surgery_Remission_Delay",
+              "distribution": 0.7
+            },
+            {
+              "transition": "Outpatient_Flare_Delay",
+              "distribution": 0.2
+            },
+            {
+              "transition": "Severe_Flare_Delay",
+              "distribution": 0.1
+            }
+          ]
+        },
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_flare_count",
+            "operator": ">=",
+            "value": 3
+          },
+          "distributions": [
+            {
+              "transition": "Surgery_Delay",
+              "distribution": 0.35
+            },
+            {
+              "transition": "Severe_Flare_Delay",
+              "distribution": 0.25
+            },
+            {
+              "transition": "Outpatient_Flare_Delay",
+              "distribution": 0.25
+            },
+            {
+              "transition": "Maintenance_Delay",
+              "distribution": 0.15
+            }
+          ]
+        },
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_biologic_line",
+            "operator": ">=",
+            "value": 1
+          },
+          "distributions": [
+            {
+              "transition": "Maintenance_Delay",
+              "distribution": 0.55
+            },
+            {
+              "transition": "Outpatient_Flare_Delay",
+              "distribution": 0.3
+            },
+            {
+              "transition": "Severe_Flare_Delay",
+              "distribution": 0.15
+            }
+          ]
+        },
+        {
+          "distributions": [
+            {
+              "transition": "Maintenance_Delay",
+              "distribution": 0.35
+            },
+            {
+              "transition": "Outpatient_Flare_Delay",
+              "distribution": 0.45
+            },
+            {
+              "transition": "Severe_Flare_Delay",
+              "distribution": 0.2
+            }
+          ]
+        }
+      ]
+    },
+    "Outpatient_Flare_Delay": {
+      "type": "Delay",
+      "range": {
+        "low": 1,
+        "high": 6,
+        "unit": "weeks"
+      },
+      "direct_transition": "Prepare_Outpatient_Flare"
+    },
+    "Severe_Flare_Delay": {
+      "type": "Delay",
+      "range": {
+        "low": 3,
+        "high": 21,
+        "unit": "days"
+      },
+      "direct_transition": "Prepare_Severe_Flare"
+    },
+    "Prepare_Outpatient_Flare": {
+      "type": "Counter",
+      "attribute": "ibd_flare_count",
+      "action": "increment",
+      "direct_transition": "Set_Outpatient_Weight_Loss"
+    },
+    "Set_Outpatient_Weight_Loss": {
+      "type": "SetAttribute",
+      "attribute": "ibd_weight_delta_kg",
+      "range": {
+        "low": 1.0,
+        "high": 3.0
+      },
+      "direct_transition": "Outpatient_Flare_Encounter"
+    },
+    "Outpatient_Flare_Encounter": {
+      "type": "Encounter",
+      "encounter_class": "ambulatory",
+      "reason": "ibd_primary_condition",
+      "codes": [
+        {
+          "system": "SNOMED-CT",
+          "code": "185347001",
+          "display": "Encounter for problem (procedure)"
+        }
+      ],
+      "direct_transition": "Outpatient_Flare_Bundle"
+    },
+    "Outpatient_Flare_Bundle": {
+      "type": "CallSubmodule",
+      "submodule": "pediatric_ibd/outpatient_flare_bundle",
+      "direct_transition": "Outpatient_Prednisolone"
+    },
+    "Outpatient_Prednisolone": {
+      "type": "MedicationOrder",
+      "assign_to_attribute": "ibd_steroid_med",
+      "reason": "ibd_primary_condition",
+      "codes": [
+        {
+          "system": "RxNorm",
+          "code": "8638",
+          "display": "prednisolone"
+        }
+      ],
+      "direct_transition": "Set_Steroid_On_Flare"
+    },
+    "Set_Steroid_On_Flare": {
+      "type": "SetAttribute",
+      "attribute": "ibd_on_steroid",
+      "value": true,
+      "direct_transition": "Outpatient_Escalation_Decision"
+    },
+    "Outpatient_Escalation_Decision": {
+      "type": "Simple",
+      "conditional_transition": [
+        {
+          "condition": {
+            "condition_type": "And",
+            "conditions": [
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_on_infliximab",
+                "operator": "==",
+                "value": false
+              },
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_on_adalimumab",
+                "operator": "==",
+                "value": false
+              },
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_on_vedolizumab",
+                "operator": "==",
+                "value": false
+              },
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_on_ustekinumab",
+                "operator": "==",
+                "value": false
+              },
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_is_crohn",
+                "operator": "==",
+                "value": true
+              }
+            ]
+          },
+          "transition": "Check_Mesalamine_Failure_Outpatient"
+        },
+        {
+          "condition": {
+            "condition_type": "And",
+            "conditions": [
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_on_infliximab",
+                "operator": "==",
+                "value": false
+              },
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_on_adalimumab",
+                "operator": "==",
+                "value": false
+              },
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_on_vedolizumab",
+                "operator": "==",
+                "value": false
+              },
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_on_ustekinumab",
+                "operator": "==",
+                "value": false
+              },
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_flare_count",
+                "operator": ">=",
+                "value": 2
+              },
+              {
+                "condition_type": "Or",
+                "conditions": [
+                  {
+                    "condition_type": "Attribute",
+                    "attribute": "ibd_is_uc",
+                    "operator": "==",
+                    "value": true
+                  },
+                  {
+                    "condition_type": "Attribute",
+                    "attribute": "ibd_is_ibdu",
+                    "operator": "==",
+                    "value": true
+                  }
+                ]
+              }
+            ]
+          },
+          "transition": "Check_Mesalamine_Failure_Outpatient"
+        },
+        {
+          "condition": {
+            "condition_type": "And",
+            "conditions": [
+              {
+                "condition_type": "Or",
+                "conditions": [
+                  {
+                    "condition_type": "Attribute",
+                    "attribute": "ibd_on_infliximab",
+                    "operator": "==",
+                    "value": true
+                  },
+                  {
+                    "condition_type": "Attribute",
+                    "attribute": "ibd_on_adalimumab",
+                    "operator": "==",
+                    "value": true
+                  }
+                ]
+              },
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_flare_count",
+                "operator": ">=",
+                "value": 2
+              }
+            ]
+          },
+          "transition": "Stop_Current_Biologic_Outpatient"
+        },
+        {
+          "transition": "Prepare_Outpatient_Flare_Note"
+        }
+      ]
+    },
+    "Check_Mesalamine_Failure_Outpatient": {
+      "type": "Simple",
+      "conditional_transition": [
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_on_mesalamine",
+            "operator": "==",
+            "value": true
+          },
+          "transition": "Flag_Mesalamine_Failure_Outpatient"
+        },
+        {
+          "transition": "Select_Biologic_Start_Outpatient"
+        }
+      ]
+    },
+    "Flag_Mesalamine_Failure_Outpatient": {
+      "type": "SetAttribute",
+      "attribute": "ibd_failed_mesalamine",
+      "value": true,
+      "direct_transition": "Select_Biologic_Start_Outpatient"
+    },
+    "Select_Biologic_Start_Outpatient": {
+      "type": "Simple",
+      "conditional_transition": [
+        {
+          "condition": {
+            "condition_type": "And",
+            "conditions": [
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_failed_ustekinumab",
+                "operator": "==",
+                "value": true
+              },
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_failed_adalimumab",
+                "operator": "==",
+                "value": true
+              },
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_is_crohn",
+                "operator": "==",
+                "value": true
+              }
+            ]
+          },
+          "transition": "Prepare_Outpatient_Flare_Note"
+        },
+        {
+          "condition": {
+            "condition_type": "And",
+            "conditions": [
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_failed_vedolizumab",
+                "operator": "==",
+                "value": true
+              },
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_failed_adalimumab",
+                "operator": "==",
+                "value": true
+              },
+              {
+                "condition_type": "Or",
+                "conditions": [
+                  {
+                    "condition_type": "Attribute",
+                    "attribute": "ibd_is_uc",
+                    "operator": "==",
+                    "value": true
+                  },
+                  {
+                    "condition_type": "Attribute",
+                    "attribute": "ibd_is_ibdu",
+                    "operator": "==",
+                    "value": true
+                  }
+                ]
+              }
+            ]
+          },
+          "transition": "Prepare_Outpatient_Flare_Note"
+        },
+        {
+          "condition": {
+            "condition_type": "And",
+            "conditions": [
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_failed_adalimumab",
+                "operator": "==",
+                "value": true
+              },
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_is_crohn",
+                "operator": "==",
+                "value": true
+              }
+            ]
+          },
+          "transition": "Start_Ustekinumab_Outpatient"
+        },
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_failed_adalimumab",
+            "operator": "==",
+            "value": true
+          },
+          "transition": "Start_Vedolizumab_Outpatient"
+        },
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_failed_infliximab",
+            "operator": "==",
+            "value": true
+          },
+          "transition": "Start_Adalimumab_Outpatient"
+        },
+        {
+          "transition": "Start_Infliximab_Outpatient"
+        }
+      ]
+    },
+    "Start_Infliximab_Outpatient": {
+      "type": "MedicationOrder",
+      "assign_to_attribute": "ibd_biologic_med",
+      "reason": "ibd_primary_condition",
+      "administration": true,
+      "chronic": true,
+      "codes": [
+        {
+          "system": "RxNorm",
+          "code": "310994",
+          "display": "infliximab 100 MG Injection"
+        }
+      ],
+      "direct_transition": "Check_First_IBD_Med_From_Infliximab_Outpatient"
+    },
+    "Check_First_IBD_Med_From_Infliximab_Outpatient": {
+      "type": "Simple",
+      "conditional_transition": [
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_first_ibd_med_entry",
+            "operator": "is nil"
+          },
+          "transition": "Store_First_IBD_Med_From_Infliximab_Outpatient"
+        },
+        {
+          "transition": "Check_First_Anti_TNF_From_Infliximab_Outpatient"
+        }
+      ]
+    },
+    "Store_First_IBD_Med_From_Infliximab_Outpatient": {
+      "type": "SetAttribute",
+      "attribute": "ibd_first_ibd_med_entry",
+      "value_attribute": "ibd_biologic_med",
+      "direct_transition": "Check_First_Anti_TNF_From_Infliximab_Outpatient"
+    },
+    "Check_First_Anti_TNF_From_Infliximab_Outpatient": {
+      "type": "Simple",
+      "conditional_transition": [
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_first_anti_tnf_med_entry",
+            "operator": "is nil"
+          },
+          "transition": "Store_First_Anti_TNF_From_Infliximab_Outpatient"
+        },
+        {
+          "transition": "Set_Infliximab_On_Outpatient"
+        }
+      ]
+    },
+    "Store_First_Anti_TNF_From_Infliximab_Outpatient": {
+      "type": "SetAttribute",
+      "attribute": "ibd_first_anti_tnf_med_entry",
+      "value_attribute": "ibd_biologic_med",
+      "direct_transition": "Set_Infliximab_On_Outpatient"
+    },
+    "Set_Infliximab_On_Outpatient": {
+      "type": "SetAttribute",
+      "attribute": "ibd_on_infliximab",
+      "value": true,
+      "direct_transition": "Set_Biologic_Line_1_Outpatient"
+    },
+    "Set_Biologic_Line_1_Outpatient": {
+      "type": "SetAttribute",
+      "attribute": "ibd_biologic_line",
+      "value": 1,
+      "direct_transition": "Prepare_Outpatient_Flare_Note"
+    },
+    "Stop_Current_Biologic_Outpatient": {
+      "type": "Simple",
+      "conditional_transition": [
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_on_adalimumab",
+            "operator": "==",
+            "value": true
+          },
+          "transition": "Flag_Adalimumab_Failure_Outpatient"
+        },
+        {
+          "transition": "Flag_Infliximab_Failure_Outpatient"
+        }
+      ]
+    },
+    "Flag_Infliximab_Failure_Outpatient": {
+      "type": "SetAttribute",
+      "attribute": "ibd_failed_infliximab",
+      "value": true,
+      "direct_transition": "End_Current_Biologic_Outpatient"
+    },
+    "Flag_Adalimumab_Failure_Outpatient": {
+      "type": "SetAttribute",
+      "attribute": "ibd_failed_adalimumab",
+      "value": true,
+      "direct_transition": "End_Current_Biologic_Outpatient"
+    },
+    "End_Current_Biologic_Outpatient": {
+      "type": "MedicationEnd",
+      "referenced_by_attribute": "ibd_biologic_med",
+      "direct_transition": "Clear_Infliximab_Flag_Outpatient"
+    },
+    "Clear_Infliximab_Flag_Outpatient": {
+      "type": "SetAttribute",
+      "attribute": "ibd_on_infliximab",
+      "value": false,
+      "direct_transition": "Clear_Adalimumab_Flag_Outpatient"
+    },
+    "Clear_Adalimumab_Flag_Outpatient": {
+      "type": "SetAttribute",
+      "attribute": "ibd_on_adalimumab",
+      "value": false,
+      "direct_transition": "Choose_Next_Biologic_Outpatient"
+    },
+    "Choose_Next_Biologic_Outpatient": {
+      "type": "Simple",
+      "conditional_transition": [
+        {
+          "condition": {
+            "condition_type": "And",
+            "conditions": [
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_failed_ustekinumab",
+                "operator": "==",
+                "value": true
+              },
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_failed_adalimumab",
+                "operator": "==",
+                "value": true
+              },
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_is_crohn",
+                "operator": "==",
+                "value": true
+              }
+            ]
+          },
+          "transition": "Prepare_Outpatient_Flare_Note"
+        },
+        {
+          "condition": {
+            "condition_type": "And",
+            "conditions": [
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_failed_vedolizumab",
+                "operator": "==",
+                "value": true
+              },
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_failed_adalimumab",
+                "operator": "==",
+                "value": true
+              },
+              {
+                "condition_type": "Or",
+                "conditions": [
+                  {
+                    "condition_type": "Attribute",
+                    "attribute": "ibd_is_uc",
+                    "operator": "==",
+                    "value": true
+                  },
+                  {
+                    "condition_type": "Attribute",
+                    "attribute": "ibd_is_ibdu",
+                    "operator": "==",
+                    "value": true
+                  }
+                ]
+              }
+            ]
+          },
+          "transition": "Prepare_Outpatient_Flare_Note"
+        },
+        {
+          "condition": {
+            "condition_type": "And",
+            "conditions": [
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_failed_adalimumab",
+                "operator": "==",
+                "value": true
+              },
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_is_crohn",
+                "operator": "==",
+                "value": true
+              }
+            ]
+          },
+          "transition": "Start_Ustekinumab_Outpatient"
+        },
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_failed_adalimumab",
+            "operator": "==",
+            "value": true
+          },
+          "transition": "Start_Vedolizumab_Outpatient"
+        },
+        {
+          "transition": "Start_Adalimumab_Outpatient"
+        }
+      ]
+    },
+    "Start_Adalimumab_Outpatient": {
+      "type": "MedicationOrder",
+      "assign_to_attribute": "ibd_biologic_med",
+      "reason": "ibd_primary_condition",
+      "administration": true,
+      "chronic": true,
+      "codes": [
+        {
+          "system": "RxNorm",
+          "code": "327361",
+          "display": "adalimumab"
+        }
+      ],
+      "direct_transition": "Check_First_IBD_Med_From_Adalimumab_Outpatient"
+    },
+    "Check_First_IBD_Med_From_Adalimumab_Outpatient": {
+      "type": "Simple",
+      "conditional_transition": [
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_first_ibd_med_entry",
+            "operator": "is nil"
+          },
+          "transition": "Store_First_IBD_Med_From_Adalimumab_Outpatient"
+        },
+        {
+          "transition": "Check_First_Anti_TNF_From_Adalimumab_Outpatient"
+        }
+      ]
+    },
+    "Store_First_IBD_Med_From_Adalimumab_Outpatient": {
+      "type": "SetAttribute",
+      "attribute": "ibd_first_ibd_med_entry",
+      "value_attribute": "ibd_biologic_med",
+      "direct_transition": "Check_First_Anti_TNF_From_Adalimumab_Outpatient"
+    },
+    "Check_First_Anti_TNF_From_Adalimumab_Outpatient": {
+      "type": "Simple",
+      "conditional_transition": [
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_first_anti_tnf_med_entry",
+            "operator": "is nil"
+          },
+          "transition": "Store_First_Anti_TNF_From_Adalimumab_Outpatient"
+        },
+        {
+          "transition": "Set_Adalimumab_On_Outpatient"
+        }
+      ]
+    },
+    "Store_First_Anti_TNF_From_Adalimumab_Outpatient": {
+      "type": "SetAttribute",
+      "attribute": "ibd_first_anti_tnf_med_entry",
+      "value_attribute": "ibd_biologic_med",
+      "direct_transition": "Set_Adalimumab_On_Outpatient"
+    },
+    "Set_Adalimumab_On_Outpatient": {
+      "type": "SetAttribute",
+      "attribute": "ibd_on_adalimumab",
+      "value": true,
+      "direct_transition": "Set_Biologic_Line_2_Outpatient"
+    },
+    "Set_Biologic_Line_2_Outpatient": {
+      "type": "SetAttribute",
+      "attribute": "ibd_biologic_line",
+      "value": 2,
+      "direct_transition": "Prepare_Outpatient_Flare_Note"
+    },
+    "Start_Vedolizumab_Outpatient": {
+      "type": "MedicationOrder",
+      "assign_to_attribute": "ibd_biologic_med",
+      "reason": "ibd_primary_condition",
+      "administration": true,
+      "chronic": true,
+      "codes": [
+        {
+          "system": "RxNorm",
+          "code": "1538097",
+          "display": "vedolizumab"
+        }
+      ],
+      "direct_transition": "Check_First_IBD_Med_From_Vedolizumab_Outpatient"
+    },
+    "Check_First_IBD_Med_From_Vedolizumab_Outpatient": {
+      "type": "Simple",
+      "conditional_transition": [
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_first_ibd_med_entry",
+            "operator": "is nil"
+          },
+          "transition": "Store_First_IBD_Med_From_Vedolizumab_Outpatient"
+        },
+        {
+          "transition": "Set_Vedolizumab_On_Outpatient"
+        }
+      ]
+    },
+    "Store_First_IBD_Med_From_Vedolizumab_Outpatient": {
+      "type": "SetAttribute",
+      "attribute": "ibd_first_ibd_med_entry",
+      "value_attribute": "ibd_biologic_med",
+      "direct_transition": "Set_Vedolizumab_On_Outpatient"
+    },
+    "Set_Vedolizumab_On_Outpatient": {
+      "type": "SetAttribute",
+      "attribute": "ibd_on_vedolizumab",
+      "value": true,
+      "direct_transition": "Set_Biologic_Line_3_Outpatient"
+    },
+    "Start_Ustekinumab_Outpatient": {
+      "type": "MedicationOrder",
+      "assign_to_attribute": "ibd_biologic_med",
+      "reason": "ibd_primary_condition",
+      "administration": true,
+      "chronic": true,
+      "codes": [
+        {
+          "system": "RxNorm",
+          "code": "847083",
+          "display": "ustekinumab"
+        }
+      ],
+      "direct_transition": "Check_First_IBD_Med_From_Ustekinumab_Outpatient"
+    },
+    "Check_First_IBD_Med_From_Ustekinumab_Outpatient": {
+      "type": "Simple",
+      "conditional_transition": [
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_first_ibd_med_entry",
+            "operator": "is nil"
+          },
+          "transition": "Store_First_IBD_Med_From_Ustekinumab_Outpatient"
+        },
+        {
+          "transition": "Set_Ustekinumab_On_Outpatient"
+        }
+      ]
+    },
+    "Store_First_IBD_Med_From_Ustekinumab_Outpatient": {
+      "type": "SetAttribute",
+      "attribute": "ibd_first_ibd_med_entry",
+      "value_attribute": "ibd_biologic_med",
+      "direct_transition": "Set_Ustekinumab_On_Outpatient"
+    },
+    "Set_Ustekinumab_On_Outpatient": {
+      "type": "SetAttribute",
+      "attribute": "ibd_on_ustekinumab",
+      "value": true,
+      "direct_transition": "Set_Biologic_Line_3_Outpatient"
+    },
+    "Set_Biologic_Line_3_Outpatient": {
+      "type": "SetAttribute",
+      "attribute": "ibd_biologic_line",
+      "value": 3,
+      "direct_transition": "Prepare_Outpatient_Flare_Note"
+    },
+    "Prepare_Outpatient_Flare_Note": {
+      "type": "CallSubmodule",
+      "submodule": "pediatric_ibd/prepare_outpatient_flare_note",
+      "direct_transition": "End_Outpatient_Flare_Encounter"
+    },
+    "End_Outpatient_Flare_Encounter": {
+      "type": "EncounterEnd",
+      "direct_transition": "Recovery_Delay"
+    },
+    "Recovery_Delay": {
+      "type": "Delay",
+      "range": {
+        "low": 1,
+        "high": 2,
+        "unit": "months"
+      },
+      "direct_transition": "Maintenance_Encounter"
+    },
+    "Prepare_Severe_Flare": {
+      "type": "Counter",
+      "attribute": "ibd_flare_count",
+      "action": "increment",
+      "direct_transition": "Update_UC_Paris_Severity_For_Severe_Flare"
+    },
+    "Update_UC_Paris_Severity_For_Severe_Flare": {
+      "type": "Simple",
+      "conditional_transition": [
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_is_uc",
+            "operator": "==",
+            "value": true
+          },
+          "transition": "Set_UC_Paris_S1"
+        },
+        {
+          "transition": "Set_Severe_Weight_Loss"
+        }
+      ]
+    },
+    "Set_UC_Paris_S1": {
+      "type": "SetAttribute",
+      "attribute": "ibd_uc_paris_severity",
+      "value": "S1",
+      "direct_transition": "Set_Severe_Weight_Loss"
+    },
+    "Set_Severe_Weight_Loss": {
+      "type": "SetAttribute",
+      "attribute": "ibd_weight_delta_kg",
+      "range": {
+        "low": 2.0,
+        "high": 5.0
+      },
+      "direct_transition": "Severe_Flare_Encounter"
+    },
+    "Severe_Flare_Encounter": {
+      "type": "Encounter",
+      "encounter_class": "inpatient",
+      "reason": "ibd_primary_condition",
+      "codes": [
+        {
+          "system": "SNOMED-CT",
+          "code": "185347001",
+          "display": "Encounter for problem (procedure)"
+        }
+      ],
+      "direct_transition": "Severe_Flare_Bundle"
+    },
+    "Severe_Flare_Bundle": {
+      "type": "CallSubmodule",
+      "submodule": "pediatric_ibd/severe_flare_bundle",
+      "direct_transition": "Severe_Prednisolone"
+    },
+    "Severe_Prednisolone": {
+      "type": "MedicationOrder",
+      "assign_to_attribute": "ibd_steroid_med",
+      "reason": "ibd_primary_condition",
+      "administration": true,
+      "codes": [
+        {
+          "system": "RxNorm",
+          "code": "8638",
+          "display": "prednisolone"
+        }
+      ],
+      "direct_transition": "Set_Steroid_On_Severe"
+    },
+    "Set_Steroid_On_Severe": {
+      "type": "SetAttribute",
+      "attribute": "ibd_on_steroid",
+      "value": true,
+      "direct_transition": "Severe_Escalation_Decision"
+    },
+    "Severe_Escalation_Decision": {
+      "type": "Simple",
+      "conditional_transition": [
+        {
+          "condition": {
+            "condition_type": "And",
+            "conditions": [
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_flare_count",
+                "operator": ">=",
+                "value": 3
+              },
+              {
+                "condition_type": "Or",
+                "conditions": [
+                  {
+                    "condition_type": "Attribute",
+                    "attribute": "ibd_is_uc",
+                    "operator": "==",
+                    "value": true
+                  },
+                  {
+                    "condition_type": "Attribute",
+                    "attribute": "ibd_is_ibdu",
+                    "operator": "==",
+                    "value": true
+                  }
+                ]
+              }
+            ]
+          },
+          "transition": "Check_Adalimumab_Failure_Severe_Surgery"
+        },
+        {
+          "condition": {
+            "condition_type": "And",
+            "conditions": [
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_on_infliximab",
+                "operator": "==",
+                "value": false
+              },
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_on_adalimumab",
+                "operator": "==",
+                "value": false
+              },
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_on_vedolizumab",
+                "operator": "==",
+                "value": false
+              },
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_on_ustekinumab",
+                "operator": "==",
+                "value": false
+              }
+            ]
+          },
+          "transition": "Check_Mesalamine_Failure_Severe"
+        },
+        {
+          "condition": {
+            "condition_type": "And",
+            "conditions": [
+              {
+                "condition_type": "Or",
+                "conditions": [
+                  {
+                    "condition_type": "Attribute",
+                    "attribute": "ibd_on_infliximab",
+                    "operator": "==",
+                    "value": true
+                  },
+                  {
+                    "condition_type": "Attribute",
+                    "attribute": "ibd_on_adalimumab",
+                    "operator": "==",
+                    "value": true
+                  }
+                ]
+              },
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_flare_count",
+                "operator": ">=",
+                "value": 2
+              }
+            ]
+          },
+          "transition": "Stop_Current_Biologic_Severe"
+        },
+        {
+          "transition": "Prepare_Severe_Flare_Discharge_Note"
+        }
+      ]
+    },
+    "Check_Adalimumab_Failure_Severe_Surgery": {
+      "type": "Simple",
+      "conditional_transition": [
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_on_adalimumab",
+            "operator": "==",
+            "value": true
+          },
+          "transition": "Flag_Adalimumab_Failure_Severe_Surgery"
+        },
+        {
+          "transition": "Check_Infliximab_Failure_Severe_Surgery"
+        }
+      ]
+    },
+    "Flag_Adalimumab_Failure_Severe_Surgery": {
+      "type": "SetAttribute",
+      "attribute": "ibd_failed_adalimumab",
+      "value": true,
+      "direct_transition": "Check_Infliximab_Failure_Severe_Surgery"
+    },
+    "Check_Infliximab_Failure_Severe_Surgery": {
+      "type": "Simple",
+      "conditional_transition": [
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_on_infliximab",
+            "operator": "==",
+            "value": true
+          },
+          "transition": "Flag_Infliximab_Failure_Severe_Surgery"
+        },
+        {
+          "transition": "Check_Mesalamine_Failure_Severe_Surgery"
+        }
+      ]
+    },
+    "Flag_Infliximab_Failure_Severe_Surgery": {
+      "type": "SetAttribute",
+      "attribute": "ibd_failed_infliximab",
+      "value": true,
+      "direct_transition": "Check_Mesalamine_Failure_Severe_Surgery"
+    },
+    "Check_Mesalamine_Failure_Severe_Surgery": {
+      "type": "Simple",
+      "conditional_transition": [
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_on_mesalamine",
+            "operator": "==",
+            "value": true
+          },
+          "transition": "Flag_Mesalamine_Failure_Severe_Surgery"
+        },
+        {
+          "transition": "Preop_Biologic_End_Check_Severe_Surgery"
+        }
+      ]
+    },
+    "Flag_Mesalamine_Failure_Severe_Surgery": {
+      "type": "SetAttribute",
+      "attribute": "ibd_failed_mesalamine",
+      "value": true,
+      "direct_transition": "Preop_Biologic_End_Check_Severe_Surgery"
+    },
+    "Preop_Biologic_End_Check_Severe_Surgery": {
+      "type": "Simple",
+      "conditional_transition": [
+        {
+          "condition": {
+            "condition_type": "Or",
+            "conditions": [
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_on_infliximab",
+                "operator": "==",
+                "value": true
+              },
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_on_adalimumab",
+                "operator": "==",
+                "value": true
+              },
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_on_vedolizumab",
+                "operator": "==",
+                "value": true
+              },
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_on_ustekinumab",
+                "operator": "==",
+                "value": true
+              }
+            ]
+          },
+          "transition": "End_Current_Biologic_Preop_Severe_Surgery"
+        },
+        {
+          "transition": "Preop_Mesalamine_End_Check_Severe_Surgery"
+        }
+      ]
+    },
+    "End_Current_Biologic_Preop_Severe_Surgery": {
+      "type": "MedicationEnd",
+      "referenced_by_attribute": "ibd_biologic_med",
+      "direct_transition": "Clear_Infliximab_Flag_Preop_Severe_Surgery"
+    },
+    "Clear_Infliximab_Flag_Preop_Severe_Surgery": {
+      "type": "SetAttribute",
+      "attribute": "ibd_on_infliximab",
+      "value": false,
+      "direct_transition": "Clear_Adalimumab_Flag_Preop_Severe_Surgery"
+    },
+    "Clear_Adalimumab_Flag_Preop_Severe_Surgery": {
+      "type": "SetAttribute",
+      "attribute": "ibd_on_adalimumab",
+      "value": false,
+      "direct_transition": "Clear_Vedolizumab_Flag_Preop_Severe_Surgery"
+    },
+    "Clear_Vedolizumab_Flag_Preop_Severe_Surgery": {
+      "type": "SetAttribute",
+      "attribute": "ibd_on_vedolizumab",
+      "value": false,
+      "direct_transition": "Clear_Ustekinumab_Flag_Preop_Severe_Surgery"
+    },
+    "Clear_Ustekinumab_Flag_Preop_Severe_Surgery": {
+      "type": "SetAttribute",
+      "attribute": "ibd_on_ustekinumab",
+      "value": false,
+      "direct_transition": "Preop_Mesalamine_End_Check_Severe_Surgery"
+    },
+    "Preop_Mesalamine_End_Check_Severe_Surgery": {
+      "type": "Simple",
+      "conditional_transition": [
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_on_mesalamine",
+            "operator": "==",
+            "value": true
+          },
+          "transition": "End_Mesalamine_Preop_Severe_Surgery"
+        },
+        {
+          "transition": "Prepare_Severe_Flare_Surgery_Note"
+        }
+      ]
+    },
+    "End_Mesalamine_Preop_Severe_Surgery": {
+      "type": "MedicationEnd",
+      "referenced_by_attribute": "ibd_mesalamine_med",
+      "direct_transition": "Clear_Mesalamine_Flag_Preop_Severe_Surgery"
+    },
+    "Clear_Mesalamine_Flag_Preop_Severe_Surgery": {
+      "type": "SetAttribute",
+      "attribute": "ibd_on_mesalamine",
+      "value": false,
+      "direct_transition": "Prepare_Severe_Flare_Surgery_Note"
+    },
+    "Check_Mesalamine_Failure_Severe": {
+      "type": "Simple",
+      "conditional_transition": [
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_on_mesalamine",
+            "operator": "==",
+            "value": true
+          },
+          "transition": "Flag_Mesalamine_Failure_Severe"
+        },
+        {
+          "transition": "Select_Severe_Rescue_With_Failure_History"
+        }
+      ]
+    },
+    "Flag_Mesalamine_Failure_Severe": {
+      "type": "SetAttribute",
+      "attribute": "ibd_failed_mesalamine",
+      "value": true,
+      "direct_transition": "Select_Severe_Rescue_With_Failure_History"
+    },
+    "Select_Severe_Rescue_With_Failure_History": {
+      "type": "Simple",
+      "conditional_transition": [
+        {
+          "condition": {
+            "condition_type": "And",
+            "conditions": [
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_failed_ustekinumab",
+                "operator": "==",
+                "value": true
+              },
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_failed_adalimumab",
+                "operator": "==",
+                "value": true
+              },
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_is_crohn",
+                "operator": "==",
+                "value": true
+              }
+            ]
+          },
+          "transition": "Prepare_Severe_Flare_Surgery_Note"
+        },
+        {
+          "condition": {
+            "condition_type": "And",
+            "conditions": [
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_failed_vedolizumab",
+                "operator": "==",
+                "value": true
+              },
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_failed_adalimumab",
+                "operator": "==",
+                "value": true
+              },
+              {
+                "condition_type": "Or",
+                "conditions": [
+                  {
+                    "condition_type": "Attribute",
+                    "attribute": "ibd_is_uc",
+                    "operator": "==",
+                    "value": true
+                  },
+                  {
+                    "condition_type": "Attribute",
+                    "attribute": "ibd_is_ibdu",
+                    "operator": "==",
+                    "value": true
+                  }
+                ]
+              }
+            ]
+          },
+          "transition": "Prepare_Severe_Flare_Surgery_Note"
+        },
+        {
+          "condition": {
+            "condition_type": "And",
+            "conditions": [
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_failed_adalimumab",
+                "operator": "==",
+                "value": true
+              },
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_is_crohn",
+                "operator": "==",
+                "value": true
+              }
+            ]
+          },
+          "transition": "Start_Ustekinumab_Severe"
+        },
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_failed_adalimumab",
+            "operator": "==",
+            "value": true
+          },
+          "transition": "Start_Vedolizumab_Severe"
+        },
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_failed_infliximab",
+            "operator": "==",
+            "value": true
+          },
+          "transition": "Start_Adalimumab_Severe"
+        },
+        {
+          "transition": "Start_Severe_Rescue_By_Phenotype"
+        }
+      ]
+    },
+    "Start_Severe_Rescue_By_Phenotype": {
+      "type": "Simple",
+      "conditional_transition": [
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_is_crohn",
+            "operator": "==",
+            "value": true
+          },
+          "transition": "Start_Infliximab_Severe"
+        },
+        {
+          "transition": "Severe_Colitis_Rescue_Decision"
+        }
+      ]
+    },
+    "Severe_Colitis_Rescue_Decision": {
+      "type": "Simple",
+      "distributed_transition": [
+        {
+          "transition": "Start_Infliximab_Severe",
+          "distribution": 0.7
+        },
+        {
+          "transition": "Start_Tacrolimus_Severe",
+          "distribution": 0.18
+        },
+        {
+          "transition": "Start_Cyclosporine_Severe",
+          "distribution": 0.12
+        }
+      ]
+    },
+    "Start_Infliximab_Severe": {
+      "type": "MedicationOrder",
+      "assign_to_attribute": "ibd_biologic_med",
+      "reason": "ibd_primary_condition",
+      "administration": true,
+      "chronic": true,
+      "codes": [
+        {
+          "system": "RxNorm",
+          "code": "310994",
+          "display": "infliximab 100 MG Injection"
+        }
+      ],
+      "direct_transition": "Check_First_IBD_Med_From_Infliximab_Severe"
+    },
+    "Check_First_IBD_Med_From_Infliximab_Severe": {
+      "type": "Simple",
+      "conditional_transition": [
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_first_ibd_med_entry",
+            "operator": "is nil"
+          },
+          "transition": "Store_First_IBD_Med_From_Infliximab_Severe"
+        },
+        {
+          "transition": "Check_First_Anti_TNF_From_Infliximab_Severe"
+        }
+      ]
+    },
+    "Store_First_IBD_Med_From_Infliximab_Severe": {
+      "type": "SetAttribute",
+      "attribute": "ibd_first_ibd_med_entry",
+      "value_attribute": "ibd_biologic_med",
+      "direct_transition": "Check_First_Anti_TNF_From_Infliximab_Severe"
+    },
+    "Check_First_Anti_TNF_From_Infliximab_Severe": {
+      "type": "Simple",
+      "conditional_transition": [
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_first_anti_tnf_med_entry",
+            "operator": "is nil"
+          },
+          "transition": "Store_First_Anti_TNF_From_Infliximab_Severe"
+        },
+        {
+          "transition": "Set_Infliximab_On_Severe"
+        }
+      ]
+    },
+    "Store_First_Anti_TNF_From_Infliximab_Severe": {
+      "type": "SetAttribute",
+      "attribute": "ibd_first_anti_tnf_med_entry",
+      "value_attribute": "ibd_biologic_med",
+      "direct_transition": "Set_Infliximab_On_Severe"
+    },
+    "Set_Infliximab_On_Severe": {
+      "type": "SetAttribute",
+      "attribute": "ibd_on_infliximab",
+      "value": true,
+      "direct_transition": "Set_Biologic_Line_1_Severe"
+    },
+    "Set_Biologic_Line_1_Severe": {
+      "type": "SetAttribute",
+      "attribute": "ibd_biologic_line",
+      "value": 1,
+      "direct_transition": "Prepare_Severe_Flare_Discharge_Note"
+    },
+    "Start_Tacrolimus_Severe": {
+      "type": "MedicationOrder",
+      "assign_to_attribute": "ibd_calcineurin_med",
+      "reason": "ibd_primary_condition",
+      "codes": [
+        {
+          "system": "RxNorm",
+          "code": "108514",
+          "display": "tacrolimus 1 MG Oral Capsule"
+        }
+      ],
+      "direct_transition": "Check_First_IBD_Med_From_Tacrolimus_Severe"
+    },
+    "Check_First_IBD_Med_From_Tacrolimus_Severe": {
+      "type": "Simple",
+      "conditional_transition": [
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_first_ibd_med_entry",
+            "operator": "is nil"
+          },
+          "transition": "Store_First_IBD_Med_From_Tacrolimus_Severe"
+        },
+        {
+          "transition": "Set_Tacrolimus_On_Severe"
+        }
+      ]
+    },
+    "Store_First_IBD_Med_From_Tacrolimus_Severe": {
+      "type": "SetAttribute",
+      "attribute": "ibd_first_ibd_med_entry",
+      "value_attribute": "ibd_calcineurin_med",
+      "direct_transition": "Set_Tacrolimus_On_Severe"
+    },
+    "Set_Tacrolimus_On_Severe": {
+      "type": "SetAttribute",
+      "attribute": "ibd_on_tacrolimus",
+      "value": true,
+      "direct_transition": "Prepare_Severe_Flare_Discharge_Note"
+    },
+    "Start_Cyclosporine_Severe": {
+      "type": "MedicationOrder",
+      "assign_to_attribute": "ibd_calcineurin_med",
+      "reason": "ibd_primary_condition",
+      "codes": [
+        {
+          "system": "RxNorm",
+          "code": "241834",
+          "display": "cycloSPORINE, modified 100 MG Oral Capsule"
+        }
+      ],
+      "direct_transition": "Check_First_IBD_Med_From_Cyclosporine_Severe"
+    },
+    "Check_First_IBD_Med_From_Cyclosporine_Severe": {
+      "type": "Simple",
+      "conditional_transition": [
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_first_ibd_med_entry",
+            "operator": "is nil"
+          },
+          "transition": "Store_First_IBD_Med_From_Cyclosporine_Severe"
+        },
+        {
+          "transition": "Set_Cyclosporine_On_Severe"
+        }
+      ]
+    },
+    "Store_First_IBD_Med_From_Cyclosporine_Severe": {
+      "type": "SetAttribute",
+      "attribute": "ibd_first_ibd_med_entry",
+      "value_attribute": "ibd_calcineurin_med",
+      "direct_transition": "Set_Cyclosporine_On_Severe"
+    },
+    "Set_Cyclosporine_On_Severe": {
+      "type": "SetAttribute",
+      "attribute": "ibd_on_cyclosporine",
+      "value": true,
+      "direct_transition": "Prepare_Severe_Flare_Discharge_Note"
+    },
+    "Stop_Current_Biologic_Severe": {
+      "type": "Simple",
+      "conditional_transition": [
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_on_adalimumab",
+            "operator": "==",
+            "value": true
+          },
+          "transition": "Flag_Adalimumab_Failure_Severe"
+        },
+        {
+          "transition": "Flag_Infliximab_Failure_Severe"
+        }
+      ]
+    },
+    "Flag_Infliximab_Failure_Severe": {
+      "type": "SetAttribute",
+      "attribute": "ibd_failed_infliximab",
+      "value": true,
+      "direct_transition": "End_Current_Biologic_Severe"
+    },
+    "Flag_Adalimumab_Failure_Severe": {
+      "type": "SetAttribute",
+      "attribute": "ibd_failed_adalimumab",
+      "value": true,
+      "direct_transition": "End_Current_Biologic_Severe"
+    },
+    "End_Current_Biologic_Severe": {
+      "type": "MedicationEnd",
+      "referenced_by_attribute": "ibd_biologic_med",
+      "direct_transition": "Clear_Infliximab_Flag_Severe"
+    },
+    "Clear_Infliximab_Flag_Severe": {
+      "type": "SetAttribute",
+      "attribute": "ibd_on_infliximab",
+      "value": false,
+      "direct_transition": "Clear_Adalimumab_Flag_Severe"
+    },
+    "Clear_Adalimumab_Flag_Severe": {
+      "type": "SetAttribute",
+      "attribute": "ibd_on_adalimumab",
+      "value": false,
+      "direct_transition": "Choose_Next_Biologic_Severe"
+    },
+    "Choose_Next_Biologic_Severe": {
+      "type": "Simple",
+      "conditional_transition": [
+        {
+          "condition": {
+            "condition_type": "And",
+            "conditions": [
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_failed_ustekinumab",
+                "operator": "==",
+                "value": true
+              },
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_failed_adalimumab",
+                "operator": "==",
+                "value": true
+              },
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_is_crohn",
+                "operator": "==",
+                "value": true
+              }
+            ]
+          },
+          "transition": "Prepare_Severe_Flare_Surgery_Note"
+        },
+        {
+          "condition": {
+            "condition_type": "And",
+            "conditions": [
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_failed_vedolizumab",
+                "operator": "==",
+                "value": true
+              },
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_failed_adalimumab",
+                "operator": "==",
+                "value": true
+              },
+              {
+                "condition_type": "Or",
+                "conditions": [
+                  {
+                    "condition_type": "Attribute",
+                    "attribute": "ibd_is_uc",
+                    "operator": "==",
+                    "value": true
+                  },
+                  {
+                    "condition_type": "Attribute",
+                    "attribute": "ibd_is_ibdu",
+                    "operator": "==",
+                    "value": true
+                  }
+                ]
+              }
+            ]
+          },
+          "transition": "Prepare_Severe_Flare_Surgery_Note"
+        },
+        {
+          "condition": {
+            "condition_type": "And",
+            "conditions": [
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_failed_adalimumab",
+                "operator": "==",
+                "value": true
+              },
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_is_crohn",
+                "operator": "==",
+                "value": true
+              }
+            ]
+          },
+          "transition": "Start_Ustekinumab_Severe"
+        },
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_failed_adalimumab",
+            "operator": "==",
+            "value": true
+          },
+          "transition": "Start_Vedolizumab_Severe"
+        },
+        {
+          "transition": "Start_Adalimumab_Severe"
+        }
+      ]
+    },
+    "Start_Adalimumab_Severe": {
+      "type": "MedicationOrder",
+      "assign_to_attribute": "ibd_biologic_med",
+      "reason": "ibd_primary_condition",
+      "administration": true,
+      "chronic": true,
+      "codes": [
+        {
+          "system": "RxNorm",
+          "code": "327361",
+          "display": "adalimumab"
+        }
+      ],
+      "direct_transition": "Check_First_IBD_Med_From_Adalimumab_Severe"
+    },
+    "Check_First_IBD_Med_From_Adalimumab_Severe": {
+      "type": "Simple",
+      "conditional_transition": [
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_first_ibd_med_entry",
+            "operator": "is nil"
+          },
+          "transition": "Store_First_IBD_Med_From_Adalimumab_Severe"
+        },
+        {
+          "transition": "Check_First_Anti_TNF_From_Adalimumab_Severe"
+        }
+      ]
+    },
+    "Store_First_IBD_Med_From_Adalimumab_Severe": {
+      "type": "SetAttribute",
+      "attribute": "ibd_first_ibd_med_entry",
+      "value_attribute": "ibd_biologic_med",
+      "direct_transition": "Check_First_Anti_TNF_From_Adalimumab_Severe"
+    },
+    "Check_First_Anti_TNF_From_Adalimumab_Severe": {
+      "type": "Simple",
+      "conditional_transition": [
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_first_anti_tnf_med_entry",
+            "operator": "is nil"
+          },
+          "transition": "Store_First_Anti_TNF_From_Adalimumab_Severe"
+        },
+        {
+          "transition": "Set_Adalimumab_On_Severe"
+        }
+      ]
+    },
+    "Store_First_Anti_TNF_From_Adalimumab_Severe": {
+      "type": "SetAttribute",
+      "attribute": "ibd_first_anti_tnf_med_entry",
+      "value_attribute": "ibd_biologic_med",
+      "direct_transition": "Set_Adalimumab_On_Severe"
+    },
+    "Set_Adalimumab_On_Severe": {
+      "type": "SetAttribute",
+      "attribute": "ibd_on_adalimumab",
+      "value": true,
+      "direct_transition": "Set_Biologic_Line_2_Severe"
+    },
+    "Set_Biologic_Line_2_Severe": {
+      "type": "SetAttribute",
+      "attribute": "ibd_biologic_line",
+      "value": 2,
+      "direct_transition": "Prepare_Severe_Flare_Discharge_Note"
+    },
+    "Start_Vedolizumab_Severe": {
+      "type": "MedicationOrder",
+      "assign_to_attribute": "ibd_biologic_med",
+      "reason": "ibd_primary_condition",
+      "administration": true,
+      "chronic": true,
+      "codes": [
+        {
+          "system": "RxNorm",
+          "code": "1538097",
+          "display": "vedolizumab"
+        }
+      ],
+      "direct_transition": "Check_First_IBD_Med_From_Vedolizumab_Severe"
+    },
+    "Check_First_IBD_Med_From_Vedolizumab_Severe": {
+      "type": "Simple",
+      "conditional_transition": [
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_first_ibd_med_entry",
+            "operator": "is nil"
+          },
+          "transition": "Store_First_IBD_Med_From_Vedolizumab_Severe"
+        },
+        {
+          "transition": "Set_Vedolizumab_On_Severe"
+        }
+      ]
+    },
+    "Store_First_IBD_Med_From_Vedolizumab_Severe": {
+      "type": "SetAttribute",
+      "attribute": "ibd_first_ibd_med_entry",
+      "value_attribute": "ibd_biologic_med",
+      "direct_transition": "Set_Vedolizumab_On_Severe"
+    },
+    "Set_Vedolizumab_On_Severe": {
+      "type": "SetAttribute",
+      "attribute": "ibd_on_vedolizumab",
+      "value": true,
+      "direct_transition": "Set_Biologic_Line_3_Severe"
+    },
+    "Start_Ustekinumab_Severe": {
+      "type": "MedicationOrder",
+      "assign_to_attribute": "ibd_biologic_med",
+      "reason": "ibd_primary_condition",
+      "administration": true,
+      "chronic": true,
+      "codes": [
+        {
+          "system": "RxNorm",
+          "code": "847083",
+          "display": "ustekinumab"
+        }
+      ],
+      "direct_transition": "Check_First_IBD_Med_From_Ustekinumab_Severe"
+    },
+    "Check_First_IBD_Med_From_Ustekinumab_Severe": {
+      "type": "Simple",
+      "conditional_transition": [
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_first_ibd_med_entry",
+            "operator": "is nil"
+          },
+          "transition": "Store_First_IBD_Med_From_Ustekinumab_Severe"
+        },
+        {
+          "transition": "Set_Ustekinumab_On_Severe"
+        }
+      ]
+    },
+    "Store_First_IBD_Med_From_Ustekinumab_Severe": {
+      "type": "SetAttribute",
+      "attribute": "ibd_first_ibd_med_entry",
+      "value_attribute": "ibd_biologic_med",
+      "direct_transition": "Set_Ustekinumab_On_Severe"
+    },
+    "Set_Ustekinumab_On_Severe": {
+      "type": "SetAttribute",
+      "attribute": "ibd_on_ustekinumab",
+      "value": true,
+      "direct_transition": "Set_Biologic_Line_3_Severe"
+    },
+    "Set_Biologic_Line_3_Severe": {
+      "type": "SetAttribute",
+      "attribute": "ibd_biologic_line",
+      "value": 3,
+      "direct_transition": "Prepare_Severe_Flare_Discharge_Note"
+    },
+    "Prepare_Severe_Flare_Discharge_Note": {
+      "type": "CallSubmodule",
+      "submodule": "pediatric_ibd/prepare_severe_flare_discharge_note",
+      "direct_transition": "End_Severe_Flare_Encounter"
+    },
+    "End_Severe_Flare_Encounter": {
+      "type": "EncounterEnd",
+      "direct_transition": "Severe_Flare_Inpatient_Delay"
+    },
+    "Severe_Flare_Inpatient_Delay": {
+      "type": "Delay",
+      "range": {
+        "low": 2,
+        "high": 7,
+        "unit": "days"
+      },
+      "direct_transition": "Severe_Flare_Discharge_Encounter"
+    },
+    "Severe_Flare_Discharge_Encounter": {
+      "type": "Encounter",
+      "encounter_class": "inpatient",
+      "reason": "ibd_primary_condition",
+      "codes": [
+        {
+          "system": "SNOMED-CT",
+          "code": "306689006",
+          "display": "Discharge from hospital"
+        }
+      ],
+      "direct_transition": "Prepare_Severe_Flare_Discharge_Summary"
+    },
+    "Prepare_Severe_Flare_Discharge_Summary": {
+      "type": "CallSubmodule",
+      "submodule": "pediatric_ibd/prepare_severe_flare_discharge_summary_note",
+      "direct_transition": "End_Calcineurin_Rescue_Check"
+    },
+    "End_Calcineurin_Rescue_Check": {
+      "type": "Simple",
+      "conditional_transition": [
+        {
+          "condition": {
+            "condition_type": "Or",
+            "conditions": [
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_on_tacrolimus",
+                "operator": "==",
+                "value": true
+              },
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_on_cyclosporine",
+                "operator": "==",
+                "value": true
+              }
+            ]
+          },
+          "transition": "End_Calcineurin_Rescue"
+        },
+        {
+          "transition": "End_Severe_Flare_Discharge_Encounter"
+        }
+      ]
+    },
+    "End_Calcineurin_Rescue": {
+      "type": "MedicationEnd",
+      "referenced_by_attribute": "ibd_calcineurin_med",
+      "direct_transition": "Clear_Tacrolimus_Flag_Severe"
+    },
+    "Clear_Tacrolimus_Flag_Severe": {
+      "type": "SetAttribute",
+      "attribute": "ibd_on_tacrolimus",
+      "value": false,
+      "direct_transition": "Clear_Cyclosporine_Flag_Severe"
+    },
+    "Clear_Cyclosporine_Flag_Severe": {
+      "type": "SetAttribute",
+      "attribute": "ibd_on_cyclosporine",
+      "value": false,
+      "direct_transition": "End_Severe_Flare_Discharge_Encounter"
+    },
+    "End_Severe_Flare_Discharge_Encounter": {
+      "type": "EncounterEnd",
+      "direct_transition": "Post_Severe_Recovery_Delay"
+    },
+    "Post_Severe_Recovery_Delay": {
+      "type": "Delay",
+      "range": {
+        "low": 2,
+        "high": 6,
+        "unit": "weeks"
+      },
+      "direct_transition": "Maintenance_Encounter"
+    },
+    "Prepare_Severe_Flare_Surgery_Note": {
+      "type": "CallSubmodule",
+      "submodule": "pediatric_ibd/prepare_severe_flare_surgery_note",
+      "direct_transition": "End_Severe_Flare_For_Surgery"
+    },
+    "End_Severe_Flare_For_Surgery": {
+      "type": "EncounterEnd",
+      "direct_transition": "Surgery_Delay"
+    },
+    "Surgery_Delay": {
+      "type": "Delay",
+      "range": {
+        "low": 1,
+        "high": 4,
+        "unit": "weeks"
+      },
+      "direct_transition": "Surgery_Origin_Decision"
+    },
+    "Surgery_Origin_Decision": {
+      "type": "Simple",
+      "distributed_transition": [
+        {
+          "transition": "Surgery_Encounter",
+          "distribution": 0.84
+        },
+        {
+          "transition": "Flag_Outside_Surgery_Detail_Gap",
+          "distribution": 0.16
+        }
+      ]
+    },
+    "Flag_Outside_Surgery_Detail_Gap": {
+      "type": "SetAttribute",
+      "attribute": "ibd_external_surgery_detail_gap",
+      "value": true,
+      "direct_transition": "Mark_Pending_Outside_Surgery"
+    },
+    "Mark_Pending_Outside_Surgery": {
+      "type": "SetAttribute",
+      "attribute": "ibd_pending_outside_surgery",
+      "value": true,
+      "direct_transition": "Surgery_Biologic_End_Check"
+    },
+    "Surgery_Encounter": {
+      "type": "Encounter",
+      "encounter_class": "inpatient",
+      "reason": "ibd_primary_condition",
+      "codes": [
+        {
+          "system": "SNOMED-CT",
+          "code": "185347001",
+          "display": "Encounter for problem (procedure)"
+        }
+      ],
+      "direct_transition": "Surgery_Biologic_End_Check"
+    },
+    "Surgery_Biologic_End_Check": {
+      "type": "Simple",
+      "conditional_transition": [
+        {
+          "condition": {
+            "condition_type": "Or",
+            "conditions": [
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_on_infliximab",
+                "operator": "==",
+                "value": true
+              },
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_on_adalimumab",
+                "operator": "==",
+                "value": true
+              },
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_on_vedolizumab",
+                "operator": "==",
+                "value": true
+              },
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_on_ustekinumab",
+                "operator": "==",
+                "value": true
+              }
+            ]
+          },
+          "transition": "Check_Adalimumab_Failure_For_Surgery"
+        },
+        {
+          "transition": "Surgery_Type_Decision"
+        }
+      ]
+    },
+    "Check_Adalimumab_Failure_For_Surgery": {
+      "type": "Simple",
+      "conditional_transition": [
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_on_adalimumab",
+            "operator": "==",
+            "value": true
+          },
+          "transition": "Flag_Adalimumab_Failure_For_Surgery"
+        },
+        {
+          "transition": "Check_Infliximab_Failure_For_Surgery"
+        }
+      ]
+    },
+    "Flag_Adalimumab_Failure_For_Surgery": {
+      "type": "SetAttribute",
+      "attribute": "ibd_failed_adalimumab",
+      "value": true,
+      "direct_transition": "Check_Infliximab_Failure_For_Surgery"
+    },
+    "Check_Infliximab_Failure_For_Surgery": {
+      "type": "Simple",
+      "conditional_transition": [
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_on_infliximab",
+            "operator": "==",
+            "value": true
+          },
+          "transition": "Flag_Infliximab_Failure_For_Surgery"
+        },
+        {
+          "transition": "Check_Vedolizumab_Failure_For_Surgery"
+        }
+      ]
+    },
+    "Flag_Infliximab_Failure_For_Surgery": {
+      "type": "SetAttribute",
+      "attribute": "ibd_failed_infliximab",
+      "value": true,
+      "direct_transition": "Stop_Current_Biologic_For_Surgery"
+    },
+    "Check_Vedolizumab_Failure_For_Surgery": {
+      "type": "Simple",
+      "conditional_transition": [
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_on_vedolizumab",
+            "operator": "==",
+            "value": true
+          },
+          "transition": "Flag_Vedolizumab_Failure_For_Surgery"
+        },
+        {
+          "transition": "Check_Ustekinumab_Failure_For_Surgery"
+        }
+      ]
+    },
+    "Flag_Vedolizumab_Failure_For_Surgery": {
+      "type": "SetAttribute",
+      "attribute": "ibd_failed_vedolizumab",
+      "value": true,
+      "direct_transition": "Stop_Current_Biologic_For_Surgery"
+    },
+    "Check_Ustekinumab_Failure_For_Surgery": {
+      "type": "Simple",
+      "conditional_transition": [
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_on_ustekinumab",
+            "operator": "==",
+            "value": true
+          },
+          "transition": "Flag_Ustekinumab_Failure_For_Surgery"
+        },
+        {
+          "transition": "Stop_Current_Biologic_For_Surgery"
+        }
+      ]
+    },
+    "Flag_Ustekinumab_Failure_For_Surgery": {
+      "type": "SetAttribute",
+      "attribute": "ibd_failed_ustekinumab",
+      "value": true,
+      "direct_transition": "Stop_Current_Biologic_For_Surgery"
+    },
+    "Stop_Current_Biologic_For_Surgery": {
+      "type": "MedicationEnd",
+      "referenced_by_attribute": "ibd_biologic_med",
+      "direct_transition": "Clear_Infliximab_Flag_Surgery"
+    },
+    "Clear_Infliximab_Flag_Surgery": {
+      "type": "SetAttribute",
+      "attribute": "ibd_on_infliximab",
+      "value": false,
+      "direct_transition": "Clear_Adalimumab_Flag_Surgery"
+    },
+    "Clear_Adalimumab_Flag_Surgery": {
+      "type": "SetAttribute",
+      "attribute": "ibd_on_adalimumab",
+      "value": false,
+      "direct_transition": "Clear_Vedolizumab_Flag_Surgery"
+    },
+    "Clear_Vedolizumab_Flag_Surgery": {
+      "type": "SetAttribute",
+      "attribute": "ibd_on_vedolizumab",
+      "value": false,
+      "direct_transition": "Clear_Ustekinumab_Flag_Surgery"
+    },
+    "Clear_Ustekinumab_Flag_Surgery": {
+      "type": "SetAttribute",
+      "attribute": "ibd_on_ustekinumab",
+      "value": false,
+      "direct_transition": "Surgery_Type_Decision"
+    },
+    "Surgery_Type_Decision": {
+      "type": "Simple",
+      "conditional_transition": [
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_pending_outside_surgery",
+            "operator": "==",
+            "value": true
+          },
+          "transition": "Outside_Surgery_Type_Decision"
+        },
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_is_crohn",
+            "operator": "==",
+            "value": true
+          },
+          "transition": "Crohn_Surgery_Procedure"
+        },
+        {
+          "transition": "Colectomy_Procedure"
+        }
+      ]
+    },
+    "Outside_Surgery_Type_Decision": {
+      "type": "Simple",
+      "conditional_transition": [
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_is_crohn",
+            "operator": "==",
+            "value": true
+          },
+          "transition": "Outside_Crohn_Surgery_Status"
+        },
+        {
+          "transition": "Outside_Colectomy_Status"
+        }
+      ]
+    },
+    "Crohn_Surgery_Procedure": {
+      "type": "Procedure",
+      "assign_to_attribute": "ibd_index_surgery_procedure",
+      "reason": "ibd_primary_condition",
+      "codes": [
+        {
+          "system": "CPT",
+          "code": "44120",
+          "display": "Enterectomy, resection of small intestine; single resection and anastomosis"
+        }
+      ],
+      "duration": {
+        "low": 2,
+        "high": 4,
+        "unit": "hours"
+      },
+      "direct_transition": "Post_Surgery_CarePlan"
+    },
+    "Outside_Crohn_Surgery_Status": {
+      "type": "Simple",
+      "direct_transition": "Post_Surgery_CarePlan"
+    },
+    "Colectomy_Procedure": {
+      "type": "Procedure",
+      "assign_to_attribute": "ibd_index_surgery_procedure",
+      "reason": "ibd_primary_condition",
+      "codes": [
+        {
+          "system": "CPT",
+          "code": "44150",
+          "display": "Colectomy, total, abdominal, with ileostomy or ileoproctostomy"
+        }
+      ],
+      "duration": {
+        "low": 3,
+        "high": 5,
+        "unit": "hours"
+      },
+      "direct_transition": "Ileostomy_Status"
+    },
+    "Outside_Colectomy_Status": {
+      "type": "Simple",
+      "direct_transition": "Ileostomy_Status"
+    },
+    "Ileostomy_Status": {
+      "type": "ConditionOnset",
+      "codes": [
+        {
+          "system": "ICD-10-CM",
+          "code": "Z93.2",
+          "display": "Ileostomy status"
+        }
+      ],
+      "direct_transition": "Post_Surgery_CarePlan"
+    },
+    "Post_Surgery_CarePlan": {
+      "type": "CarePlanStart",
+      "assign_to_attribute": "ibd_postop_careplan",
+      "reason": "ibd_primary_condition",
+      "codes": [
+        {
+          "system": "SNOMED-CT",
+          "code": "737567002",
+          "display": "Major surgery care management (procedure)"
+        }
+      ],
+      "activities": [
+        {
+          "system": "SNOMED-CT",
+          "code": "430193006",
+          "display": "Medication reconciliation (procedure)"
+        },
+        {
+          "system": "SNOMED-CT",
+          "code": "386373004",
+          "display": "Nutrition therapy (regime/therapy)"
+        }
+      ],
+      "direct_transition": "Set_Surgery_Done"
+    },
+    "Set_Surgery_Done": {
+      "type": "SetAttribute",
+      "attribute": "ibd_surgery_done",
+      "value": true,
+      "direct_transition": "Surgery_Mesalamine_End_Check"
+    },
+    "Surgery_Mesalamine_End_Check": {
+      "type": "Simple",
+      "conditional_transition": [
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_on_mesalamine",
+            "operator": "==",
+            "value": true
+          },
+          "transition": "Flag_Mesalamine_Failure_For_Surgery"
+        },
+        {
+          "transition": "Surgery_Documentation_Path_Decision"
+        }
+      ]
+    },
+    "Flag_Mesalamine_Failure_For_Surgery": {
+      "type": "SetAttribute",
+      "attribute": "ibd_failed_mesalamine",
+      "value": true,
+      "direct_transition": "End_Mesalamine"
+    },
+    "End_Mesalamine": {
+      "type": "MedicationEnd",
+      "referenced_by_attribute": "ibd_mesalamine_med",
+      "direct_transition": "Clear_Mesalamine_Flag_Surgery"
+    },
+    "Clear_Mesalamine_Flag_Surgery": {
+      "type": "SetAttribute",
+      "attribute": "ibd_on_mesalamine",
+      "value": false,
+      "direct_transition": "Surgery_Documentation_Path_Decision"
+    },
+    "Surgery_Documentation_Path_Decision": {
+      "type": "Simple",
+      "conditional_transition": [
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_pending_outside_surgery",
+            "operator": "==",
+            "value": true
+          },
+          "transition": "Clear_Pending_Outside_Surgery_Flag"
+        },
+        {
+          "transition": "Prepare_Operative_Note"
+        }
+      ]
+    },
+    "Clear_Pending_Outside_Surgery_Flag": {
+      "type": "SetAttribute",
+      "attribute": "ibd_pending_outside_surgery",
+      "value": false,
+      "direct_transition": "Post_Surgery_Delay"
+    },
+    "Prepare_Operative_Note": {
+      "type": "CallSubmodule",
+      "submodule": "pediatric_ibd/prepare_operative_note",
+      "direct_transition": "End_Surgery_Encounter"
+    },
+    "End_Surgery_Encounter": {
+      "type": "EncounterEnd",
+      "direct_transition": "Post_Operative_Inpatient_Delay"
+    },
+    "Post_Operative_Inpatient_Delay": {
+      "type": "Delay",
+      "range": {
+        "low": 3,
+        "high": 7,
+        "unit": "days"
+      },
+      "direct_transition": "Surgery_Discharge_Encounter"
+    },
+    "Surgery_Discharge_Encounter": {
+      "type": "Encounter",
+      "encounter_class": "inpatient",
+      "reason": "ibd_primary_condition",
+      "codes": [
+        {
+          "system": "SNOMED-CT",
+          "code": "306689006",
+          "display": "Discharge from hospital"
+        }
+      ],
+      "direct_transition": "Prepare_Surgery_Discharge_Summary"
+    },
+    "Prepare_Surgery_Discharge_Summary": {
+      "type": "CallSubmodule",
+      "submodule": "pediatric_ibd/prepare_surgery_discharge_summary_note",
+      "direct_transition": "End_Surgery_Discharge_Encounter"
+    },
+    "End_Surgery_Discharge_Encounter": {
+      "type": "EncounterEnd",
+      "direct_transition": "Post_Surgery_Delay"
+    },
+    "Post_Surgery_Delay": {
+      "type": "Delay",
+      "range": {
+        "low": 1,
+        "high": 3,
+        "unit": "months"
+      },
+      "direct_transition": "Post_Surgery_Followup_Encounter"
+    },
+    "Post_Surgery_Remission_Delay": {
+      "type": "Delay",
+      "range": {
+        "low": 3,
+        "high": 6,
+        "unit": "months"
+      },
+      "direct_transition": "Post_Surgery_Followup_Encounter"
+    },
+    "Post_Surgery_Followup_Encounter": {
+      "type": "Encounter",
+      "encounter_class": "ambulatory",
+      "reason": "ibd_primary_condition",
+      "codes": [
+        {
+          "system": "SNOMED-CT",
+          "code": "185389009",
+          "display": "Follow-up encounter"
+        }
+      ],
+      "direct_transition": "Set_Post_Surgery_Weight_Gain"
+    },
+    "Set_Post_Surgery_Weight_Gain": {
+      "type": "SetAttribute",
+      "attribute": "ibd_weight_regain_kg",
+      "range": {
+        "low": 0.5,
+        "high": 2.0
+      },
+      "direct_transition": "Post_Surgery_Bundle"
+    },
+    "Post_Surgery_Bundle": {
+      "type": "CallSubmodule",
+      "submodule": "pediatric_ibd/post_surgery_bundle",
+      "direct_transition": "Post_Surgery_Biologic_Decision"
+    },
+    "Post_Surgery_Biologic_Decision": {
+      "type": "Simple",
+      "conditional_transition": [
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_is_crohn",
+            "operator": "==",
+            "value": true
+          },
+          "transition": "Select_Postop_Biologic"
+        },
+        {
+          "transition": "Prepare_Postop_Followup_Note"
+        }
+      ]
+    },
+    "Select_Postop_Biologic": {
+      "type": "Simple",
+      "conditional_transition": [
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_on_infliximab",
+            "operator": "==",
+            "value": true
+          },
+          "transition": "Infliximab_Postop_Admin_Decision"
+        },
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_on_adalimumab",
+            "operator": "==",
+            "value": true
+          },
+          "transition": "Adalimumab_Postop_Admin_Decision"
+        },
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_on_vedolizumab",
+            "operator": "==",
+            "value": true
+          },
+          "transition": "Vedolizumab_Postop_Admin"
+        },
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_on_ustekinumab",
+            "operator": "==",
+            "value": true
+          },
+          "transition": "Ustekinumab_Postop_Admin"
+        },
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_failed_ustekinumab",
+            "operator": "==",
+            "value": true
+          },
+          "transition": "Prepare_Postop_Followup_Note"
+        },
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_failed_adalimumab",
+            "operator": "==",
+            "value": true
+          },
+          "transition": "Start_Ustekinumab_Postop"
+        },
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_failed_infliximab",
+            "operator": "==",
+            "value": true
+          },
+          "transition": "Start_Adalimumab_Postop"
+        },
+        {
+          "transition": "Start_Infliximab_Postop"
+        }
+      ]
+    },
+    "Infliximab_Postop_Admin_Decision": {
+      "type": "Simple",
+      "distributed_transition": [
+        {
+          "transition": "Infliximab_Postop_Admin",
+          "distribution": 0.82
+        },
+        {
+          "transition": "Flag_Note_Only_Infliximab_Postop_Admin",
+          "distribution": 0.18
+        }
+      ]
+    },
+    "Adalimumab_Postop_Admin_Decision": {
+      "type": "Simple",
+      "distributed_transition": [
+        {
+          "transition": "Adalimumab_Postop_Admin",
+          "distribution": 0.84
+        },
+        {
+          "transition": "Flag_Note_Only_Adalimumab_Postop_Admin",
+          "distribution": 0.16
+        }
+      ]
+    },
+    "Infliximab_Postop_Admin": {
+      "type": "MedicationOrder",
+      "administration": true,
+      "reason": "ibd_primary_condition",
+      "codes": [
+        {
+          "system": "RxNorm",
+          "code": "310994",
+          "display": "infliximab 100 MG Injection"
+        }
+      ],
+      "direct_transition": "Prepare_Postop_Followup_Note"
+    },
+    "Adalimumab_Postop_Admin": {
+      "type": "MedicationOrder",
+      "administration": true,
+      "reason": "ibd_primary_condition",
+      "codes": [
+        {
+          "system": "RxNorm",
+          "code": "327361",
+          "display": "adalimumab"
+        }
+      ],
+      "direct_transition": "Prepare_Postop_Followup_Note"
+    },
+    "Flag_Note_Only_Infliximab_Postop_Admin": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_only_infliximab_admin_gap",
+      "value": true,
+      "direct_transition": "Prepare_Postop_Followup_Note"
+    },
+    "Flag_Note_Only_Adalimumab_Postop_Admin": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_only_adalimumab_admin_gap",
+      "value": true,
+      "direct_transition": "Prepare_Postop_Followup_Note"
+    },
+    "Vedolizumab_Postop_Admin": {
+      "type": "MedicationOrder",
+      "administration": true,
+      "reason": "ibd_primary_condition",
+      "codes": [
+        {
+          "system": "RxNorm",
+          "code": "1538097",
+          "display": "vedolizumab"
+        }
+      ],
+      "direct_transition": "Prepare_Postop_Followup_Note"
+    },
+    "Ustekinumab_Postop_Admin": {
+      "type": "MedicationOrder",
+      "administration": true,
+      "reason": "ibd_primary_condition",
+      "codes": [
+        {
+          "system": "RxNorm",
+          "code": "847083",
+          "display": "ustekinumab"
+        }
+      ],
+      "direct_transition": "Prepare_Postop_Followup_Note"
+    },
+    "Start_Adalimumab_Postop": {
+      "type": "MedicationOrder",
+      "assign_to_attribute": "ibd_biologic_med",
+      "administration": true,
+      "chronic": true,
+      "reason": "ibd_primary_condition",
+      "codes": [
+        {
+          "system": "RxNorm",
+          "code": "327361",
+          "display": "adalimumab"
+        }
+      ],
+      "direct_transition": "Check_First_IBD_Med_From_Adalimumab_Postop"
+    },
+    "Check_First_IBD_Med_From_Adalimumab_Postop": {
+      "type": "Simple",
+      "conditional_transition": [
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_first_ibd_med_entry",
+            "operator": "is nil"
+          },
+          "transition": "Store_First_IBD_Med_From_Adalimumab_Postop"
+        },
+        {
+          "transition": "Check_First_Anti_TNF_From_Adalimumab_Postop"
+        }
+      ]
+    },
+    "Store_First_IBD_Med_From_Adalimumab_Postop": {
+      "type": "SetAttribute",
+      "attribute": "ibd_first_ibd_med_entry",
+      "value_attribute": "ibd_biologic_med",
+      "direct_transition": "Check_First_Anti_TNF_From_Adalimumab_Postop"
+    },
+    "Check_First_Anti_TNF_From_Adalimumab_Postop": {
+      "type": "Simple",
+      "conditional_transition": [
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_first_anti_tnf_med_entry",
+            "operator": "is nil"
+          },
+          "transition": "Store_First_Anti_TNF_From_Adalimumab_Postop"
+        },
+        {
+          "transition": "Set_Adalimumab_On_Postop"
+        }
+      ]
+    },
+    "Store_First_Anti_TNF_From_Adalimumab_Postop": {
+      "type": "SetAttribute",
+      "attribute": "ibd_first_anti_tnf_med_entry",
+      "value_attribute": "ibd_biologic_med",
+      "direct_transition": "Set_Adalimumab_On_Postop"
+    },
+    "Set_Adalimumab_On_Postop": {
+      "type": "SetAttribute",
+      "attribute": "ibd_on_adalimumab",
+      "value": true,
+      "direct_transition": "Set_Biologic_Line_2_Postop"
+    },
+    "Set_Biologic_Line_2_Postop": {
+      "type": "SetAttribute",
+      "attribute": "ibd_biologic_line",
+      "value": 2,
+      "direct_transition": "Prepare_Postop_Followup_Note"
+    },
+    "Start_Infliximab_Postop": {
+      "type": "MedicationOrder",
+      "assign_to_attribute": "ibd_biologic_med",
+      "administration": true,
+      "chronic": true,
+      "reason": "ibd_primary_condition",
+      "codes": [
+        {
+          "system": "RxNorm",
+          "code": "310994",
+          "display": "infliximab 100 MG Injection"
+        }
+      ],
+      "direct_transition": "Check_First_IBD_Med_From_Infliximab_Postop"
+    },
+    "Check_First_IBD_Med_From_Infliximab_Postop": {
+      "type": "Simple",
+      "conditional_transition": [
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_first_ibd_med_entry",
+            "operator": "is nil"
+          },
+          "transition": "Store_First_IBD_Med_From_Infliximab_Postop"
+        },
+        {
+          "transition": "Check_First_Anti_TNF_From_Infliximab_Postop"
+        }
+      ]
+    },
+    "Store_First_IBD_Med_From_Infliximab_Postop": {
+      "type": "SetAttribute",
+      "attribute": "ibd_first_ibd_med_entry",
+      "value_attribute": "ibd_biologic_med",
+      "direct_transition": "Check_First_Anti_TNF_From_Infliximab_Postop"
+    },
+    "Check_First_Anti_TNF_From_Infliximab_Postop": {
+      "type": "Simple",
+      "conditional_transition": [
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_first_anti_tnf_med_entry",
+            "operator": "is nil"
+          },
+          "transition": "Store_First_Anti_TNF_From_Infliximab_Postop"
+        },
+        {
+          "transition": "Set_Infliximab_On_Postop"
+        }
+      ]
+    },
+    "Store_First_Anti_TNF_From_Infliximab_Postop": {
+      "type": "SetAttribute",
+      "attribute": "ibd_first_anti_tnf_med_entry",
+      "value_attribute": "ibd_biologic_med",
+      "direct_transition": "Set_Infliximab_On_Postop"
+    },
+    "Set_Infliximab_On_Postop": {
+      "type": "SetAttribute",
+      "attribute": "ibd_on_infliximab",
+      "value": true,
+      "direct_transition": "Set_Biologic_Line_1_Postop"
+    },
+    "Set_Biologic_Line_1_Postop": {
+      "type": "SetAttribute",
+      "attribute": "ibd_biologic_line",
+      "value": 1,
+      "direct_transition": "Prepare_Postop_Followup_Note"
+    },
+    "Start_Ustekinumab_Postop": {
+      "type": "MedicationOrder",
+      "assign_to_attribute": "ibd_biologic_med",
+      "administration": true,
+      "chronic": true,
+      "reason": "ibd_primary_condition",
+      "codes": [
+        {
+          "system": "RxNorm",
+          "code": "847083",
+          "display": "ustekinumab"
+        }
+      ],
+      "direct_transition": "Check_First_IBD_Med_From_Ustekinumab_Postop"
+    },
+    "Check_First_IBD_Med_From_Ustekinumab_Postop": {
+      "type": "Simple",
+      "conditional_transition": [
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_first_ibd_med_entry",
+            "operator": "is nil"
+          },
+          "transition": "Store_First_IBD_Med_From_Ustekinumab_Postop"
+        },
+        {
+          "transition": "Set_Ustekinumab_On_Postop"
+        }
+      ]
+    },
+    "Store_First_IBD_Med_From_Ustekinumab_Postop": {
+      "type": "SetAttribute",
+      "attribute": "ibd_first_ibd_med_entry",
+      "value_attribute": "ibd_biologic_med",
+      "direct_transition": "Set_Ustekinumab_On_Postop"
+    },
+    "Set_Ustekinumab_On_Postop": {
+      "type": "SetAttribute",
+      "attribute": "ibd_on_ustekinumab",
+      "value": true,
+      "direct_transition": "Set_Biologic_Line_3_Postop"
+    },
+    "Set_Biologic_Line_3_Postop": {
+      "type": "SetAttribute",
+      "attribute": "ibd_biologic_line",
+      "value": 3,
+      "direct_transition": "Prepare_Postop_Followup_Note"
+    },
+    "Prepare_Postop_Followup_Note": {
+      "type": "CallSubmodule",
+      "submodule": "pediatric_ibd/prepare_postop_followup_note",
+      "direct_transition": "End_Post_Surgery_Followup_Encounter"
+    },
+    "End_Post_Surgery_Followup_Encounter": {
+      "type": "EncounterEnd",
+      "direct_transition": "Increment_Followup_Postop"
+    },
+    "Increment_Followup_Postop": {
+      "type": "Simple",
+      "conditional_transition": [
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_is_crohn",
+            "operator": "==",
+            "value": true
+          },
+          "transition": "Increment_Followup_Postop_Counter"
+        },
+        {
+          "transition": "Post_Colectomy_End_Steroid_Check"
+        }
+      ]
+    },
+    "Increment_Followup_Postop_Counter": {
+      "type": "Counter",
+      "attribute": "ibd_followup_count",
+      "action": "increment",
+      "direct_transition": "Course_Decision"
+    },
+    "Post_Colectomy_End_Steroid_Check": {
+      "type": "Simple",
+      "conditional_transition": [
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_on_steroid",
+            "operator": "==",
+            "value": true
+          },
+          "transition": "End_Post_Colectomy_Steroid"
+        },
+        {
+          "transition": "End_Postop_CarePlan"
+        }
+      ]
+    },
+    "End_Post_Colectomy_Steroid": {
+      "type": "MedicationEnd",
+      "referenced_by_attribute": "ibd_steroid_med",
+      "direct_transition": "Clear_Post_Colectomy_Steroid_Flag"
+    },
+    "Clear_Post_Colectomy_Steroid_Flag": {
+      "type": "SetAttribute",
+      "attribute": "ibd_on_steroid",
+      "value": false,
+      "direct_transition": "End_Postop_CarePlan"
+    },
+    "End_Postop_CarePlan": {
+      "type": "CarePlanEnd",
+      "referenced_by_attribute": "ibd_postop_careplan",
+      "direct_transition": "End_IBD_CarePlan"
+    },
+    "End_IBD_CarePlan": {
+      "type": "CarePlanEnd",
+      "referenced_by_attribute": "ibd_careplan",
+      "direct_transition": "Terminal"
+    },
+    "Terminal": {
+      "type": "Terminal"
+    }
+  },
+  "gmf_version": 2
+}

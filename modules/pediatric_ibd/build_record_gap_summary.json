@@ -1,0 +1,438 @@
+{
+  "name": "pediatric_ibd_build_record_gap_summary",
+  "states": {
+    "Initial": {
+      "type": "Simple",
+      "conditional_transition": [
+        {
+          "condition": {
+            "condition_type": "And",
+            "conditions": [
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_external_initial_note_only_mode",
+                "operator": "==",
+                "value": "workup_only"
+              },
+              {
+                "condition_type": "Or",
+                "conditions": [
+                  {
+                    "condition_type": "Attribute",
+                    "attribute": "ibd_note_only_infliximab_admin_gap",
+                    "operator": "==",
+                    "value": true
+                  },
+                  {
+                    "condition_type": "Attribute",
+                    "attribute": "ibd_note_only_adalimumab_admin_gap",
+                    "operator": "==",
+                    "value": true
+                  },
+                  {
+                    "condition_type": "Attribute",
+                    "attribute": "ibd_external_surgery_detail_gap",
+                    "operator": "==",
+                    "value": true
+                  }
+                ]
+              }
+            ]
+          },
+          "transition": "Set_Data_Initial_Eval_And_Later"
+        },
+        {
+          "condition": {
+            "condition_type": "And",
+            "conditions": [
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_external_initial_note_only_mode",
+                "operator": "!=",
+                "value": "none"
+              },
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_external_initial_note_only_mode",
+                "operator": "!=",
+                "value": "workup_only"
+              },
+              {
+                "condition_type": "Or",
+                "conditions": [
+                  {
+                    "condition_type": "Attribute",
+                    "attribute": "ibd_note_only_infliximab_admin_gap",
+                    "operator": "==",
+                    "value": true
+                  },
+                  {
+                    "condition_type": "Attribute",
+                    "attribute": "ibd_note_only_adalimumab_admin_gap",
+                    "operator": "==",
+                    "value": true
+                  },
+                  {
+                    "condition_type": "Attribute",
+                    "attribute": "ibd_external_surgery_detail_gap",
+                    "operator": "==",
+                    "value": true
+                  }
+                ]
+              }
+            ]
+          },
+          "transition": "Set_Data_Initial_Treatment_And_Later"
+        },
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_external_initial_note_only_mode",
+            "operator": "==",
+            "value": "workup_only"
+          },
+          "transition": "Set_Data_Initial_Eval"
+        },
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_external_initial_note_only_mode",
+            "operator": "!=",
+            "value": "none"
+          },
+          "transition": "Set_Data_Initial_Treatment"
+        },
+        {
+          "condition": {
+            "condition_type": "Or",
+            "conditions": [
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_note_only_infliximab_admin_gap",
+                "operator": "==",
+                "value": true
+              },
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_note_only_adalimumab_admin_gap",
+                "operator": "==",
+                "value": true
+              },
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_external_surgery_detail_gap",
+                "operator": "==",
+                "value": true
+              }
+            ]
+          },
+          "transition": "Set_Data_Later_Gaps_Only"
+        },
+        {
+          "transition": "Set_Data_Local_Complete"
+        }
+      ]
+    },
+    "Set_Data_Initial_Eval_And_Later": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_data_availability",
+      "value": "The IBD record is longitudinally incomplete: early diagnostic evaluation occurred outside the institution and some later biologic administrations or operative details are also documented only in narrative notes.",
+      "direct_transition": "Build_Early_Note_Only_Items"
+    },
+    "Set_Data_Initial_Treatment_And_Later": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_data_availability",
+      "value": "The IBD record is longitudinally incomplete: early diagnosis and treatment occurred outside the institution and some later biologic administrations or operative details are also documented only in narrative notes.",
+      "direct_transition": "Build_Early_Note_Only_Items"
+    },
+    "Set_Data_Initial_Eval": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_data_availability",
+      "value": "Initial diagnosis and early evaluation occurred at another institution, so the local record is missing some original structured procedure, pathology, and medication details.",
+      "direct_transition": "Build_Early_Note_Only_Items"
+    },
+    "Set_Data_Initial_Treatment": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_data_availability",
+      "value": "Initial diagnosis and early treatment occurred at another institution, so some original medications and procedures are available only as narrative history rather than local structured data.",
+      "direct_transition": "Build_Early_Note_Only_Items"
+    },
+    "Set_Data_Later_Gaps_Only": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_data_availability",
+      "value": "Most IBD care is available locally, but some later biologic administrations or surgery details are available only through narrative documentation.",
+      "direct_transition": "Build_Early_Note_Only_Items"
+    },
+    "Set_Data_Local_Complete": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_data_availability",
+      "value": "Most key IBD diagnostic and treatment milestones are available as structured local data in this record.",
+      "direct_transition": "Build_Early_Note_Only_Items"
+    },
+    "Build_Early_Note_Only_Items": {
+      "type": "Simple",
+      "conditional_transition": [
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_external_initial_note_only_mode",
+            "operator": "==",
+            "value": "workup_only"
+          },
+          "transition": "Set_Early_Workup_Only"
+        },
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_external_initial_note_only_mode",
+            "operator": "==",
+            "value": "crohn_een"
+          },
+          "transition": "Set_Early_Crohn_EEN"
+        },
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_external_initial_note_only_mode",
+            "operator": "==",
+            "value": "crohn_steroid"
+          },
+          "transition": "Set_Early_Crohn_Steroid"
+        },
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_external_initial_note_only_mode",
+            "operator": "==",
+            "value": "crohn_een_steroid"
+          },
+          "transition": "Set_Early_Crohn_EEN_Steroid"
+        },
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_external_initial_note_only_mode",
+            "operator": "==",
+            "value": "colitis_mesalamine"
+          },
+          "transition": "Set_Early_Colitis_Mesalamine"
+        },
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_external_initial_note_only_mode",
+            "operator": "==",
+            "value": "colitis_mesalamine_steroid"
+          },
+          "transition": "Set_Early_Colitis_Mesalamine_Steroid"
+        },
+        {
+          "condition": {
+            "condition_type": "Or",
+            "conditions": [
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_note_only_infliximab_admin_gap",
+                "operator": "==",
+                "value": true
+              },
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_note_only_adalimumab_admin_gap",
+                "operator": "==",
+                "value": true
+              },
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_external_surgery_detail_gap",
+                "operator": "==",
+                "value": true
+              }
+            ]
+          },
+          "transition": "Clear_Early_Note_Only_Items"
+        },
+        {
+          "transition": "Set_No_Major_Note_Only_Items"
+        }
+      ]
+    },
+    "Set_Early_Workup_Only": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_note_only_items",
+      "value": "Outside ileocolonoscopy with biopsies and pathology review are referenced only in narrative history; no local structured procedure resource exists for that original workup.",
+      "direct_transition": "Build_Biologic_Note_Only_Items"
+    },
+    "Set_Early_Crohn_EEN": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_note_only_items",
+      "value": "Outside ileocolonoscopy with biopsies plus an early exclusive enteral nutrition induction course are referenced only in narrative history from the referring institution.",
+      "direct_transition": "Build_Biologic_Note_Only_Items"
+    },
+    "Set_Early_Crohn_Steroid": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_note_only_items",
+      "value": "Outside ileocolonoscopy with biopsies plus an early prednisolone induction course are referenced only in narrative history from the referring institution.",
+      "direct_transition": "Build_Biologic_Note_Only_Items"
+    },
+    "Set_Early_Crohn_EEN_Steroid": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_note_only_items",
+      "value": "Outside ileocolonoscopy with biopsies, exclusive enteral nutrition, and an early prednisolone course are referenced only in narrative history from the referring institution.",
+      "direct_transition": "Build_Biologic_Note_Only_Items"
+    },
+    "Set_Early_Colitis_Mesalamine": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_note_only_items",
+      "value": "Outside ileocolonoscopy with biopsies plus an early mesalamine trial are referenced only in narrative history from the referring institution.",
+      "direct_transition": "Build_Biologic_Note_Only_Items"
+    },
+    "Set_Early_Colitis_Mesalamine_Steroid": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_note_only_items",
+      "value": "Outside ileocolonoscopy with biopsies plus early mesalamine and prednisolone exposure are referenced only in narrative history from the referring institution.",
+      "direct_transition": "Build_Biologic_Note_Only_Items"
+    },
+    "Clear_Early_Note_Only_Items": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_note_only_items",
+      "value": "",
+      "direct_transition": "Build_Biologic_Note_Only_Items"
+    },
+    "Set_No_Major_Note_Only_Items": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_note_only_items",
+      "value": "No major IBD-specific note-only items are flagged in this record.",
+      "direct_transition": "Build_Biologic_Note_Only_Items"
+    },
+    "Build_Biologic_Note_Only_Items": {
+      "type": "Simple",
+      "conditional_transition": [
+        {
+          "condition": {
+            "condition_type": "And",
+            "conditions": [
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_note_only_infliximab_admin_gap",
+                "operator": "==",
+                "value": true
+              },
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_note_only_adalimumab_admin_gap",
+                "operator": "==",
+                "value": true
+              }
+            ]
+          },
+          "transition": "Set_Biologic_Both"
+        },
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_note_only_infliximab_admin_gap",
+            "operator": "==",
+            "value": true
+          },
+          "transition": "Set_Biologic_Infliximab"
+        },
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_note_only_adalimumab_admin_gap",
+            "operator": "==",
+            "value": true
+          },
+          "transition": "Set_Biologic_Adalimumab"
+        },
+        {
+          "transition": "Clear_Biologic_Detail"
+        }
+      ]
+    },
+    "Set_Biologic_Both": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_external_biologic_detail",
+      "value": "Some infliximab infusions and adalimumab administrations were received outside the local institution and are documented only in narrative notes.",
+      "direct_transition": "Build_Surgery_Note_Only_Items"
+    },
+    "Set_Biologic_Infliximab": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_external_biologic_detail",
+      "value": "One or more infliximab infusions were received outside the local institution and are documented only in narrative notes.",
+      "direct_transition": "Build_Surgery_Note_Only_Items"
+    },
+    "Set_Biologic_Adalimumab": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_external_biologic_detail",
+      "value": "One or more adalimumab administrations were received outside the local institution and are documented only in narrative notes.",
+      "direct_transition": "Build_Surgery_Note_Only_Items"
+    },
+    "Clear_Biologic_Detail": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_external_biologic_detail",
+      "value": "",
+      "direct_transition": "Build_Surgery_Note_Only_Items"
+    },
+    "Build_Surgery_Note_Only_Items": {
+      "type": "Simple",
+      "conditional_transition": [
+        {
+          "condition": {
+            "condition_type": "And",
+            "conditions": [
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_external_surgery_detail_gap",
+                "operator": "==",
+                "value": true
+              },
+              {
+                "condition_type": "Attribute",
+                "attribute": "ibd_is_crohn",
+                "operator": "==",
+                "value": true
+              }
+            ]
+          },
+          "transition": "Set_Surgery_Crohn"
+        },
+        {
+          "condition": {
+            "condition_type": "Attribute",
+            "attribute": "ibd_external_surgery_detail_gap",
+            "operator": "==",
+            "value": true
+          },
+          "transition": "Set_Surgery_Colitis"
+        },
+        {
+          "transition": "Clear_Surgery_Detail"
+        }
+      ]
+    },
+    "Set_Surgery_Crohn": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_external_surgery_detail",
+      "value": "Outside Ileocecectomy operative details are available only in narrative documentation; the local structured record reflects postoperative status rather than the index procedure.",
+      "direct_transition": "Terminal"
+    },
+    "Set_Surgery_Colitis": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_external_surgery_detail",
+      "value": "Outside colectomy or ileostomy operative details are available only in narrative documentation; the local structured record reflects postoperative status rather than the index procedure.",
+      "direct_transition": "Terminal"
+    },
+    "Clear_Surgery_Detail": {
+      "type": "SetAttribute",
+      "attribute": "ibd_note_external_surgery_detail",
+      "value": "",
+      "direct_transition": "Terminal"
+    },
+    "Terminal": {
+      "type": "Terminal"
+    }
+  },
+  "gmf_version": 2
+}
