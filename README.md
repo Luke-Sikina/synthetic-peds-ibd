@@ -63,32 +63,30 @@ python3 -m http.server
 
 Then open `http://127.0.0.1:8000/viewer/`.
 
+## Prerequisites
+
+- **Java JDK 11+** — required by Synthea's Gradle build.
+- **`jq`** — required by `./scripts/postprocess_fhir_exports` and `./scripts/build_examples`.
+
 ## Running The Module
 
-Set your paths:
+Clone Synthea and set your paths:
 
 ```bash
+git clone https://github.com/synthetichealth/synthea.git
 export MODULE_REPO=/path/to/synthetic-peds-ibd
 export SYNTHEA_REPO=/path/to/synthea
 ```
 
-Patch an existing Synthea checkout:
+Patch the checkout:
 
 ```bash
 cd "$MODULE_REPO"
 ./scripts/patch_synthea "$SYNTHEA_REPO"
 ```
 
-Run one initial build so Synthea has compiled classes and dependencies. Using
-`$MODULE_REPO/_workspace/.gradle` keeps the cache out of the public repo root:
-
-```bash
-mkdir -p "$MODULE_REPO/_workspace"
-cd "$SYNTHEA_REPO"
-GRADLE_USER_HOME="$MODULE_REPO/_workspace/.gradle" ./gradlew build -x test
-```
-
-Generate pediatric IBD patients:
+Generate pediatric IBD patients (the first run compiles Synthea
+automatically and takes a little longer):
 
 ```bash
 cd "$SYNTHEA_REPO"
@@ -101,6 +99,12 @@ cd "$SYNTHEA_REPO"
   --exporter.fhir.export=true \
   --exporter.clinical_note.export=true
 ```
+
+> **Sandbox / offline environments:** If Gradle's socket-based daemon
+> locking is unavailable at runtime, pre-compile with
+> `cd "$SYNTHEA_REPO" && ./gradlew classes` so `run_synthea` can launch
+> via the classpath without invoking Gradle. Avoid `./gradlew build` —
+> its shadow JAR is incompatible with the Flexporter's Truffle runtime.
 
 Optionally post-process the per-patient FHIR bundles to remove the synthetic
 helper `DiagnosticReport` and `Observation` resources used to support note
@@ -126,9 +130,6 @@ cd "$MODULE_REPO"
 
 To keep the raw exported bundles unchanged in `examples/`, pass
 `--skip-postprocess`.
-
-`./scripts/build_examples` and `./scripts/postprocess_fhir_exports` require
-`jq`.
 
 - The module intentionally preserves partial note-derived signal across charts,
   so not every patient has every phenotype, timeline, or response detail in
