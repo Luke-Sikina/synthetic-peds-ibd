@@ -61,19 +61,7 @@ find_dependency_cache_dir() {
   return 1
 }
 
-run_with_java() {
-  shadow_jar=
-  for candidate in "$APP_HOME"/build/libs/*with-dependencies.jar; do
-    if [ -f "$candidate" ]; then
-      shadow_jar="$candidate"
-      break
-    fi
-  done
-
-  if [ -n "$shadow_jar" ]; then
-    exec java -jar "$shadow_jar" "$@"
-  fi
-
+run_with_classpath() {
   if [ ! -f "$BUILD_CLASSES/App.class" ] || [ ! -f "$LOCAL_LIB" ]; then
     return 1
   fi
@@ -99,6 +87,24 @@ run_with_java() {
   fi
 
   exec java -cp "$classpath" App "$@"
+}
+
+run_with_shadow_jar() {
+  for candidate in "$APP_HOME"/build/libs/*with-dependencies.jar; do
+    if [ -f "$candidate" ]; then
+      exec java -jar "$candidate" "$@"
+    fi
+  done
+  return 1
+}
+
+run_with_java() {
+  # Prefer the classpath approach: it keeps each dependency JAR separate,
+  # which preserves multi-release class structure required by the
+  # Flexporter's GraalVM/Truffle runtime.  The shadow (uber) JAR created
+  # by `gradlew build` flattens multi-release JARs and breaks Truffle
+  # initialisation, so it is only used as a last resort.
+  run_with_classpath "$@" || run_with_shadow_jar "$@"
 }
 
 if [ "${SYNTHEA_DISABLE_IBD_CUMULUS_NOTE_FIX:-0}" != "1" ]; then
