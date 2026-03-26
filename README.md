@@ -100,6 +100,26 @@ cd "$SYNTHEA_REPO"
   --exporter.clinical_note.export=true
 ```
 
+The `-m "pediatric_ibd_complex*"` flag tells Synthea to run only the
+pediatric IBD module (plus core modules like Lifecycle that always load).
+To run additional Synthea modules alongside IBD, separate the patterns
+with `:` (`;` on Windows):
+
+```bash
+# IBD + metabolic syndrome (includes diabetes progression)
+./run_synthea \
+  -d "$MODULE_REPO/modules" \
+  -m "pediatric_ibd_complex*:metabolic_syndrome*" \
+  -a 12-17 \
+  -p 50 \
+  --generate.thread_pool_size=1 \
+  --exporter.fhir.export=true \
+  --exporter.clinical_note.export=true
+```
+
+To run all Synthea modules (every built-in disease model plus pediatric
+IBD), omit `-m` entirely.
+
 > **Sandbox / offline environments:** If Gradle's socket-based daemon
 > locking is unavailable at runtime, pre-compile with
 > `cd "$SYNTHEA_REPO" && ./gradlew classes` so `run_synthea` can launch
