@@ -54,7 +54,7 @@ fi
 
 OUTPUT_DIR=${2:-"$DEFAULT_OUTPUT"}
 
-if ! find "$FHIR_DIR" -maxdepth 1 -type f -name '*.json' | grep -q .; then
+if ! find "$FHIR_DIR" -maxdepth 1 -type f -name '*.json' -print -quit | grep -q .; then
   printf 'No FHIR bundle JSON files found in %s\n' "$FHIR_DIR" >&2
   exit 1
 fi
