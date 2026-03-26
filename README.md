@@ -1,8 +1,17 @@
 # Pediatric IBD Data Generator Module for Synthea
 
-This repository packages a general-purpose pediatric inflammatory bowel disease
-module for Synthea, along with the Synthea patch assets and example output
+This repository packages a pediatric inflammatory bowel disease module
+for Synthea, along with the Synthea patch assets and example output
 needed to get started quickly.
+
+> **Work in progress.** The module produces structurally valid FHIR
+> output but does not yet generate clinically realistic patients.
+> Disease trajectories, medication timing, lab progressions, and note
+> content are all areas that need further refinement. Review of the
+> module — particularly the [flow briefing](docs/pediatric_ibd_flow_briefing.md)
+> and the [example patients](examples/) — and suggestions on how to
+> improve realism are very welcome. As you identify areas for
+> improvement, please open a GitHub issue or submit a pull request.
 
 ## Start Here
 
