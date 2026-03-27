@@ -92,7 +92,7 @@ run_with_classpath() {
 run_with_shadow_jar() {
   for candidate in "$APP_HOME"/build/libs/*with-dependencies.jar; do
     if [ -f "$candidate" ]; then
-      exec java -jar "$candidate" "$@"
+      exec java -jar -Dpolyglotimpl.DisableMultiReleaseCheck=true "$candidate" "$@"
     fi
   done
   return 1
